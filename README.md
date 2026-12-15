@@ -18,30 +18,50 @@ Hoopito（中文名：球豆）是一款为篮球爱好者准备的离线单挑�
 
 **[中文官网](https://hoopito.com/)** · **[Official website (English)](https://hoopito.com/en/)**
 
-**[下载 v2.0.1 APK](https://github.com/x1a0Y4NGren/hoopito/releases/download/v2.0.1/Hoopito-v2.0.1-android.apk)** · [查看本次更新](docs/release/v2.0.1-release-notes.md) · [安装与备份](docs/release/v2.0.1-release-notes.md#中文) · [隐私说明](PRIVACY.md) · [参与贡献](CONTRIBUTING.md)
+**[下载 v2.1.1 APK](https://github.com/x1a0Y4NGren/hoopito/releases/download/v2.1.1/Hoopito-v2.1.1-android.apk)** · [查看本次更新](docs/release/v2.1.1-release-notes.md) · [安装与备份](docs/release/v2.1.1-release-notes.md#升级与备份) · [隐私说明](PRIVACY.md) · [参与贡献](CONTRIBUTING.md)
 
-正式版 **Hoopito · 球豆 v2.0.1** 已发布。保留既有 v2 正式证书与安装身份，可直接覆盖升级 v2.0.0，继续读取原有比赛、设置和备份。新版本接受旧 HoopTrace 与新 Hoopito JSON；**旧 App 不能导入以 Hoopito 名称导出的 JSON**。历史发行文件和旧截图保留真实来源，名称与兼容标识见[品牌与兼容性](docs/design/brand/naming-and-compatibility.md)。
+**Hoopito · 球豆 v2.1.1** 新增「快速上手」。跟着提示练一遍记分、撤销、记录落点和结束比赛，练习记录不会进入正式历史、统计或备份。首次邀请可以跳过，之后随时从「设置 → 快速上手」进入。
 
-介绍与下载官网已上线，提供中英文页面、桌面连续 3D 球场和手机二维投篮演示。网站独立于 Flutter 构建，源码与维护说明位于 [`website/`](website/README.md)，各阶段的来源与实际验收见[网站验收记录](website/VERIFICATION.md)。
+新版沿用 v2 正式证书与安装身份，可覆盖安装官方 v2.0.0、v2.0.1 或 v2.1.0。请先在 App 外保存完整 JSON 备份并确认可以读取。v2.1.0 的数据库已是 schema 4，无需再次迁移。较早版本无法读取迁移后的数据库或恢复 schema 4 备份。名称与安装身份见[品牌与兼容性](docs/design/brand/naming-and-compatibility.md)。
+
+官网提供中英文介绍、桌面连续 3D 球场和手机二维投篮演示。[官网下载区](https://hoopito.com/#download)和[官网更新信息](https://hoopito.com/updates/android/stable.json)当前仍为 v2.1.0。升级 v2.1.1 请使用上方 GitHub 下载。官网生产记录见[交接记录](docs/development/handoff.md#官网球馆重构与生产发布2026-11-06)。
 
 > **安装提示：v2 使用新的正式签名，不能覆盖安装历史 v1。** 若旧版有需要保留的记录，请先导出完整 JSON，确认文件已保存在应用之外，再卸载旧版、安装 v2 并恢复。卸载会移除应用私有数据；CSV 和战报图片不能恢复数据库。
 
-**Hoopito · 球豆** 沿用 2.0 的开赛、现场记录、赛后总结和球员成长流程：比赛／历史／球员三个主入口，目标分 1～999 可直接输入，赛后可关联档案、再来一场或分享战报。C「独眼球怪」标识配合静音 Q 弹启动，替换恢复与安全副本回退都先保护当前数据。
+**连续对局**让固定两人连打多场，交换红蓝后仍正确累计胜场；平局单列，放弃不计胜负。每场独立计分、计时和复盘，赛后可调整下一场设置，结束整组后可在条件满足时从历史重新打开。自由计分不设目标；目标计分达到 1～999 的设定值后，保留实际比分，由你确认结束或继续。C「独眼球怪」标识与静音 Q 弹启动继续保留，替换恢复与安全副本回退都先保护当前数据。
 
-已发布版本为 **`2.0.1+5`**，数据库 schema 3、JSON 格式 2 不变。实际构建、CI、专用模拟器和公开下载核验的来源及文件哈希统一记录在[发行记录](docs/release/v2.0.1-release-record.md)，历史候选证据保留各自来源。自动备份默认关闭；自然 24 小时调度未实测，系统后台任务不保证准点执行。
+当前应用版本为 **`2.1.1+7`**，数据库 schema 4、JSON 格式 2。构建、CI、设备和公开下载核验见[发行记录](docs/release/v2.1.1-release-record.md)。自动备份默认关闭。自然 24 小时调度尚未实测，系统后台任务不保证准点执行。
 
 ## 先看比赛，不看说明书
 
+### v2.1.1 快速上手
+
 <p align="center">
-  <img src="website/public/screenshots/zh/scoring.webp" width="96%" alt="球豆 2.0.1 Android 横屏计分页">
+  <a href="https://github.com/x1a0Y4NGren/hoopito/releases/download/v2.1.1/Hoopito-v2.1.1-practice-invitation-zh.png">
+    <img src="https://github.com/x1a0Y4NGren/hoopito/releases/download/v2.1.1/Hoopito-v2.1.1-practice-invitation-zh.png" width="28%" alt="球豆 2.1.1 中文浅色首页的首次练习邀请">
+  </a>
+  <a href="https://github.com/x1a0Y4NGren/hoopito/releases/download/v2.1.1/Hoopito-v2.1.1-practice-scoring-zh.png">
+    <img src="https://github.com/x1a0Y4NGren/hoopito/releases/download/v2.1.1/Hoopito-v2.1.1-practice-scoring-zh.png" width="64%" alt="球豆 2.1.1 中文浅色横屏练习，提示当前计分操作">
+  </a>
+</p>
+
+中文浅色图来自正式签名 v2.1.1 的 API 24 设备，展示首次邀请（320×616）和横屏计分（640×296）。API 36 的英文深色图可查看[练习计分](https://github.com/x1a0Y4NGren/hoopito/releases/download/v2.1.1/Hoopito-v2.1.1-practice-scoring-en.png)（1920×954）和[练习结果](https://github.com/x1a0Y4NGren/hoopito/releases/download/v2.1.1/Hoopito-v2.1.1-practice-result-en.png)（1080×1794）。所有画面使用合成数据，点击可查看裁掉系统区域的完整分辨率副本。原图摘要和实际裁剪矩形见[截图来源清单](https://github.com/x1a0Y4NGren/hoopito/releases/download/v2.1.1/screenshots.json)。
+
+### v2.1.0 连续对局实拍
+
+<p align="center">
+  <a href="https://github.com/x1a0Y4NGren/hoopito/releases/download/v2.1.0/Hoopito-v2.1.0-scoring-zh.png">
+    <img src="https://github.com/x1a0Y4NGren/hoopito/releases/download/v2.1.0/Hoopito-v2.1.0-scoring-zh.png" width="96%" alt="球豆 2.1.0 中文浅色横屏计分页，连续对局第 3 场">
+  </a>
 </p>
 
 <p align="center">
-  <img src="website/public/screenshots/zh/home.webp" width="45%" alt="球豆 2.0.1 比赛首页">
-  <img src="website/public/screenshots/zh/summary.webp" width="45%" alt="球豆 2.0.1 赛果与比分走势">
+  <a href="https://github.com/x1a0Y4NGren/hoopito/releases/download/v2.1.0/Hoopito-v2.1.0-series-zh.png">
+    <img src="https://github.com/x1a0Y4NGren/hoopito/releases/download/v2.1.0/Hoopito-v2.1.0-series-zh.png" width="55%" alt="球豆 2.1.0 中文浅色连续对局总结，三场比赛蓝方两胜、红方一胜">
+  </a>
 </p>
 
-<p align="center"><sub>正式签名 v2.0.1 APK 的真实 App 画面，使用虚构球员与对局。展示副本已裁除系统状态栏、导航栏与横屏系统留白，App 内容像素保持原样。计分与赛果来自独立合成对局，八张双语原图的拍摄来源见<a href="docs/release/v2.0.1-screenshots.json">截图记录</a>，裁剪方式见<a href="docs/design/screenshot-presentation.json">展示配置</a>。</sub></p>
+<p align="center"><sub>画面取自正式签名 v2.1.0 APK，使用虚构双方的三场连续对局。展示副本仅按本次设备的实际系统边界裁除上下各 63px，保留 App 原始像素；横屏为 1920×954，竖屏为 1080×1794。点击图片查看同一干净副本的完整分辨率。中英文、明暗主题的四张图及原图摘要、裁剪矩形见 <a href="https://github.com/x1a0Y4NGren/hoopito/releases/download/v2.1.0/screenshots.json">本次截图来源清单</a>；英文深色画面见 <a href="https://github.com/x1a0Y4NGren/hoopito/releases/download/v2.1.0/Hoopito-v2.1.0-scoring-en.png">计分</a>与<a href="https://github.com/x1a0Y4NGren/hoopito/releases/download/v2.1.0/Hoopito-v2.1.0-series-en.png">整组总结</a>。<a href="docs/release/v2.0.1-screenshots.json">历史 v2.0.1 原图来源</a>与网站既有展示保持原来源。</sub></p>
 
 ## 三步打完一场球
 
@@ -49,7 +69,7 @@ Hoopito（中文名：球豆）是一款为篮球爱好者准备的离线单挑�
 2. **得分时**：可以先点球场再选分值，也可以先记分、在 10 秒内补上落点；记错一步就撤回一步。
 3. **终场后**：确认比分与出手完整度，查看总结、复盘或分享报告；可关联球员档案、再来一场，并查看成长记录。
 
-全程不需要账号，不需要网络，也不用在暂停时和复杂表格斗智斗勇。
+核心计分与复盘全程不需要账号或网络，也不用在暂停时和复杂表格斗智斗勇。
 
 ## 它会记住什么
 
@@ -59,7 +79,8 @@ Hoopito（中文名：球豆）是一款为篮球爱好者准备的离线单挑�
 - 得分、落点、未中、犯规、罚球、球权、备注和自定义事件均可按提交顺序逐步撤回。
 - 蓝红双方未中点可在当前计分页独立隐藏；白底配球队色叉号，在明暗主题下都能与命中点区分。
 - 罚球、球权、备注和自定义事件收进“更多”，现场界面保持清爽。
-- 自定义球员名称、规则模板、1～999 目标分和计时设置；目标分可点击手动输入。
+- 自定义球员名称、规则模板和计时；自由计分或 1～999 目标计分，达标后可确认结束、继续或撤销。
+- 固定两人的连续对局，支持交换红蓝、下一场设置、累计胜场、收局和重新打开；每场只计入球员统计一次。
 - 本机比赛历史、事件时间线、投篮图、比分走势、单场统计与球员生涯分析。
 - 比赛、历史、球员三个主入口；最近结果直达总结，球员列表直达生涯。
 - FG% 与 FT% 分开计算；未完整记录出手或分母为零时不显示可信命中率，落点图只表达已记录样本。
@@ -71,8 +92,8 @@ Hoopito（中文名：球豆）是一款为篮球爱好者准备的离线单挑�
 
 ## 当前阵容
 
-- 已发布版本：[Hoopito · 球豆 `v2.0.1`](https://github.com/x1a0Y4NGren/hoopito/releases/tag/v2.0.1)，Android `2.0.1+5`，沿用 v2 正式签名，可直接覆盖升级 v2.0.0；历史 v1 不能直接覆盖安装。
-- 发行应用源码与签名 tag 指向 `4ecd960e5af1f6b12124a43e330d67efb628281b`，主分支持续维护 2.0；数据库 schema 3、JSON 格式 2。后续文档、截图与网站宣传提交独立于 APK 构建提交，不改变发行来源，详见[发行记录](docs/release/v2.0.1-release-record.md)。
+- 当前版本为 [Hoopito · 球豆 `v2.1.1`](https://github.com/x1a0Y4NGren/hoopito/releases/tag/v2.1.1)，Android `2.1.1+7`。沿用 v2 正式签名，可覆盖升级官方 v2.0.0、v2.0.1 和 v2.1.0。历史 v1 需先备份，再卸载升级。
+- 发行应用源码和签名 tag 指向 `b5371c39e3a5984e7da963adb6d57f6af6d50359`。维护分支为 `main`，数据库 schema 4、JSON 格式 2。后续文档、截图和网站提交独立于 APK 构建来源，详见[发行记录](docs/release/v2.1.1-release-record.md)。
 - 当前平台：Android 优先，最低 Android API 24，目标 Android API 36。
 - Android Application ID：`io.github.x1a0y4ngren.hooptrace`，改名后保留以支持覆盖升级和已有本地数据。
 - iOS 无签名编译已纳入 CI，但尚未完成真机验收和正式发布。
@@ -80,7 +101,9 @@ Hoopito（中文名：球豆）是一款为篮球爱好者准备的离线单挑�
 
 ## 隐私与离线原则
 
-当前开发源码新增 Android 应用内更新：在「设置 → 软件更新」手动检查，或使用默认开启、可关闭的启动检查。仅发现兼容新版时自动提醒；用户点击后下载，再由系统确认安装。比赛进行中先延后提醒和安装，离线记分照常可用。该功能尚未包含在上面的已发布 2.0.1 APK 中；首次使用需要手动安装包含更新器的新发行版。维护入口见[应用内更新](docs/development/in-app-updates.md)。
+从 v2.1.0 起，可在「设置 → 软件更新」手动检查，或使用默认开启、可关闭的启动检查。应用优先读取有效的官网信息，失败或无效时尝试 GitHub。检查不会上传比赛、球员、设置或设备标识，分发服务会接收 IP 地址等连接信息。活动比赛和练习会延后自动提醒，安装须在没有活动比赛时由你确认。**v2.0.1 不含更新器，需手动安装新版。** 官网目前仍提供 v2.1.0，应用可能暂时不提示 v2.1.1。详见[应用内更新](docs/development/in-app-updates.md)。
+
+连续对局使用 schema 4，JSON 格式仍为 2；支持导入格式/schema 组合 1/2、2/3、2/4，保留旧数据库自动迁移和完整备份恢复。新导出的 schema 4 备份需要 v2.1.0 或更高版本恢复，规则与备份说明见[连续对局维护](docs/development/continuous-matches.md)。
 
 没有账号，没有广告，也不会悄悄把你的比赛送上云端。比赛、球员、规则和设置都保存在设备本地 SQLite 数据库中；应用不包含分析 SDK、追踪 SDK、崩溃遥测或运营后端。
 
@@ -136,7 +159,7 @@ Release APK 必须使用项目维护者保管的正式密钥签名。仓库不�
 1. [GitHub Releases](https://github.com/x1a0Y4NGren/hoopito/releases) 提供签名 APK、校验和与源码归档。
 2. 完成可复现构建核验后申请进入 F-Droid，准备说明见 [F-Droid Notes](docs/release/fdroid-notes.md)。这是 Hoopito · 球豆为保持 GitHub 与 F-Droid 安装包签名一致而设置的项目门槛，并非 F-Droid 收录的一般性要求。
 
-Hoopito · 球豆不计划同时分发两个签名不同的官方 Android 包。F-Droid 首发前必须验证由相同源码重现并匹配 GitHub 上游签名 APK。GitHub Releases 是正式版本的来源；官网及官网提供的蓝奏云入口分发同一签名、同一 SHA-256 的 APK，便于不同网络环境下载。渠道切换不改变安装身份，避免用户被迫卸载应用并承担本地数据丢失风险。
+Hoopito · 球豆不计划同时分发两个签名不同的官方 Android 包。F-Droid 首发前必须验证由相同源码重现并匹配 GitHub 上游签名 APK。GitHub Releases 是正式版本的来源。官网下载页提供蓝奏云与 GitHub 入口，安装包可按正式发行的 SHA-256 校验。渠道切换不改变安装身份，避免用户被迫卸载应用并承担本地数据丢失风险。
 
 不要从未知来源安装声称由 Hoopito · 球豆官方发布的 APK。正式版本应能对应到本仓库中的签名 Git tag 和 GitHub Release。
 

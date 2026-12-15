@@ -1,3 +1,5 @@
+import 'package:hoopito/core/domain/entities/match_series.dart';
+import 'package:hoopito/core/data/repositories/match_series_repository.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -12,6 +14,7 @@ import 'package:hoopito/core/domain/entities/match_event.dart';
 import 'package:hoopito/core/domain/entities/possession_segment.dart'
     as domain_possession;
 import 'package:hoopito/core/domain/entities/rule_template.dart';
+import 'package:hoopito/core/domain/rules/shot_scoring_policy.dart';
 import 'package:hoopito/core/domain/clock/clock_engine.dart';
 import 'package:hoopito/core/domain/entities/clock_state.dart';
 import 'package:hoopito/core/domain/entities/shot_location.dart' as domain;
@@ -92,6 +95,7 @@ class StartMatchCommand extends MatchCommand {
     String? redPlayerProfileId,
     String? bluePlayerProfileId,
     String? clockId,
+    SeriesStartContext? seriesContext,
   }) {
     final created = (createdAt ?? DateTime.now()).toUtc();
     return StartMatchCommand._(
@@ -113,6 +117,7 @@ class StartMatchCommand extends MatchCommand {
       redPlayerProfileId: redPlayerProfileId,
       bluePlayerProfileId: bluePlayerProfileId,
       clockId: clockId,
+      seriesContext: seriesContext,
     );
   }
 
@@ -135,6 +140,7 @@ class StartMatchCommand extends MatchCommand {
     this.redPlayerProfileId,
     this.bluePlayerProfileId,
     String? clockId,
+    this.seriesContext,
   }) : matchId = matchId ?? _newUuid(),
        redParticipantId = redParticipantId ?? _newUuid(),
        blueParticipantId = blueParticipantId ?? _newUuid(),
@@ -158,6 +164,7 @@ class StartMatchCommand extends MatchCommand {
   final String? redPlayerProfileId;
   final String? bluePlayerProfileId;
   final String clockId;
+  final SeriesStartContext? seriesContext;
 
   @override
   String get commandType => 'start';
@@ -182,6 +189,7 @@ class StartMatchCommand extends MatchCommand {
     'redPlayerProfileId': redPlayerProfileId,
     'bluePlayerProfileId': bluePlayerProfileId,
     'clockId': clockId,
+    if (seriesContext != null) 'seriesContext': seriesContext!.toJson(),
   };
 }
 
@@ -1030,6 +1038,7 @@ class MatchCommandService {
           );
         }
         _validateStart(command);
+        await MatchSeriesRepository(_database).validateStart(command);
         if (command.redPlayerProfileId != null &&
             await _playerRow(command.redPlayerProfileId!) == null) {
           throw CommandValidationFailure(
@@ -1120,6 +1129,7 @@ class MatchCommandService {
                 claimedAtUtc: Value(command.startedAt),
               ),
             );
+        await MatchSeriesRepository(_database).attachStart(command);
         await _inject(MatchCommandFailurePoint.afterMatchWritten);
         final result = await _writeReceipt(command);
         await _inject(MatchCommandFailurePoint.afterAuditWritten);
@@ -1149,6 +1159,17 @@ class MatchCommandService {
         await _requireActiveMatch(command);
         await _guardInputClock(command);
         _validateRecord(command);
+        await _validateScoringRegion(
+          command,
+          type: command.type,
+          points: command.points,
+          point: command.shotLocation == null
+              ? null
+              : CourtPoint(
+                  x: command.shotLocation!.x,
+                  y: command.shotLocation!.y,
+                ),
+        );
         final existing = await _eventRow(command.eventId);
         if (existing != null) {
           throw CommandValidationFailure(
@@ -1235,6 +1256,12 @@ class MatchCommandService {
           );
         }
         final latestScoringEvent = await _latestScoringEvent(command.matchId);
+        await _validateScoringRegion(
+          command,
+          type: EventKind.values.byName(event.type),
+          points: event.points,
+          point: command.point,
+        );
         if (latestScoringEvent?.id != event.id) {
           throw CommandValidationFailure(
             command: command,
@@ -2072,6 +2099,25 @@ class MatchCommandService {
           );
         }
 
+        final member =
+            await (_database.select(_database.seriesMatches)
+                  ..where((member) => member.matchId.equals(command.matchId)))
+                .getSingleOrNull();
+        final openSeries =
+            await (_database.select(_database.matchSeries)
+                  ..where((series) => series.lifecycle.equals('open')))
+                .getSingleOrNull();
+        // Imported members require their own series to be explicitly reopened.
+        // An ordinary imported match may resume only outside any open series.
+        if ((member != null && member.seriesId != openSeries?.id) ||
+            (member == null && openSeries != null)) {
+          throw CommandValidationFailure(
+            command: command,
+            message: 'Imported match is not eligible for the current series.',
+            projectionMatchId: command.matchId,
+          );
+        }
+
         final before = <String, Object?>{
           'id': row.id,
           'lifecycle': row.lifecycle,
@@ -2714,6 +2760,8 @@ class MatchCommandService {
   ) async {
     try {
       return await operation();
+    } on SeriesFailure {
+      rethrow;
     } on MatchCommandFailure catch (failure) {
       failure.lastCommittedProjection = await _projection(
         failure.projectionMatchId ?? command.matchId,
@@ -2800,6 +2848,8 @@ class MatchCommandService {
               'commandId': command.commandId,
               'matchId': command.matchId,
               'fingerprint': command.fingerprint,
+              if (command is StartMatchCommand && command.seriesContext != null)
+                'payload': command.payload,
             }),
             afterJson: jsonEncode(<String, Object?>{
               'committed': true,
@@ -4180,6 +4230,34 @@ class MatchCommandService {
     }
   }
 
+  Future<void> _validateScoringRegion(
+    MatchCommand command, {
+    required EventKind type,
+    required int points,
+    CourtPoint? point,
+  }) async {
+    final match = await _matchRow(command.matchId);
+    if (match == null) return; // The active-match guard owns this failure.
+    final rules = _ruleTemplateFromMap(_decodeObject(match.ruleTemplateJson));
+    if (rules.scoringConvention == null) return;
+    final policy = ShotScoringPolicy(rules);
+    final valid = switch (type) {
+      EventKind.fieldGoal ||
+      EventKind.score ||
+      EventKind.miss => policy.allowsFieldGoal(points, point),
+      EventKind.freeThrow => points == 0 || points == 1,
+      _ => true,
+    };
+    if (!valid) {
+      throw CommandValidationFailure(
+        command: command,
+        message:
+            'The shot value or location does not match this match’s scoring rules.',
+        projectionMatchId: command.matchId,
+      );
+    }
+  }
+
   static void _validateRecord(RecordMatchEventCommand command) {
     if (command.points < 0) {
       throw CommandValidationFailure(
@@ -4636,6 +4714,9 @@ RuleTemplate _ruleTemplateFromMap(Map<String, Object?> json) {
   return RuleTemplate(
     id: json['id'] as String,
     name: json['name'] as String,
+    scoringConvention: json['scoringConvention'] == null
+        ? null
+        : ScoringConvention.values.byName(json['scoringConvention'] as String),
     scoreButtons: ((json['scoreButtons'] as List<Object?>?) ?? const [])
         .map((value) => (value as num).toInt())
         .toList(growable: false),
@@ -4676,6 +4757,8 @@ Map<String, Object?> _ruleTemplateJson(RuleTemplate template) =>
       'id': template.id,
       'name': template.name,
       'scoreButtons': template.scoreButtons,
+      if (template.scoringConvention != null)
+        'scoringConvention': template.scoringConvention!.name,
       'targetScore': template.targetScore,
       'timeLimitSeconds': template.timeLimitSeconds,
       'winByTwo': template.winByTwo,
@@ -4690,6 +4773,7 @@ RuleTemplate _copyRuleTemplate(RuleTemplate template) {
     id: template.id,
     name: template.name,
     scoreButtons: List.unmodifiable(template.scoreButtons),
+    scoringConvention: template.scoringConvention,
     targetScore: template.targetScore,
     timeLimitSeconds: template.timeLimitSeconds,
     winByTwo: template.winByTwo,

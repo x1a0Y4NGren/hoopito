@@ -130,13 +130,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get v2GuideScore => '直接记分';
 
   @override
-  String get v2GuideScoreBody => '点双方的 +1、+2、+3 即可记分。';
+  String get v2GuideScoreBody => '按本场规则点双方的得分按钮。标准计分的 +1 是罚球，记球制的 +1 是进球。';
 
   @override
   String get v2GuideLocation => '记落点和未命中';
 
   @override
-  String get v2GuideLocationBody => '可以先点球场再记分，也可以记分后在 10 秒内补落点。未命中也能记。';
+  String get v2GuideLocationBody =>
+      '先点球场再选可用的得分按钮，或记分后在 10 秒内点亮起的区域补落点。未命中也能记；罚球自动定位。';
 
   @override
   String get v2GuideUndo => '撤销和结束比赛';
@@ -2501,7 +2502,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get updateFallback => '正在使用 GitHub 备用下载渠道';
 
   @override
-  String get pregameGoalScoringMode => '计分方式';
+  String get pregameGoalScoringMode => '计分目标';
 
   @override
   String get pregameGoalModeFree => '自由计分';
@@ -2547,4 +2548,219 @@ class AppLocalizationsZh extends AppLocalizations {
   String summaryWinner(String name) {
     return '$name获胜';
   }
+
+  @override
+  String get seriesTitle => '连续对局';
+
+  @override
+  String get seriesSingle => '单场比赛';
+
+  @override
+  String get seriesMode => '连续对局';
+
+  @override
+  String get seriesModeHelp => '固定两人，累计胜场；可随时结束本次对局。';
+
+  @override
+  String get seriesNext => '下一场';
+
+  @override
+  String get seriesNextSettings => '下一场设置';
+
+  @override
+  String get seriesClose => '结束本次对局';
+
+  @override
+  String get seriesCloseBody => '结束后保留全部比赛，也可以稍后继续这组对局。';
+
+  @override
+  String get seriesReopen => '继续这组对局';
+
+  @override
+  String get seriesOpen => '进行中';
+
+  @override
+  String get seriesClosed => '已结束';
+
+  @override
+  String get seriesNoGames => '暂无完赛记录';
+
+  @override
+  String get seriesWins => '胜场';
+
+  @override
+  String get seriesDraws => '平局';
+
+  @override
+  String get seriesEmpty => '暂无连续对局';
+
+  @override
+  String get seriesResume => '继续这组对局';
+
+  @override
+  String get seriesLockedPair => '本次对局的双方已固定，可交换红蓝方。';
+
+  @override
+  String get seriesGames => '单场';
+
+  @override
+  String get seriesLoadError => '连续对局加载失败';
+
+  @override
+  String get seriesActiveHelp => '请先完成或放弃当前比赛，再结束本次对局。';
+
+  @override
+  String get practiceTitle => '快速上手';
+
+  @override
+  String get practiceInviteTitle => '先跟着练一场？';
+
+  @override
+  String get practiceInviteBody => '试试记分、撤销和结束比赛。练习不计入比赛记录，以后可在「设置 → 快速上手」再练。';
+
+  @override
+  String get practiceStart => '开始练习';
+
+  @override
+  String get practiceUseApp => '直接使用';
+
+  @override
+  String get practiceBadge => '练习';
+
+  @override
+  String get practiceExit => '退出练习';
+
+  @override
+  String get practiceSetupHint => '蓝方、红方就是比赛双方。名字可不改，不用建球员档案。点「开始练习」。';
+
+  @override
+  String get practiceAdvancedHint => '计时和目标分都在高级设置里。练习先不计时、不限分。';
+
+  @override
+  String get practiceScoreHint => '点蓝方 +2，加两分。';
+
+  @override
+  String get practiceUndoHint => '点「撤销」，收回刚才的得分。';
+
+  @override
+  String get practiceCourtHint => '点三分线内，选个两分球出手位置。';
+
+  @override
+  String get practiceLocatedScoreHint => '位置选好了，点红方 +2。';
+
+  @override
+  String get practiceMissHint => '点蓝方「未命中」：记一次出手，比分不变。';
+
+  @override
+  String get practiceFinishHint => '点「结束」，试着结束这场练习。';
+
+  @override
+  String get practiceWrongAction => '先点箭头指的地方。';
+
+  @override
+  String get practiceSaving => '正在完成这一步…';
+
+  @override
+  String get practiceFinished => '练习结束';
+
+  @override
+  String get practiceResultHint => '练完了。正式比赛的赛果可以在「历史」查看。';
+
+  @override
+  String get practiceReplay => '再练一次';
+
+  @override
+  String get practiceRealGame => '开始正式比赛';
+
+  @override
+  String get practiceReturnMatch => '返回原比赛';
+
+  @override
+  String get practicePauseTitle => '先暂停当前比赛？';
+
+  @override
+  String get practicePauseBody => '练习不会影响这场比赛的记录。先暂停，练习结束后再由你继续。';
+
+  @override
+  String get practicePauseAction => '暂停并练习';
+
+  @override
+  String get practiceRetry => '重试';
+
+  @override
+  String get practiceLoadFailed => '练习暂时打不开，请重试。';
+
+  @override
+  String get practiceSettingsSubtitle => '练一遍记分、撤销和结束比赛';
+
+  @override
+  String get practiceManualHelp => '计分说明';
+
+  @override
+  String practiceStepProgress(int current, int total) {
+    return '第 $current/$total 步';
+  }
+
+  @override
+  String get practiceFinishControlsHint => '再点「结束比赛」，然后确认比分。';
+
+  @override
+  String get practiceFinishCoverageHint => '核对比分和记录范围，再点「结束比赛」。';
+
+  @override
+  String get practiceShowHint => '展开提示';
+
+  @override
+  String get practiceHideHint => '收起提示';
+
+  @override
+  String get scoringMethodLabel => '记分方式';
+
+  @override
+  String get scoringMethodStandard => '标准计分';
+
+  @override
+  String get scoringMethodBaskets => '记球制';
+
+  @override
+  String get scoringMethodLegacy => '自定义分值（原规则）';
+
+  @override
+  String get scoringThreePointCountsAsTwo => '三分球算 +2';
+
+  @override
+  String get scoringThreePointCountsAsTwoHelp => '关闭时进球都算 +1；开启后线内 +1、线外 +2。';
+
+  @override
+  String get scoringFreeThrowButton => '罚球 +1';
+
+  @override
+  String get scoringFreeThrowAutoLocation => '罚球已自动定位到罚球线';
+
+  @override
+  String get courtRegionInsideHint => '请在三分线内选择落点';
+
+  @override
+  String get courtRegionOutsideHint => '请在三分线外选择落点';
+
+  @override
+  String get courtRegionAllHint => '请在球场内选择落点';
+
+  @override
+  String get courtRegionFreeThrowHint => '罚球位置在罚球线';
+
+  @override
+  String get courtMoveLeft => '向左移动落点';
+
+  @override
+  String get courtMoveRight => '向右移动落点';
+
+  @override
+  String get courtMoveUp => '向篮筐移动落点';
+
+  @override
+  String get courtMoveDown => '远离篮筐移动落点';
+
+  @override
+  String get courtConfirmPoint => '确认当前落点';
 }

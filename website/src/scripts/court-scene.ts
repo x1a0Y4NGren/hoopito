@@ -1,6 +1,22 @@
 import * as THREE from 'three';
 import { gsap } from 'gsap';
-import { SHOT_TIMING, netResponse } from './shot-timing';
+import { SHOT_TIMING } from './shot-timing';
+import { sampleShotPose } from './shot-motion';
+import {
+  createShotTrail,
+  createShotMarker,
+  createFlightBallGlow,
+} from './shot-glow';
+import { SHOT_VISUALS } from './shot-visuals';
+import { COURT_LIGHTING } from './court-lighting';
+import { isOverheadReadingFrame } from './camera-track';
+import {
+  COURT,
+  courtToWorld,
+  RIM_WORLD,
+  regionHintPresentation,
+} from './court-geometry';
+import type { CourtScoringRegion } from './court-geometry';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -8,7 +24,8 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { FXAAShader } from 'three/addons/shaders/FXAAShader.js';
 import { CopyShader } from 'three/addons/shaders/CopyShader.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { REAR_ACCESS_PORTALS } from './court-arena';
 import { createCourtHardware } from './court-hardware';
 import { createCourtFloor } from './court-floor';
 import { loadCourtTextures } from './court-textures';
@@ -20,11 +37,15 @@ import {
 } from './camera-placement';
 import { preparedDrawCost } from './gpu-calibration';
 import { ShotContinuation } from './scene-contract';
+import { LiquidGlassPass } from './liquid-glass-pass';
 import {
   ActiveFrameMonitor,
   renderDensity,
   sceneRenderRoute,
+  sceneMsaaSamples,
   shouldRenderContinuously,
+  shouldAnimateAmbient,
+  AmbientDrift,
 } from './scene-performance';
 import type {
   CourtPoint,
@@ -33,25 +54,25 @@ import type {
   StoryFrame,
   SceneQuality,
   CameraPlacement,
+  GlassSurface,
 } from './scene-contract';
 import {
   courtVertex,
+  courtPaintVertex,
   courtFragment,
-  trailVertex,
-  trailFragment,
+  courtRegionFragment,
 } from './shaders/court';
 
-const WIDTH = 15;
-const LENGTH = 14;
-const RIM = new THREE.Vector3(0, 3.05, -5.3);
+const WIDTH = COURT.width;
+const LENGTH = COURT.depth;
+const RIM = new THREE.Vector3(...RIM_WORLD);
 const AMBER = new THREE.Color('#FF5A1F');
 const clamp = (value: number) => THREE.MathUtils.clamp(value, 0, 1);
-const worldPoint = (point: CourtPoint) =>
-  new THREE.Vector3(
-    (clamp(point.x) - 0.5) * WIDTH,
-    0.018,
-    (clamp(point.y) - 0.5) * LENGTH,
-  );
+const worldPoint = (point: CourtPoint) => {
+  const position = courtToWorld({ x: clamp(point.x), y: clamp(point.y) });
+  position[1] = 0.018;
+  return new THREE.Vector3(...position);
+};
 
 /** No imported models or remote assets. The page owns input eligibility and score. */
 export async function createCourtScene(
@@ -69,6 +90,10 @@ export async function createCourtScene(
   let renderer: THREE.WebGLRenderer | undefined;
   let composer: EffectComposer | undefined;
   let animationFrame = 0;
+  let ambientTimer: ReturnType<typeof setTimeout> | undefined;
+  const ambient = new AmbientDrift();
+  let glassSurfaces: readonly GlassSurface[] = [];
+  let glassMode: 'webgl' | 'css' = 'css';
   let disposed = false;
   let paused = false;
   let failed = false;
@@ -77,13 +102,16 @@ export async function createCourtScene(
   let quality: SceneQuality = 'full';
   let frame: StoryFrame = { chapter: 'hero', progress: 0, active: true };
   let cameraPlacement: CameraPlacement | null = null;
+  let scoringRegion: CourtScoringRegion | null = null;
+  let scoringRegionPulse = false;
   const resolveCameraPose = createCameraPoseResolver();
   let appliedCameraPose: ReturnType<typeof resolveCameraPose> | undefined;
   let appliedIntroProgress = NaN;
   let flight: gsap.core.Timeline | undefined;
   const shotContinuation = new ShotContinuation();
   let introduction: gsap.core.Tween | undefined;
-  let trail: THREE.Mesh<THREE.TubeGeometry, THREE.ShaderMaterial> | undefined;
+  let trail: ReturnType<typeof createShotTrail> | undefined;
+  let preparationTrail: ReturnType<typeof createShotTrail> | undefined;
   const monitor = new ActiveFrameMonitor();
   let renderCount = 0;
   let changingUntil = 0;
@@ -138,6 +166,8 @@ export async function createCourtScene(
     if (disposed) return;
     disposed = true;
     cancelAnimationFrame(animationFrame);
+    clearTimeout(ambientTimer);
+    setGlassMode('css');
     introduction?.kill();
     shotContinuation.cancel();
     removeTrail();
@@ -160,16 +190,27 @@ export async function createCourtScene(
   let bloom: UnrealBloomPass | undefined;
   let fallbackAA: ShaderPass | undefined;
   let scenePass: AntialiasedScenePass | undefined;
+  let glass: LiquidGlassPass | undefined;
   let supportedSamples: number[] = [];
   let nativeSamples = 0;
   let resolutionQuery: MediaQueryList | undefined;
   let paint: THREE.ShaderMaterial | undefined;
-  let selection: THREE.Group | undefined;
-  let madeMarker: THREE.Group | undefined;
+  let regionHint:
+    THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial> | undefined;
+  let selection: ReturnType<typeof createShotMarker> | undefined;
+  let madeMarker: ReturnType<typeof createShotMarker> | undefined;
+  let flightBallGlow: ReturnType<typeof createFlightBallGlow> | undefined;
   let ball: THREE.Group | undefined;
   let idleBall: THREE.Group | undefined;
+  const ballMeshes: THREE.Mesh<
+    THREE.SphereGeometry,
+    THREE.MeshStandardMaterial
+  >[] = [];
+  let ballGeometries: THREE.SphereGeometry[] = [];
   let keyLight: THREE.SpotLight | undefined;
   let macroLight: THREE.SpotLight | undefined;
+  let movingShadow:
+    THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial> | undefined;
   let orangeRimLight: THREE.SpotLight | undefined;
   let hardware: ReturnType<typeof createCourtHardware> | undefined;
   let courtFloor: ReturnType<typeof createCourtFloor> | undefined;
@@ -183,14 +224,7 @@ export async function createCourtScene(
   let viewportHeight = 0;
 
   function requestRender() {
-    if (
-      !disposed &&
-      !paused &&
-      ready &&
-      frame.active &&
-      frame.chapter !== 'download' &&
-      !animationFrame
-    )
+    if (!disposed && !paused && ready && frame.active && !animationFrame)
       animationFrame = requestAnimationFrame(render);
   }
 
@@ -225,11 +259,7 @@ export async function createCourtScene(
     );
     // Retina already supplies four physical pixels per CSS pixel. Select the
     // supported sample count again when zoom or a move between displays changes density.
-    const sampleLimit = pixelRatio >= 1.5 ? 2 : 4;
-    const samples = Math.max(
-      0,
-      ...supportedSamples.filter((value) => value >= 2 && value <= sampleLimit),
-    );
+    const samples = sceneMsaaSamples(quality, pixelRatio, supportedSamples);
     if (scenePass && scenePass.target.samples !== samples) {
       scenePass.target.dispose();
       scenePass.target.samples = samples;
@@ -269,6 +299,11 @@ export async function createCourtScene(
   }
 
   function updateCamera() {
+    if (
+      (frame.chapter === 'experience' || !motionEnabled) &&
+      camera.view?.enabled
+    )
+      camera.clearViewOffset();
     const inputEnabled = String(canReceiveInput());
     if (canvas.dataset.inputEnabled !== inputEnabled)
       canvas.dataset.inputEnabled = inputEnabled;
@@ -302,25 +337,34 @@ export async function createCourtScene(
     // the camera rises. A constant 15mm near plane makes overhead paint fight
     // the wood despite their physical separation.
     const near = THREE.MathUtils.clamp(camera.position.y * 0.01, 0.015, 0.2);
-    if (camera.fov !== pose.fov || aspectChanged || camera.near !== near) {
+    const filmOffset = pose.filmOffset ?? 0;
+    if (
+      camera.fov !== pose.fov ||
+      aspectChanged ||
+      camera.near !== near ||
+      camera.filmOffset !== filmOffset
+    ) {
       camera.fov = pose.fov;
       camera.near = near;
+      camera.filmOffset = filmOffset;
       if (aspectChanged) camera.aspect = aspect;
       camera.updateProjectionMatrix();
     }
     camera.updateMatrixWorld();
-    canvas.dataset.cameraView =
-      frame.chapter === 'experience' &&
-      (!cameraPlacement || cameraPlacement.blend === 1 || !motionEnabled)
-        ? 'overhead'
-        : 'story';
+    canvas.dataset.cameraView = isOverheadReadingFrame(frame)
+      ? 'overhead'
+      : 'story';
     canvas.dataset.placementBlend = (cameraPlacement?.blend ?? 0).toFixed(4);
     if (paint) paint.uniforms.uReveal!.value = pose.reveal;
-    if (keyLight) keyLight.intensity = 130 * pose.light;
-    if (orangeRimLight) orangeRimLight.intensity = 125 * pose.light;
+    if (keyLight)
+      keyLight.intensity = COURT_LIGHTING.key.intensity * pose.light;
+    if (orangeRimLight)
+      orangeRimLight.intensity = COURT_LIGHTING.amber.intensity * pose.light;
     if (macroLight)
-      macroLight.intensity = 1.45 * (0.82 + intro.progress * 0.18);
-    scene.environmentIntensity = 0.1 * pose.light;
+      macroLight.intensity =
+        COURT_LIGHTING.macro.intensity * (0.82 + intro.progress * 0.18);
+    scene.environmentIntensity =
+      COURT_LIGHTING.environmentIntensity * pose.light;
     courtFloor?.setLight(pose.light);
     // A cinematic cutaway lets the overhead camera read the floor without roof hardware crossing it.
     hardware?.setCeilingVisibility(
@@ -331,6 +375,11 @@ export async function createCourtScene(
     // Height is continuous across all chapters, including reverse travel.
     const cutaway = THREE.MathUtils.smoothstep(camera.position.y, 8, 18);
     applyViewCutaway(cutaway);
+    if (
+      hardware?.setDetailForCamera(camera, bounds.height, quality) &&
+      renderer
+    )
+      renderer.shadowMap.needsUpdate = true;
     appliedCameraPose = pose;
     appliedIntroProgress = intro.progress;
   }
@@ -367,16 +416,25 @@ export async function createCourtScene(
       ready &&
       !paused &&
       frame.active &&
-      frame.chapter === 'experience' &&
+      isOverheadReadingFrame(frame) &&
       Boolean(cameraPlacement?.inputEnabled)
     );
   }
 
   function applyQuality(nextQuality: SceneQuality) {
     if (quality === nextQuality || disposed) return;
+    // A quality change also changes hardware LOD even at a stationary rest.
+    appliedCameraPose = undefined;
     quality = nextQuality;
+    courtFloor?.setQuality(quality);
     if (bloom) bloom.enabled = quality === 'full';
-    if (trail) trail.visible = quality === 'full';
+    trail?.setQuality(quality);
+    preparationTrail?.setQuality(quality);
+    selection?.setQuality(quality);
+    madeMarker?.setQuality(quality);
+    flightBallGlow?.setQuality(quality);
+    if (glass) glass.enabled = quality === 'full' && !glass.failed;
+    if (quality !== 'full') setGlassMode('css');
     canvas.dataset.quality = quality;
     options.onQualityChange?.(quality);
     resize();
@@ -384,20 +442,113 @@ export async function createCourtScene(
 
   function drawFrame() {
     if (!renderer || !composer) return;
+    const density = renderer.getPixelRatio();
+    canvas.dataset.shotTrail = trail?.visible ? 'visible' : 'hidden';
+    canvas.dataset.shotHalo = quality;
+    canvas.dataset.shotCorePixels = String(SHOT_VISUALS.trailCorePixels);
+    canvas.dataset.shotHead = String(
+      trail?.core.material.uniforms.uHead!.value ?? 0,
+    );
+    canvas.dataset.shotTail = String(
+      trail?.core.material.uniforms.uTail!.value ?? 0,
+    );
+    const hint = currentRegionHint();
+    if (regionHint) {
+      regionHint.visible = hint.regionId > 0;
+      regionHint.material.uniforms.uRegion!.value = hint.regionId;
+      regionHint.material.uniforms.uLightOpacity!.value = hint.lightOpacity;
+    }
+    canvas.dataset.scoringRegion = hint.regionId > 0 ? scoringRegion! : 'none';
+    canvas.dataset.regionPulsing = String(hint.pulsing);
+    for (const mesh of ballMeshes) {
+      if (!mesh.parent?.visible) continue;
+      const distance = camera.position.distanceTo(mesh.parent.position);
+      const radius =
+        (0.12 * viewportHeight) /
+        (2 *
+          Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) *
+          Math.max(0.13, distance));
+      const current = ballGeometries.indexOf(mesh.geometry);
+      const next =
+        radius > (current === 0 ? 80 : 110)
+          ? 0
+          : radius > (current === 1 ? 14 : 22)
+            ? 1
+            : 2;
+      if (ballGeometries[next] && current !== next) {
+        mesh.geometry = ballGeometries[next]!;
+        if (mesh.castShadow) renderer.shadowMap.needsUpdate = true;
+      }
+    }
+    // Reuse the selected sphere LOD for the outline in this same frame.
+    for (const effect of [
+      selection,
+      madeMarker,
+      flightBallGlow,
+      trail,
+      preparationTrail,
+    ])
+      effect?.updateView(camera, viewportWidth, viewportHeight, density);
+    const drifting = shouldAnimateAmbient({ ...frame, paused, motionEnabled });
+    const offset = ambient.sample(performance.now(), drifting);
+    if (drifting)
+      camera.setViewOffset(
+        viewportWidth,
+        viewportHeight,
+        offset.x,
+        offset.y,
+        viewportWidth,
+        viewportHeight,
+      );
+    if (glass?.enabled) {
+      const count = glass.setSurfaces(
+        glassSurfaces,
+        canvas.getBoundingClientRect(),
+      );
+      canvas.dataset.glassSurfaces = String(count);
+    } else {
+      canvas.dataset.glassSurfaces = '0';
+    }
     if (sceneRenderRoute(quality, nativeSamples) === 'direct') {
+      setGlassMode('css');
       // Default RGBA8 framebuffer applies ACES and sRGB in the material shaders.
       // Native MSAA retains sharp silhouettes without HDR resolves or fullscreen copies.
       renderer.setRenderTarget(null);
       renderer.render(scene, camera);
     } else {
-      composer.render();
+      try {
+        composer.render();
+      } catch (error) {
+        if (!glass?.failed) throw error;
+        // Optical failure is decorative: retry the court with the failed pass disabled.
+        setGlassMode('css');
+        composer.render();
+      }
     }
+  }
+
+  function setGlassMode(mode: 'webgl' | 'css') {
+    canvas.dataset.glass = mode;
+    if (mode === glassMode) return;
+    glassMode = mode;
+    options.onGlassChange?.(mode);
+  }
+
+  function currentRegionHint() {
+    return regionHintPresentation({
+      region: scoringRegion,
+      pulse: scoringRegionPulse,
+      motionEnabled,
+      paused,
+      reading: frame.active && isOverheadReadingFrame(frame),
+      elapsed: performance.now() / 1000,
+    });
   }
 
   function render(now: number) {
     animationFrame = 0;
     if (disposed || paused || !ready || !renderer || !composer) return;
-    if (!frame.active || frame.chapter === 'download') {
+    if (!frame.active) {
       canvas.dataset.rendering = 'off';
       monitor.reset();
       return;
@@ -420,6 +571,7 @@ export async function createCourtScene(
     const moving =
       intro.progress < 1 ||
       Boolean(introduction?.isActive() || (flight && !flight.paused())) ||
+      currentRegionHint().pulsing ||
       now < changingUntil;
     const continuous = shouldRenderContinuously({
       ...frame,
@@ -428,14 +580,27 @@ export async function createCourtScene(
       moving,
     });
     canvas.dataset.rendering = continuous ? 'active' : 'idle';
-    const sample = monitor.observe(now, continuous);
+    // A scroll flush and a scheduled RAF can share one displayed frame. The
+    // document timeline gives both the same token, so extra draws cannot create
+    // sub-millisecond performance samples or bypass active-frame monitoring.
+    const timelineTime = document.timeline.currentTime;
+    const sample = monitor.observe(
+      typeof timelineTime === 'number' ? timelineTime : now,
+      continuous,
+    );
     if (sample) {
       canvas.dataset.frameMs = sample.average.toFixed(2);
       canvas.dataset.frameP95 = sample.p95.toFixed(2);
       canvas.dataset.fps = (1000 / sample.average).toFixed(1);
       if (sample.changed) applyQuality(sample.quality);
     }
+    clearTimeout(ambientTimer);
     if (continuous) requestRender();
+    else if (shouldAnimateAmbient({ ...frame, paused, motionEnabled })) {
+      canvas.dataset.rendering = 'ambient';
+      // Deliberate reading cadence never enters the active-frame performance monitor.
+      ambientTimer = setTimeout(requestRender, 1000 / 24);
+    }
   }
 
   options.signal.addEventListener('abort', onAbort, { once: true });
@@ -461,10 +626,18 @@ export async function createCourtScene(
     renderer.shadowMap.needsUpdate = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.setClearColor('#0B0D0F', 1);
-    renderer.debug.onShaderError = () => fail('initialization');
+    renderer.debug.onShaderError = () => {
+      if (glass?.rendering) {
+        glass.failed = true;
+        glass.enabled = false;
+        throw new Error('Court glass shader failed');
+      }
+      fail('initialization');
+    };
     renderer.info.autoReset = false;
     // Three r186 creates a WebGL2 context; the installed declarations also retain the legacy union.
     const gl = renderer.getContext() as WebGL2RenderingContext;
+    const hasGpuTimer = !!gl.getExtension('EXT_disjoint_timer_query_webgl2');
     nativeSamples = gl.getContextAttributes()?.antialias
       ? Number(gl.getParameter(gl.SAMPLES))
       : 0;
@@ -486,11 +659,46 @@ export async function createCourtScene(
     }
 
     const pmrem = new THREE.PMREMGenerator(renderer);
-    const room = new RoomEnvironment();
+    // A single static environment capture follows the actual training-hall
+    // light directions; no reflector camera or per-frame environment capture.
+    const room = new THREE.Scene();
+    room.background = new THREE.Color('#1B2229');
+    const roomGeometry = new THREE.BoxGeometry(27, 9, 36);
+    const roomSurface = new THREE.MeshBasicMaterial({
+      color: '#65717A',
+      side: THREE.BackSide,
+    });
+    const roomShell = new THREE.Mesh(roomGeometry, roomSurface);
+    roomShell.position.set(0, 4.5, 2);
+    room.add(roomShell);
+    const emitters: THREE.Mesh[] = [];
+    for (const [lamp, brightness] of [
+      [COURT_LIGHTING.key, 3.5],
+      [COURT_LIGHTING.amber, 2.0],
+      [COURT_LIGHTING.macro, 0.6],
+    ] as const) {
+      const patch = new THREE.Mesh(
+        new THREE.PlaneGeometry(3.5, 1.2),
+        new THREE.MeshBasicMaterial({
+          color: new THREE.Color(lamp.color).multiplyScalar(brightness),
+          side: THREE.DoubleSide,
+        }),
+      );
+      patch.position.fromArray(lamp.position);
+      patch.lookAt(new THREE.Vector3(...lamp.target));
+      room.add(patch);
+      emitters.push(patch);
+    }
     const environment = own(pmrem.fromScene(room, 0.04));
     scene.environment = environment.texture;
-    scene.environmentIntensity = 0.1;
-    room.dispose();
+    scene.environmentIntensity = COURT_LIGHTING.environmentIntensity;
+    roomGeometry.dispose();
+    roomSurface.dispose();
+    for (const patch of emitters) {
+      patch.geometry.dispose();
+      (patch.material as THREE.Material).dispose();
+    }
+    room.clear();
     pmrem.dispose();
 
     const emissiveAmber = material({
@@ -510,11 +718,33 @@ export async function createCourtScene(
       emissiveIntensity: 0.28,
     });
 
-    add(new THREE.HemisphereLight('#BDCCD7', '#060504', 0.14));
-    keyLight = add(new THREE.SpotLight('#FFF0DF', 130, 48, 0.45, 0.78, 1.8));
-    keyLight.position.set(4, 10, 1);
-    keyLight.target.position.set(0, 0, -2);
-    add(keyLight.target);
+    const lighting = COURT_LIGHTING;
+    add(
+      new THREE.HemisphereLight(
+        lighting.hemisphere.skyColor,
+        lighting.hemisphere.groundColor,
+        lighting.hemisphere.intensity,
+      ),
+    );
+    const spot = (
+      spec: typeof lighting.key | typeof lighting.amber | typeof lighting.macro,
+    ) => {
+      const light = add(
+        new THREE.SpotLight(
+          spec.color,
+          spec.intensity,
+          spec.distance,
+          spec.angle,
+          spec.penumbra,
+          spec.decay,
+        ),
+      );
+      light.position.fromArray(spec.position);
+      light.target.position.fromArray(spec.target);
+      add(light.target);
+      return light;
+    };
+    keyLight = spot(lighting.key);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
     keyLight.shadow.bias = -0.00035;
@@ -522,40 +752,138 @@ export async function createCourtScene(
     keyLight.shadow.camera.near = 1;
     keyLight.shadow.camera.far = 29;
     own(keyLight.shadow);
-    orangeRimLight = add(
-      new THREE.SpotLight('#DE783F', 125, 40, 0.68, 0.85, 1.8),
+    orangeRimLight = spot(lighting.amber);
+    const coolLight = add(
+      new THREE.PointLight(
+        lighting.cool.color,
+        lighting.cool.intensity,
+        lighting.cool.distance,
+        lighting.cool.decay,
+      ),
     );
-    orangeRimLight.position.set(-5, 7.9, -7);
-    orangeRimLight.target.position.set(0, 2, -3);
-    add(orangeRimLight.target);
-    const coolLight = add(new THREE.PointLight('#A7BBC7', 38, 20, 2));
-    coolLight.position.set(7, 5, 5);
-    // The macro ball is lit by the same warm sideline direction as the arena.
-    macroLight = add(new THREE.SpotLight('#FFE4BE', 1.45, 3.6, 0.72, 0.7, 2));
-    macroLight.position.set(3.5, 0.72, 3.6);
-    macroLight.target.position.set(2.6, 0.13, 4.1);
-    add(macroLight.target);
-    const ballRim = add(new THREE.PointLight('#CE692D', 1.1, 2.2, 2));
-    ballRim.position.set(2.05, 0.2, 3.76);
+    coolLight.position.set(...lighting.cool.position);
+    macroLight = spot(lighting.macro);
+    const ballRim = add(
+      new THREE.PointLight(
+        lighting.ballRim.color,
+        lighting.ballRim.intensity,
+        lighting.ballRim.distance,
+        lighting.ballRim.decay,
+      ),
+    );
+    ballRim.position.set(...lighting.ballRim.position);
 
     // Continuous flooring, acoustic walls and ceiling luminaires establish an indoor court.
     // The floor has no exposed miniature-model edge in the pullback or overhead shots.
-    // Matte acoustic walls carry the ambient base finish; no view-dependent BRDF
-    // is visible here. Their contour lights remain separate emissive geometry.
-    const wall = own(new THREE.MeshBasicMaterial({ color: '#090E11' }));
+    // Bake a soft wall wash once so the structure reads below the ceiling lights.
+    // The left side stays subdued behind the opening title.
+    const wall = own(
+      new THREE.MeshBasicMaterial({ color: '#2A343B', vertexColors: true }),
+    );
     const shellLight = own(emissiveAmber.clone());
+    shellLight.emissiveIntensity = 0.65;
     shellSurfaces.push(wall, shellLight);
     arenaShell.name = 'arena-cutaway-shell';
     add(arenaShell);
-    box([27, 9, 0.24], [0, 4.4, -13.5], wall, arenaShell);
-    box([0.22, 8.8, 36], [-13.5, 4.3, 2], wall, arenaShell);
-    box([0.22, 8.8, 36], [13.5, 4.3, 2], wall, arenaShell);
-    box([26.8, 0.034, 0.045], [0, 0.48, -13.34], shellLight, arenaShell);
+    const wallSpans = [
+      -13.5,
+      ...REAR_ACCESS_PORTALS.centers.flatMap((center) => [
+        center - REAR_ACCESS_PORTALS.width / 2,
+        center + REAR_ACCESS_PORTALS.width / 2,
+      ]),
+      13.5,
+    ];
+    const solidWallSpans = [0, 2, 4].map(
+      (index) => [wallSpans[index]!, wallSpans[index + 1]!] as const,
+    );
+    const joinedBoxes = (
+      sections: ReadonlyArray<{
+        size: [number, number, number];
+        center: [number, number, number];
+      }>,
+      finish: THREE.Material,
+    ) => {
+      const segments = sections.map(({ size, center }) =>
+        new THREE.BoxGeometry(...size).translate(...center),
+      );
+      const joined = mergeGeometries(segments);
+      segments.forEach((segment) => segment.dispose());
+      if (!joined)
+        throw new Error('Arena wall sections must share geometry attributes');
+      return add(new THREE.Mesh(own(joined), finish), arenaShell);
+    };
+    const wallTop = 8.9;
+    const wallBottom = -0.1;
+    const doorwayTop = REAR_ACCESS_PORTALS.height;
+    const wallZ = REAR_ACCESS_PORTALS.wallFaceZ - 0.12;
+    const backWall = joinedBoxes(
+      [
+        {
+          size: [27, wallTop - doorwayTop, 0.24],
+          center: [0, (wallTop + doorwayTop) / 2, wallZ],
+        },
+        ...solidWallSpans.map(([left, right]) => ({
+          size: [right - left, doorwayTop - wallBottom, 0.24] as [
+            number,
+            number,
+            number,
+          ],
+          center: [
+            (left + right) / 2,
+            (doorwayTop + wallBottom) / 2,
+            wallZ,
+          ] as [number, number, number],
+        })),
+      ],
+      wall,
+    );
+    const walls = [
+      backWall,
+      box([0.22, 8.8, 36], [-13.5, 4.3, 2], wall, arenaShell),
+      box([0.22, 8.8, 36], [13.5, 4.3, 2], wall, arenaShell),
+    ];
+    for (const mesh of walls) {
+      const position = mesh.geometry.getAttribute('position');
+      const colors = new Float32Array(position.count * 3);
+      for (let index = 0; index < position.count; index++) {
+        const x = mesh.position.x + position.getX(index);
+        const y = mesh.position.y + position.getY(index);
+        const across = THREE.MathUtils.clamp((x + 13.5) / 27, 0, 1);
+        const height = THREE.MathUtils.clamp(y / 8.8, 0, 1);
+        const wash = 0.42 + 0.16 * height + 0.18 * across;
+        colors.set([wash, wash, wash], index * 3);
+      }
+      mesh.geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    }
+    // Stop the low accent at each access bay and clear the background behind
+    // the glass board in the basket close-up.
+    const guideSpans = [
+      [-13.35, wallSpans[1]!],
+      [wallSpans[2]!, -2.55],
+      [2.55, wallSpans[3]!],
+      [wallSpans[4]!, 13.35],
+    ] as const;
+    joinedBoxes(
+      guideSpans.map(([left, right]) => ({
+        size: [right - left, 0.029, 0.045],
+        center: [
+          (left + right) / 2,
+          0.48,
+          REAR_ACCESS_PORTALS.wallFaceZ + 0.04,
+        ],
+      })),
+      shellLight,
+    );
     arenaShell.traverse((part) => {
       if (part instanceof THREE.Mesh) part.castShadow = false;
     });
 
-    courtFloor = createCourtFloor({ own, mapleMap: textures.maple, rim: RIM });
+    courtFloor = createCourtFloor({
+      own,
+      mapleMap: textures.maple,
+      detailMap: textures.mapleDetail,
+      rim: RIM,
+    });
     add(courtFloor.mesh);
     const contactShadow = own(
       new THREE.ShaderMaterial({
@@ -580,10 +908,16 @@ export async function createCourtScene(
     );
     ballContact.rotation.x = -Math.PI / 2;
     ballContact.position.set(2.6, 0.008, 4.1);
+    const shotShadowMaterial = own(contactShadow.clone());
+    movingShadow = add(
+      new THREE.Mesh(own(new THREE.PlaneGeometry(1, 1)), shotShadowMaterial),
+    );
+    movingShadow.rotation.x = -Math.PI / 2;
+    movingShadow.visible = false;
     paint = own(
       new THREE.ShaderMaterial({
-        uniforms: { uReveal: { value: 0 } },
-        vertexShader: courtVertex,
+        uniforms: { ...courtFloor.paintUniforms, uReveal: { value: 0 } },
+        vertexShader: courtPaintVertex,
         fragmentShader: courtFragment,
         transparent: true,
         depthWrite: false,
@@ -593,11 +927,29 @@ export async function createCourtScene(
         toneMapped: true,
       }),
     );
-    const lines = add(
-      new THREE.Mesh(own(new THREE.PlaneGeometry(WIDTH, LENGTH)), paint),
-    );
+    const lines = add(new THREE.Mesh(courtFloor.paintGeometry, paint));
     lines.rotation.x = -Math.PI / 2;
     lines.position.y = 0.012;
+    regionHint = add(
+      new THREE.Mesh(
+        own(new THREE.PlaneGeometry(WIDTH, LENGTH)),
+        own(
+          new THREE.ShaderMaterial({
+            uniforms: { uRegion: { value: 0 }, uLightOpacity: { value: 0.08 } },
+            vertexShader: courtVertex,
+            fragmentShader: courtRegionFragment,
+            transparent: true,
+            depthWrite: false,
+            toneMapped: true,
+          }),
+        ),
+      ),
+    );
+    regionHint.rotation.x = -Math.PI / 2;
+    regionHint.position.y = 0.014;
+    // Compile this material alongside the court; uRegion=0 discards its pixels.
+    // drawFrame hides the mesh as soon as preparation starts drawing.
+    regionHint.visible = true;
     const keyWash = add(
       new THREE.Mesh(
         own(new THREE.PlaneGeometry(4.9, 5.8)),
@@ -635,21 +987,21 @@ export async function createCourtScene(
     leather.colorSpace = THREE.SRGBColorSpace;
     // Mirrored sampling joins the generated grain without a hard tile boundary.
     leather.wrapS = leather.wrapT = THREE.MirroredRepeatWrapping;
-    leather.repeat.set(6, 3);
+    leather.repeat.set(8, 4);
     leatherDetail.colorSpace = THREE.NoColorSpace;
     leatherDetail.wrapS = leatherDetail.wrapT = THREE.MirroredRepeatWrapping;
-    leatherDetail.repeat.set(6, 3);
+    leatherDetail.repeat.set(8, 4);
     const ballSurface = material({
       color: '#FFFFFF',
       map: leather,
       bumpMap: leatherDetail,
-      bumpScale: 0.00022,
-      roughness: 0.79,
+      bumpScale: 0.00015,
+      roughness: 0.74,
       metalness: 0,
     });
     // Surface channels, antialiased in screen space, keep the ball silhouette round.
     // Modelling these as exposed tubes made close-ups look like cables wrapped round a ball.
-    ballSurface.customProgramCacheKey = () => 'hoopito-eight-panel-leather-v3';
+    ballSurface.customProgramCacheKey = () => 'hoopito-eight-panel-leather-v4';
     ballSurface.onBeforeCompile = (shader) => {
       shader.vertexShader = shader.vertexShader
         .replace(
@@ -679,7 +1031,7 @@ export async function createCourtScene(
           float channel = min(straightChannel, curvedChannel);
           float channelAA = max(fwidth(channel), 0.0001);
           float rubber = 1.0 - smoothstep(0.0135 - channelAA * 0.5, 0.0135 + channelAA * 0.5, channel);
-          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.004, 0.003, 0.0025), rubber);
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.012, 0.009, 0.007), rubber);
         `,
         )
         .replace(
@@ -688,31 +1040,60 @@ export async function createCourtScene(
           THREE.ShaderChunk.normal_fragment_maps.replace(
             'dHdxy_fwd()',
             'dHdxy_fwd() * (1.0 - rubber)',
-          ),
+          ) +
+            `\nfloat channelRecess = -0.00085 * rubber;
+          normal = perturbNormalArb(-vViewPosition, normal, vec2(dFdx(channelRecess), dFdy(channelRecess)), faceDirection);`,
         );
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <roughnessmap_fragment>',
+        '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.62, rubber);',
+      );
     };
-    const sphereGeometry = own(new THREE.SphereGeometry(0.12, 96, 64));
-    const createBall = () => {
+    ballGeometries = [
+      [96, 64],
+      [48, 32],
+      [24, 16],
+    ].map(([width, height]) =>
+      own(new THREE.SphereGeometry(0.12, width, height)),
+    );
+    // The flight has its own material: feedback must stay visible without
+    // changing the idle macro ball's physical lighting or leather channels.
+    const compileLeather = ballSurface.onBeforeCompile.bind(ballSurface);
+    const flightBallSurface = own(ballSurface.clone());
+    flightBallSurface.customProgramCacheKey = () => 'hoopito-flight-leather-v1';
+    flightBallSurface.onBeforeCompile = (shader, webgl) => {
+      compileLeather(shader, webgl);
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <emissivemap_fragment>',
+        '#include <emissivemap_fragment>\ntotalEmissiveRadiance = diffuseColor.rgb * 0.82;',
+      );
+    };
+    const createBall = (surface: THREE.MeshStandardMaterial) => {
       const group = add(new THREE.Group());
-      const body = add(new THREE.Mesh(sphereGeometry, ballSurface), group);
+      const body = add(new THREE.Mesh(ballGeometries[0]!, surface), group);
+      ballMeshes.push(body);
       body.castShadow = true;
       body.receiveShadow = true;
       return group;
     };
-    idleBall = createBall();
+    idleBall = createBall(ballSurface);
+    // Fill the macro foreground depth first instead of shading wood behind it.
+    idleBall.renderOrder = -1;
     idleBall.position.set(2.6, 0.123, 4.1);
     idleBall.rotation.set(0.22, -0.38, 0.14);
-    ball = createBall();
+    ball = createBall(flightBallSurface);
+    flightBallGlow = own(createFlightBallGlow(ballMeshes[1]!));
+    add(flightBallGlow, ball);
     ball.visible = false;
     // Its moving projection is decorative; the hardware shadow stays cached throughout a shot.
     ball.traverse((object) => {
       if (object instanceof THREE.Mesh) object.castShadow = false;
     });
 
-    selection = createMarker('#FF5A1F', own);
+    selection = own(createShotMarker('#FF5A1F'));
     add(selection);
     selection.visible = false;
-    madeMarker = createMarker('#65A2FF', own);
+    madeMarker = own(createShotMarker('#65A2FF'));
     add(madeMarker);
     madeMarker.visible = false;
 
@@ -798,28 +1179,68 @@ export async function createCourtScene(
     // Three r186's bloom dispose omits this material.
     own(bloom.materialHighPassFilter);
     composer.addPass(bloom);
+    try {
+      glass = own(
+        new LiquidGlassPass(() => {
+          if (quality === 'full' && !glass?.failed && !disposed)
+            setGlassMode('webgl');
+        }),
+      );
+      composer.addPass(glass);
+    } catch {
+      setGlassMode('css');
+    }
     composer.addPass(own(new OutputPass()));
     fallbackAA = own(new ShaderPass(FXAAShader));
     composer.addPass(fallbackAA);
-    resize();
+    // Missing timing evidence cannot justify the expensive HDR/optical path.
+    // Select the conservative material branch before compiling or drawing it,
+    // including reduced-motion sessions which do not run active calibration.
+    if (!hasGpuTimer) {
+      applyQuality('density');
+      canvas.dataset.calibrationStatus = 'unavailable';
+      canvas.dataset.calibration = '[]';
+      monitor.quality = monitor.qualityCeiling = quality;
+    } else resize();
+    const yieldPreparation = async () => {
+      // A task boundary lets the page's eight-second deadline and cancellation
+      // run between driver calls; a resolved Promise would only yield a microtask.
+      await new Promise<void>((resolve) => setTimeout(resolve, 0));
+      if (disposed || options.signal.aborted)
+        throw new DOMException('Scene aborted', 'AbortError');
+    };
     // Compile upfront before main reveals the canvas; no frame-blocking asset fetch.
+    preparationTrail = own(add(createShotTrail({ x: 0.72, y: 0.65 })));
+    preparationTrail.setQuality(quality);
+    preparationTrail.setTime(0.9, 0);
+    // Keep its zero-alpha core/halo in the compile traversal.
+    preparationTrail.visible = true;
     const previousTarget = renderer.getRenderTarget();
     try {
+      // Hidden feedback still needs its direct/composer shader variants ready.
+      ball.visible = selection.visible = madeMarker.visible = true;
       // Warm both opaque and partially cutaway finishes before the first
       // scroll. Fully hidden meshes would skip their alpha shader variants.
       for (const cutaway of [0, 0.5]) {
         if (disposed || options.signal.aborted) break;
         applyViewCutaway(cutaway);
-        renderer.setRenderTarget(scenePass.target);
+        renderer.setRenderTarget(
+          sceneRenderRoute(quality, nativeSamples) === 'direct'
+            ? null
+            : scenePass.target,
+        );
         await renderer.compileAsync(scene, camera);
-        if (nativeSamples > 0 && !disposed && !options.signal.aborted) {
+        await yieldPreparation();
+        if (hasGpuTimer && nativeSamples > 0) {
           // Direct output has distinct tone-mapping/color-space defines.
           renderer.setRenderTarget(null);
           await renderer.compileAsync(scene, camera);
+          await yieldPreparation();
         }
       }
       canvas.dataset.cutawayPrepared = 'true';
     } finally {
+      ball.visible = selection.visible = madeMarker.visible = false;
       if (!disposed) {
         renderer.setRenderTarget(previousTarget);
         updateCamera();
@@ -830,8 +1251,9 @@ export async function createCourtScene(
     // Viewport or display density may have changed while shader compilation was pending.
     resize();
     drawFrame();
+    await yieldPreparation();
     if (failed) throw new Error('Court shaders could not initialize');
-    if (motionEnabled && !document.hidden) {
+    if (hasGpuTimer && motionEnabled && !document.hidden) {
       // A prepared GPU draw leaves room for native composition and page animation.
       // Probe the same ordered tiers before revealing the scene, while the matching
       // poster remains visible. Compilation and network delays are not evidence.
@@ -842,23 +1264,82 @@ export async function createCourtScene(
       }[] = [];
       const openingFrame = frame;
       const openingIntro = intro.progress;
+      const openingSurfaces = glassSurfaces;
+      // The page registers real rectangles after creation. Prepare the optical
+      // branch now with six realistic, non-overlapping cards, rather than timing
+      // an empty pass and discovering its shaders during the first scroll.
+      const bounds = canvas.getBoundingClientRect();
+      glassSurfaces = Array.from({ length: 6 }, (_, index) => ({
+        id: `optics-preparation-${index}`,
+        region: {
+          left: bounds.left + bounds.width * (0.06 + (index % 3) * 0.3),
+          top:
+            bounds.top + bounds.height * (0.14 + Math.floor(index / 3) * 0.4),
+          width: bounds.width * 0.26,
+          height: bounds.height * 0.32,
+        },
+        radius: 24,
+        opacity: 1,
+      }));
       const probeFrames: StoryFrame[] = [
         { chapter: 'hero', progress: 0, active: true },
         { chapter: 'scoring', progress: 0.5, active: true },
         { chapter: 'experience', progress: 0.25, active: true },
         { chapter: 'replay', progress: 0.5, active: true },
+        { chapter: 'download', progress: 0.5, active: true },
+        { chapter: 'community', progress: 0.5, active: true },
+        {
+          chapter: 'scoring',
+          progress: 0.5,
+          active: true,
+          cameraTrack: { from: 'hero', to: 'scoring', progress: 0.5 },
+        },
+        {
+          chapter: 'community',
+          progress: 0.5,
+          active: true,
+          cameraTrack: { from: 'download', to: 'community', progress: 0.5 },
+        },
       ];
+      const calibrationDeadline = performance.now() + 2200;
+      let measured = false;
       try {
         intro.progress = 1;
-        for (const candidate of ['full', 'effects', 'density'] as const) {
+        qualityProbe: for (const candidate of [
+          'full',
+          'effects',
+          'density',
+        ] as const) {
           if (candidate !== quality) applyQuality(candidate);
           const views: (typeof calibration)[number]['views'] = [];
           for (const probeFrame of probeFrames) {
+            await yieldPreparation();
+            if (performance.now() >= calibrationDeadline) break qualityProbe;
             frame = probeFrame;
             updateCamera();
+            const shotProbe = probeFrame.chapter === 'download';
+            hardware?.setNetImpact(shotProbe ? 0.8 : 0);
+            preparationTrail.setTime(1.08, shotProbe ? 0.7 : 0);
+            if (ball) {
+              ball.visible = shotProbe;
+              ball.position.fromArray(
+                sampleShotPose({ x: 0.72, y: 0.65 }, 1.3).position,
+              );
+            }
             // Warm the view before measuring: a macro shot cannot establish the
             // cost of a lit floor filling the buffer later in the story.
             drawFrame();
+            if (candidate === 'full' && probeFrame.chapter === 'hero') {
+              // Driver optimization can complete after link/first draw. Retain
+              // this cold sample separately; grade only the prepared pipeline.
+              const warmup = await preparedDrawCost(
+                gl,
+                drawFrame,
+                options.signal,
+              );
+              canvas.dataset.opticsWarmupMs =
+                warmup === null ? 'unavailable' : warmup.toFixed(3);
+            }
             const milliseconds = await preparedDrawCost(
               gl,
               drawFrame,
@@ -872,13 +1353,39 @@ export async function createCourtScene(
             ...views.map((view) => view.milliseconds),
           );
           calibration.push({ quality: candidate, milliseconds, views });
-          if (milliseconds <= 8) break;
+          if (milliseconds <= 8 || candidate === 'density') {
+            measured = true;
+            break;
+          }
         }
       } finally {
         frame = openingFrame;
         intro.progress = openingIntro;
+        glassSurfaces = openingSurfaces;
+        hardware?.setNetImpact(0);
+        if (ball) ball.visible = false;
         if (!disposed) updateCamera();
       }
+      // An unavailable or expired timer cannot certify a faster tier.
+      if (!measured && !disposed) {
+        applyQuality('density');
+        // The timer budget may expire before reaching the final tier. Prepare
+        // its real views too; these draws are warmup, never measured evidence.
+        try {
+          intro.progress = 1;
+          for (const probeFrame of probeFrames) {
+            await yieldPreparation();
+            frame = probeFrame;
+            updateCamera();
+            drawFrame();
+          }
+        } finally {
+          frame = openingFrame;
+          intro.progress = openingIntro;
+          if (!disposed) updateCamera();
+        }
+      }
+      canvas.dataset.calibrationStatus = measured ? 'measured' : 'unavailable';
       canvas.dataset.calibration = JSON.stringify(calibration);
       monitor.quality = quality;
       // A faster low-tier frame does not prove a more expensive tier fits.
@@ -886,6 +1393,10 @@ export async function createCourtScene(
       monitor.qualityCeiling = quality;
       monitor.reset();
     }
+    if (disposables.delete(preparationTrail)) preparationTrail.dispose();
+    preparationTrail = undefined;
+    // Warm the selected material branch before the matching poster is removed.
+    if (!disposed && !failed) drawFrame();
     if (disposed || failed || options.signal.aborted)
       throw new DOMException('Scene aborted', 'AbortError');
     ready = true;
@@ -894,6 +1405,7 @@ export async function createCourtScene(
     canvas.dataset.storyProgress = frame.progress.toFixed(4);
     canvas.dataset.renderCount = '0';
     options.onQualityChange?.(quality);
+    options.onGlassChange?.(glassMode);
     window.addEventListener('resize', resize, { passive: true });
     resizeObserver = new ResizeObserver(() => resize());
     resizeObserver.observe(canvas);
@@ -914,10 +1426,10 @@ export async function createCourtScene(
 
   function removeTrail() {
     if (!trail) return;
-    scene.remove(trail);
-    trail.geometry.dispose();
-    trail.material.dispose();
+    if (disposables.delete(trail)) trail.dispose();
     trail = undefined;
+    canvas.dataset.shotTrail = 'hidden';
+    canvas.dataset.shotHead = canvas.dataset.shotTail = '0';
   }
 
   function reset() {
@@ -927,12 +1439,21 @@ export async function createCourtScene(
     if (selection) selection.visible = false;
     if (madeMarker) madeMarker.visible = false;
     if (ball) ball.visible = false;
+    if (movingShadow) movingShadow.visible = false;
     hardware?.setNetImpact(0);
     if (renderer) renderer.shadowMap.needsUpdate = true;
     requestRender();
   }
 
   return {
+    setGlassSurfaces(surfaces) {
+      if (disposed) return;
+      glassSurfaces = surfaces.map((surface) => ({
+        ...surface,
+        region: { ...surface.region },
+      }));
+      requestRender();
+    },
     setCameraPlacement(nextPlacement) {
       if (disposed) return;
       let next = normalizeCameraPlacement(nextPlacement);
@@ -942,7 +1463,7 @@ export async function createCourtScene(
       const previous = cameraPlacement;
       const sameGeometry =
         previous === next ||
-        Boolean(
+        (Boolean(
           previous &&
           next &&
           previous.blend === next.blend &&
@@ -950,10 +1471,14 @@ export async function createCourtScene(
           previous.region.top === next.region.top &&
           previous.region.width === next.region.width &&
           previous.region.height === next.region.height,
-        );
+        ) &&
+          JSON.stringify(previous?.restRegion) ===
+            JSON.stringify(next?.restRegion));
       if (sameGeometry && previous?.inputEnabled === next?.inputEnabled) return;
       cameraPlacement = next;
-      updateCamera();
+      // Placement and story arrive in one DOM commit. Apply the final pair at
+      // setStoryFrame/render, while projection queries still synchronize on demand.
+      canvas.dataset.inputEnabled = String(canReceiveInput());
       if (!sameGeometry) {
         changingUntil = performance.now() + 160;
         requestRender();
@@ -998,10 +1523,19 @@ export async function createCourtScene(
         !viewportChanged &&
         frame.chapter === nextFrame.chapter &&
         frame.progress === progress &&
-        frame.active === nextFrame.active
+        frame.active === nextFrame.active &&
+        frame.cameraTrack?.from === nextFrame.cameraTrack?.from &&
+        frame.cameraTrack?.to === nextFrame.cameraTrack?.to &&
+        frame.cameraTrack?.progress === nextFrame.cameraTrack?.progress
       )
         return;
-      frame = { ...nextFrame, progress };
+      frame = {
+        ...nextFrame,
+        progress,
+        ...(nextFrame.cameraTrack
+          ? { cameraTrack: { ...nextFrame.cameraTrack } }
+          : {}),
+      };
       canvas.dataset.chapter = frame.chapter;
       canvas.dataset.storyProgress = progress.toFixed(4);
       canvas.dataset.inputEnabled = String(canReceiveInput());
@@ -1010,8 +1544,10 @@ export async function createCourtScene(
         intro.progress = 1;
       }
       changingUntil = performance.now() + 160;
-      if (!frame.active || frame.chapter === 'download') {
+      if (!frame.active) {
         cancelAnimationFrame(animationFrame);
+        clearTimeout(ambientTimer);
+        ambient.suspend();
         animationFrame = 0;
         monitor.reset();
         canvas.dataset.rendering = 'off';
@@ -1023,10 +1559,24 @@ export async function createCourtScene(
     },
     presentFrame() {
       if (disposed || !renderer || !composer) return;
-      resize();
+      if (
+        canvas.clientWidth !== viewportWidth ||
+        canvas.clientHeight !== viewportHeight
+      )
+        resize();
       updateCamera();
       drawFrame();
       canvas.dataset.presentedChapter = frame.chapter;
+    },
+    flushFrame() {
+      if (disposed || paused || !ready || !frame.active) return;
+      cancelAnimationFrame(animationFrame);
+      clearTimeout(ambientTimer);
+      animationFrame = 0;
+      const timelineTime = document.timeline.currentTime;
+      render(
+        typeof timelineTime === 'number' ? timelineTime : performance.now(),
+      );
     },
     exportFrame() {
       if (disposed || !renderer || !composer)
@@ -1039,6 +1589,16 @@ export async function createCourtScene(
       if (disposed || !selection) return;
       selection.visible = point !== null;
       if (point) selection.position.copy(worldPoint(point));
+      requestRender();
+    },
+    setScoringRegion(region, pulse) {
+      if (
+        disposed ||
+        (scoringRegion === region && scoringRegionPulse === pulse)
+      )
+        return;
+      scoringRegion = region;
+      scoringRegionPulse = pulse;
       requestRender();
     },
     setMadePoint(point) {
@@ -1062,100 +1622,58 @@ export async function createCourtScene(
         requestRender();
         return;
       }
-      const launch = worldPoint(point);
-      launch.y = 1.2;
-      const apex = launch.clone().lerp(RIM, 0.5);
-      apex.y = Math.max(5.2, 4.4 + launch.distanceTo(RIM) * 0.12);
-      const arc = new THREE.QuadraticBezierCurve3(launch, apex, RIM);
-      const trailSurface = new THREE.ShaderMaterial({
-        uniforms: { uHead: { value: 0 }, uOpacity: { value: 0.86 } },
-        vertexShader: trailVertex,
-        fragmentShader: trailFragment,
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-      });
-      trail = add(
-        new THREE.Mesh(
-          new THREE.TubeGeometry(arc, 64, 0.035, 8, false),
-          trailSurface,
-        ),
-      );
-      trail.visible = quality === 'full';
+      trail = own(add(createShotTrail(point)));
+      trail.setQuality(quality);
       const flyingBall = ball;
       const marker = madeMarker;
       const flightTrail = trail;
-      flyingBall.position.copy(launch);
-      flyingBall.visible = true;
-      const motion = { progress: 0, fall: 0, rebound: 0 };
+      const motion = { elapsed: 0 };
       flight = gsap.timeline();
       const currentFlight = flight;
       const shotGeneration = shotContinuation.begin(point, () => {
         currentFlight.kill();
         if (flight === currentFlight) flight = undefined;
       });
-      flight
-        .to(motion, {
-          progress: 1,
-          duration: SHOT_TIMING.flight,
-          ease: 'none',
-          onUpdate() {
-            if (disposed || !shotContinuation.isCurrent(shotGeneration)) return;
-            arc.getPoint(motion.progress, flyingBall.position);
-            flyingBall.rotation.set(
-              motion.progress * Math.PI * 3.4,
-              motion.progress * Math.PI * 1.8,
-              0.15,
-            );
-            flightTrail.material.uniforms.uHead!.value = motion.progress;
-            requestRender();
-          },
-        })
-        .to(motion, {
-          fall: 1,
-          duration: SHOT_TIMING.swish,
-          ease: 'power2.in',
-          onUpdate() {
-            if (disposed || !shotContinuation.isCurrent(shotGeneration)) return;
-            flyingBall.position.y = RIM.y - motion.fall * 0.95;
-            hardware?.setNetImpact(Math.sin(motion.fall * Math.PI));
-            flightTrail.material.uniforms.uOpacity!.value =
-              (1 - motion.fall) * 0.86;
-            requestRender();
-          },
-          onComplete() {
-            if (disposed || !shotContinuation.isCurrent(shotGeneration)) return;
-            flyingBall.visible = false;
-            hardware?.setNetImpact(0);
-            if (renderer) renderer.shadowMap.needsUpdate = true;
-            marker.position.copy(worldPoint(point));
-            marker.scale.set(1, 1, 1);
-            marker.visible = true;
-            removeTrail();
-            requestRender();
-          },
-        })
-        .to(motion, {
-          rebound: 1,
-          duration: SHOT_TIMING.rebound,
-          ease: 'none',
-          onUpdate() {
-            if (disposed || !shotContinuation.isCurrent(shotGeneration)) return;
-            hardware?.setNetImpact(
-              netResponse(
-                SHOT_TIMING.mark + motion.rebound * SHOT_TIMING.rebound,
-              ),
-            );
-            requestRender();
-          },
-          onComplete() {
-            if (disposed || !shotContinuation.isCurrent(shotGeneration)) return;
-            hardware?.setNetImpact(0);
-            shotContinuation.complete(shotGeneration);
-            flight = undefined;
-            requestRender();
-          },
-        });
+      const applyShot = () => {
+        if (disposed || !shotContinuation.isCurrent(shotGeneration)) return;
+        const pose = sampleShotPose(point, motion.elapsed);
+        flyingBall.position.fromArray(pose.position);
+        flyingBall.rotation.set(...pose.rotation);
+        flyingBall.visible = pose.visible;
+        hardware?.setNetImpact(pose.netImpact);
+        if (movingShadow) {
+          movingShadow.visible = pose.visible;
+          movingShadow.position.fromArray(pose.shadow.center);
+          movingShadow.scale.set(pose.shadow.scale[0], pose.shadow.scale[1], 1);
+          movingShadow.material.uniforms.uOpacity!.value = pose.shadow.opacity;
+        }
+        if (trail === flightTrail) {
+          flightTrail.setTime(motion.elapsed, pose.trailOpacity);
+          if (pose.recorded) removeTrail();
+        }
+        if (pose.recorded && !marker.visible) {
+          marker.position.copy(worldPoint(point));
+          marker.scale.set(1, 1, 1);
+          marker.visible = true;
+        }
+        requestRender();
+      };
+      currentFlight.to(motion, {
+        elapsed: SHOT_TIMING.total,
+        duration: SHOT_TIMING.total,
+        ease: 'none',
+        onUpdate: applyShot,
+        onComplete() {
+          if (disposed || !shotContinuation.isCurrent(shotGeneration)) return;
+          applyShot();
+          hardware?.setNetImpact(0);
+          if (movingShadow) movingShadow.visible = false;
+          shotContinuation.complete(shotGeneration);
+          flight = undefined;
+          requestRender();
+        },
+      });
+      applyShot();
       // Render the same instant before the canvas is revealed. Suppressed
       // callbacks would skip the marker/net transitions when adopting rebound.
       if (time > 0) currentFlight.seek(time, false);
@@ -1166,6 +1684,7 @@ export async function createCourtScene(
     setMotionEnabled(enabled) {
       if (disposed || motionEnabled === enabled) return;
       motionEnabled = enabled;
+      ambient.suspend();
       monitor.reset();
       if (!enabled) {
         introduction?.kill();
@@ -1174,6 +1693,7 @@ export async function createCourtScene(
         flight = undefined;
         removeTrail();
         if (ball) ball.visible = false;
+        if (movingShadow) movingShadow.visible = false;
         hardware?.setNetImpact(0);
         if (renderer) renderer.shadowMap.needsUpdate = true;
         selection?.scale.set(1, 1, 1);
@@ -1183,9 +1703,11 @@ export async function createCourtScene(
     setPaused(nextPaused) {
       if (disposed || paused === nextPaused) return;
       paused = nextPaused;
+      ambient.suspend();
       updateCamera();
       if (paused) {
         cancelAnimationFrame(animationFrame);
+        clearTimeout(ambientTimer);
         animationFrame = 0;
         flight?.pause();
         introduction?.pause();
@@ -1269,41 +1791,4 @@ function makeLeatherTexture() {
     context.fill();
   }
   return new THREE.CanvasTexture(canvas);
-}
-
-function createMarker(
-  color: string,
-  own: <T extends { dispose(): void }>(resource: T) => T,
-) {
-  const group = new THREE.Group();
-  const surface = own(
-    new THREE.MeshBasicMaterial({
-      color,
-      transparent: true,
-      opacity: 0.95,
-      depthWrite: false,
-      toneMapped: true,
-    }),
-  );
-  const ring = new THREE.Mesh(
-    own(new THREE.RingGeometry(0.32, 0.36, 48)),
-    surface,
-  );
-  ring.rotation.x = -Math.PI / 2;
-  group.add(ring);
-  const dot = new THREE.Mesh(own(new THREE.CircleGeometry(0.06, 20)), surface);
-  dot.rotation.x = -Math.PI / 2;
-  dot.position.y = 0.002;
-  group.add(dot);
-  for (let index = 0; index < 4; index += 1) {
-    const tick = new THREE.Mesh(
-      own(new THREE.BoxGeometry(0.05, 0.012, 0.16)),
-      surface,
-    );
-    const angle = (index * Math.PI) / 2;
-    tick.position.set(Math.sin(angle) * 0.47, 0.004, Math.cos(angle) * 0.47);
-    tick.rotation.y = angle;
-    group.add(tick);
-  }
-  return group;
 }

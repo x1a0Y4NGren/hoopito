@@ -1,6 +1,13 @@
 import { chromium } from '@playwright/test';
 import { createServer } from 'node:http';
-import { readFile, mkdir, writeFile, readdir, access } from 'node:fs/promises';
+import {
+  readFile,
+  mkdir,
+  writeFile,
+  readdir,
+  access,
+  stat,
+} from 'node:fs/promises';
 import { resolve, relative, extname, sep } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
@@ -71,6 +78,7 @@ const buildManifest = [];
 for (const name of buildFiles
   .filter((name) => /\.[a-z0-9]+$/i.test(name))
   .sort()) {
+  if (!(await stat(resolve(dist, name))).isFile()) continue;
   const bytes = await readFile(resolve(dist, name));
   buildManifest.push({
     path: name.replaceAll('\\', '/'),
@@ -232,7 +240,11 @@ try {
           images: [...document.querySelectorAll('img')]
             .filter((image) => {
               const bounds = image.getBoundingClientRect();
-              return bounds.top < innerHeight && bounds.bottom > 0;
+              return (
+                Boolean(image.currentSrc || image.getAttribute('src')) &&
+                bounds.top < innerHeight &&
+                bounds.bottom > 0
+              );
             })
             .map((image) => ({
               source: new URL(image.currentSrc || image.src).pathname,
@@ -258,7 +270,9 @@ try {
         );
         const heroArtBytes = requests
           .filter((resource) =>
-            /\/art\/(?:arena-(?:tall|wide)-|basketball-)/.test(resource.path),
+            /\/art\/(?:scene-mobile(?:-[a-z-]+)?\.|arena-(?:tall|wide)-|basketball-)/.test(
+              resource.path,
+            ),
           )
           .reduce((total, resource) => total + resource.transferred, 0);
         const desktopAssetsRequested = requests.filter((resource) =>

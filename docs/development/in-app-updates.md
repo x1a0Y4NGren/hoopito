@@ -1,6 +1,6 @@
 # Android 应用内更新
 
-当前开发源码提供此功能，已发布的 2.0.1 APK 不包含更新器。首次启用需要手动安装包含此功能的新正式版；本地开发不会自动发布 APK、更新旧 Release 或部署官网。
+从 2.1.0 开始提供此功能，2.0.1 APK 不包含更新器。2.0.1 用户需要先手动安装一次 2.1.0 或更高版本；本地开发不会自动发布 APK、更新旧 Release 或部署官网。
 
 ## 使用方式
 
@@ -14,7 +14,7 @@
 
 `lib/core/update/` 包含版本信息解析、有界 HTTPS 请求、设置存储、平台通道和状态控制器；`lib/app/app_update_host.dart` 负责启动检查、前台进度刷新及提醒，更新页面只负责展示和用户动作。版本按设备 PackageManager 返回的数值 versionCode 比较，字符串版本仅用于显示。
 
-启动开关存储在现有 app_settings 的 `updates.preferences.v1`，沿用完整备份对普通设置的处理。下载任务 ID、候选版本及临时状态存储在原生 `app_update_v1` 私有偏好中，下载文件属于 App 的专用目录；它们不进入比赛 JSON 备份。数据库仍为 schema 3，JSON 仍为格式 2。
+启动开关存储在现有 app_settings 的 `updates.preferences.v1`，沿用完整备份对普通设置的处理。下载任务 ID、候选版本及临时状态存储在原生 `app_update_v1` 私有偏好中，下载文件属于 App 的专用目录；它们不进入比赛 JSON 备份。更新器本身不增加数据库表；当前开发源码因[连续对局](continuous-matches.md)升级为 schema 4，JSON 仍为格式 2。
 
 原生通道 `io.github.x1a0y4ngren.hooptrace/app_update` 仅注册到前台 Activity 引擎，自动备份的无界面引擎不检查更新。后台线程处理文件复制、摘要及 APK 身份校验。只有私有 `files/updates/` 下的已验证 APK 能由非导出的 FileProvider 临时授权给系统安装器；外部暂存文件不作为安装入口。校验包括大小、SHA-256、包名、版本、最低 API 和已安装应用当前签名。
 
@@ -26,7 +26,11 @@
 
 主源是 `https://hoopito.com/updates/android/stable.json`，主源失败或格式无效才尝试 GitHub 最新正式发行的 `android-update.json`。每个源最多等待 8 秒，版本信息最多 64 KiB，自动失败静默，手动失败可重试。
 
-官网的发行元数据是已发布稳定版的来源，不随尚未发行的开发版本自动提升。官网更新文件与 GitHub 附件由同一个序列化函数生成；版本文件重新验证缓存，带版本号的 APK 地址保持不可变。生成、校验命令及先发布附件再更新官网的顺序见 [website/README](../../website/README.md#发行信息维护) 和[发布清单](../release/release-checklist.md)。当前 2.0.1 Release 没有该附件；两个线上入口均未提供信息时必须报告检查失败，不能假称已是最新。
+官网的发行元数据是已发布稳定版的来源。官网更新文件与 GitHub 附件由同一个序列化函数生成。版本文件重新验证缓存，带版本号的 APK 地址保持不可变。生成、校验命令及先发布附件再更新官网的顺序见 [website/README](../../website/README.md#发行信息维护) 和[发布清单](../release/release-checklist.md)。v2.1.1 的 `android-update.json` 已随 [GitHub Release](https://github.com/x1a0Y4NGren/hoopito/releases/tag/v2.1.1) 发布并通过匿名回读。v2.0.1 用户需要先手动安装一次新版才能使用更新器。
+
+网站源码的稳定版本和生产 feed 仍为 v2.1.0。2026-11-07 实测官网返回 HTTP 200 和 versionCode 6。客户端会采用有效的官网信息，因此 v2.1.0 可能暂不提示已在 GitHub 发布的 v2.1.1。需要升级时可从 GitHub 手动下载安装。
+
+本次 API 36 模拟器上的 v2.1.1 手动重试检查成功，并根据现有官网版本返回已是最新。API 24 模拟器上的两版在线检查都失败，平台探针报告官网 TLS 信任锚不可用、GitHub 连接超时。新版在应用内提示、下载和安装的完整线上流程仍待验证。两个线上入口均不可用时，手动检查应显示失败并提供重试。设备与线上回执见 [v2.1.1 发行记录](../release/v2.1.1-release-record.md#官网与应用内更新)。
 
 网络及权限说明见 [PRIVACY](../../PRIVACY.md)。核心记录始终离线，版本请求不附带比赛、球员、设置或设备标识。后续商店或 F-Droid 渠道接入需单独评审分发策略及签名兼容性。
 
