@@ -540,13 +540,13 @@
     },
     {
       "output": "public/art/scene-poster-compact.webp",
-      "bytes": 24796,
-      "sha256": "39b426b3b9c4a285d23af8472efa3c803339e0e17325fd3a10ec10bf0eef29fa",
-      "source": "website/assets/art/source/scene-poster-compact-2026-11-18T06-15-47-249Z.webp",
-      "source_sha256": "4fc0e5420d649fd0cfa56e87efe47cab4021fa3d401c7df8faa30ed223625fd2",
+      "bytes": 24784,
+      "sha256": "4e80cc6dec6cf279fea3f5ba5a58f573f98a9b6934b090b21a9121579138ad2c",
+      "source": "website/assets/art/source/scene-poster-compact-2026-12-15T11-06-15-816Z.webp",
+      "source_sha256": "00195acac895f89d736c0da940bf308d20ede5aa9964851c53ef63bc6d263846",
       "capture_record": "website/assets/art/scene-poster.json",
-      "capture_record_sha256": "56ccd62a5553ae7067c3edc2f24f5a10fa16db18117766d01c431603695488cb",
-      "captured_with": "157.0.8103.40; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r186",
+      "capture_record_sha256": "f24ed5d4b8d10687d6eec6c85414f904907dbe34fbc60f3d9307d094fc9366f9",
+      "captured_with": "159.0.8154.58; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r187",
       "source_inputs": [
         {
           "path": "src/scripts/main.ts",
@@ -602,7 +602,7 @@
         },
         {
           "path": "src/scripts/court-scene.ts",
-          "sha256": "b980eec2ccc0459857d31c7eca2b661850dc926a51ce2fc3307e7cbfc1939f00"
+          "sha256": "37197ac1b5dd9a3aa0b6848842c4ea4cc1c255a7f1c93771f0dbc76b4ab5c938"
         },
         {
           "path": "src/scripts/camera-placement.ts",
@@ -866,7 +866,7 @@
         },
         {
           "path": "package-lock.json",
-          "sha256": "d6a9e698942cf477ae9f89920746dcfac1b4f2a7c4d3825a9c977bfcb11da494"
+          "sha256": "9ef40be2b7fa0a5e0dc27b6ee0c49b26e7b025c46d3d524ed5a704f18043d6f8"
         },
         {
           "path": "scripts/export-scene-poster.mjs",
@@ -886,13 +886,13 @@
     },
     {
       "output": "public/art/scene-poster-standard.webp",
-      "bytes": 44320,
-      "sha256": "c2687ff2a928f1fba48d26965e1458b8ad2a16ec5cde6ec619c1d46fb1828c15",
-      "source": "website/assets/art/source/scene-poster-standard-2026-11-18T06-15-47-249Z.webp",
-      "source_sha256": "f3921ad114c22ca4b1db566de5200200b24022d5646b5f2954ee53d31d2a5db1",
+      "bytes": 44840,
+      "sha256": "e849e94adebe289a9757858158c025ceb0dcf1c8c31904b227b7a3e3efa3043e",
+      "source": "website/assets/art/source/scene-poster-standard-2026-12-15T11-06-15-816Z.webp",
+      "source_sha256": "a1501c8e3e6711b76a43041295a64d00c4c6c68cc29a4d6b78f08ae74bf6c37a",
       "capture_record": "website/assets/art/scene-poster.json",
-      "capture_record_sha256": "56ccd62a5553ae7067c3edc2f24f5a10fa16db18117766d01c431603695488cb",
-      "captured_with": "157.0.8103.40; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r186",
+      "capture_record_sha256": "f24ed5d4b8d10687d6eec6c85414f904907dbe34fbc60f3d9307d094fc9366f9",
+      "captured_with": "159.0.8154.58; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r187",
       "source_inputs": [
         {
           "path": "src/scripts/main.ts",
@@ -948,7 +948,7 @@
         },
         {
           "path": "src/scripts/court-scene.ts",
-          "sha256": "b980eec2ccc0459857d31c7eca2b661850dc926a51ce2fc3307e7cbfc1939f00"
+          "sha256": "37197ac1b5dd9a3aa0b6848842c4ea4cc1c255a7f1c93771f0dbc76b4ab5c938"
         },
         {
           "path": "src/scripts/camera-placement.ts",
@@ -1212,7 +1212,7 @@
         },
         {
           "path": "package-lock.json",
-          "sha256": "d6a9e698942cf477ae9f89920746dcfac1b4f2a7c4d3825a9c977bfcb11da494"
+          "sha256": "9ef40be2b7fa0a5e0dc27b6ee0c49b26e7b025c46d3d524ed5a704f18043d6f8"
         },
         {
           "path": "scripts/export-scene-poster.mjs",
@@ -1232,13 +1232,13 @@
     },
     {
       "output": "public/art/scene-mobile.webp",
-      "bytes": 10974,
-      "sha256": "9caadf9d3dd579a8f70ba33483df13883219ad9b597a4cdb12b4bc0e4da84dd5",
-      "source": "website/assets/art/source/scene-poster-mobile-2026-11-18T06-15-47-249Z.webp",
-      "source_sha256": "f3921ad114c22ca4b1db566de5200200b24022d5646b5f2954ee53d31d2a5db1",
+      "bytes": 10828,
+      "sha256": "4c70650e7d75962f77076d16451307a717ce42c443666736991efe0b2d60728e",
+      "source": "website/assets/art/source/scene-poster-mobile-2026-12-15T11-06-15-816Z.webp",
+      "source_sha256": "a1501c8e3e6711b76a43041295a64d00c4c6c68cc29a4d6b78f08ae74bf6c37a",
       "capture_record": "website/assets/art/scene-poster.json",
-      "capture_record_sha256": "56ccd62a5553ae7067c3edc2f24f5a10fa16db18117766d01c431603695488cb",
-      "captured_with": "157.0.8103.40; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r186",
+      "capture_record_sha256": "f24ed5d4b8d10687d6eec6c85414f904907dbe34fbc60f3d9307d094fc9366f9",
+      "captured_with": "159.0.8154.58; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r187",
       "source_inputs": [
         {
           "path": "src/scripts/main.ts",
@@ -1294,7 +1294,7 @@
         },
         {
           "path": "src/scripts/court-scene.ts",
-          "sha256": "b980eec2ccc0459857d31c7eca2b661850dc926a51ce2fc3307e7cbfc1939f00"
+          "sha256": "37197ac1b5dd9a3aa0b6848842c4ea4cc1c255a7f1c93771f0dbc76b4ab5c938"
         },
         {
           "path": "src/scripts/camera-placement.ts",
@@ -1558,7 +1558,7 @@
         },
         {
           "path": "package-lock.json",
-          "sha256": "d6a9e698942cf477ae9f89920746dcfac1b4f2a7c4d3825a9c977bfcb11da494"
+          "sha256": "9ef40be2b7fa0a5e0dc27b6ee0c49b26e7b025c46d3d524ed5a704f18043d6f8"
         },
         {
           "path": "scripts/export-scene-poster.mjs",
@@ -1588,13 +1588,13 @@
     },
     {
       "output": "public/art/scene-poster-wide.webp",
-      "bytes": 70652,
-      "sha256": "3312328346384246d863a23347569c7c4d2b7118514ee75119944ffb46f92dec",
-      "source": "website/assets/art/source/scene-poster-wide-2026-11-18T06-15-47-249Z.webp",
-      "source_sha256": "999eaaf699d48f81d5499e1633ae366475744961b5baf6f7d302b67cdc985d83",
+      "bytes": 73414,
+      "sha256": "be3bd3b6f800dd049dbd59ce6bc8ab95a86736575be328690883bad498792d5a",
+      "source": "website/assets/art/source/scene-poster-wide-2026-12-15T11-06-15-816Z.webp",
+      "source_sha256": "684bfeff1680f864ea47fe7abe7fe9e813be553cff10434fdc9467f4174ff505",
       "capture_record": "website/assets/art/scene-poster.json",
-      "capture_record_sha256": "56ccd62a5553ae7067c3edc2f24f5a10fa16db18117766d01c431603695488cb",
-      "captured_with": "157.0.8103.40; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r186",
+      "capture_record_sha256": "f24ed5d4b8d10687d6eec6c85414f904907dbe34fbc60f3d9307d094fc9366f9",
+      "captured_with": "159.0.8154.58; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r187",
       "source_inputs": [
         {
           "path": "src/scripts/main.ts",
@@ -1650,7 +1650,7 @@
         },
         {
           "path": "src/scripts/court-scene.ts",
-          "sha256": "b980eec2ccc0459857d31c7eca2b661850dc926a51ce2fc3307e7cbfc1939f00"
+          "sha256": "37197ac1b5dd9a3aa0b6848842c4ea4cc1c255a7f1c93771f0dbc76b4ab5c938"
         },
         {
           "path": "src/scripts/camera-placement.ts",
@@ -1914,7 +1914,7 @@
         },
         {
           "path": "package-lock.json",
-          "sha256": "d6a9e698942cf477ae9f89920746dcfac1b4f2a7c4d3825a9c977bfcb11da494"
+          "sha256": "9ef40be2b7fa0a5e0dc27b6ee0c49b26e7b025c46d3d524ed5a704f18043d6f8"
         },
         {
           "path": "scripts/export-scene-poster.mjs",
@@ -1934,13 +1934,13 @@
     },
     {
       "output": "public/art/scene-poster-demo-compact.webp",
-      "bytes": 5806,
-      "sha256": "3db03c976ff9cd0f6188e7f34e50c93731ed6b4cf91d561e92ee6e53a4f0dbe3",
-      "source": "website/assets/art/source/scene-poster-demo-compact-2026-11-18T06-15-47-249Z.webp",
-      "source_sha256": "0a0c99f1a257ca48c479103f0d7160549a61c61ab7181297fa2c3ab153c075aa",
+      "bytes": 5862,
+      "sha256": "6fd16390f64acc4d733e2ccf71e1d621ddf9e77056b9cfc2415219b0d550b27d",
+      "source": "website/assets/art/source/scene-poster-demo-compact-2026-12-15T11-06-15-816Z.webp",
+      "source_sha256": "bcb004a58ffe8c29dad15cf60d9f16ed0de0704a8da77c091177a7caef4e1513",
       "capture_record": "website/assets/art/scene-poster.json",
-      "capture_record_sha256": "56ccd62a5553ae7067c3edc2f24f5a10fa16db18117766d01c431603695488cb",
-      "captured_with": "157.0.8103.40; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r186",
+      "capture_record_sha256": "f24ed5d4b8d10687d6eec6c85414f904907dbe34fbc60f3d9307d094fc9366f9",
+      "captured_with": "159.0.8154.58; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r187",
       "source_inputs": [
         {
           "path": "src/scripts/main.ts",
@@ -1996,7 +1996,7 @@
         },
         {
           "path": "src/scripts/court-scene.ts",
-          "sha256": "b980eec2ccc0459857d31c7eca2b661850dc926a51ce2fc3307e7cbfc1939f00"
+          "sha256": "37197ac1b5dd9a3aa0b6848842c4ea4cc1c255a7f1c93771f0dbc76b4ab5c938"
         },
         {
           "path": "src/scripts/camera-placement.ts",
@@ -2260,7 +2260,7 @@
         },
         {
           "path": "package-lock.json",
-          "sha256": "d6a9e698942cf477ae9f89920746dcfac1b4f2a7c4d3825a9c977bfcb11da494"
+          "sha256": "9ef40be2b7fa0a5e0dc27b6ee0c49b26e7b025c46d3d524ed5a704f18043d6f8"
         },
         {
           "path": "scripts/export-scene-poster.mjs",
@@ -2280,13 +2280,13 @@
     },
     {
       "output": "public/art/scene-poster-demo-standard.webp",
-      "bytes": 8328,
-      "sha256": "9fae62181b5a58dc06a9e5a17ba60e18f003ac6a2976a9ed1b0887d9915b2c56",
-      "source": "website/assets/art/source/scene-poster-demo-standard-2026-11-18T06-15-47-249Z.webp",
-      "source_sha256": "37099fa8d820d8176ba96a6afd72c49797c93b64043b90a1925ed4f4adaa28d2",
+      "bytes": 8106,
+      "sha256": "732021e685f0c921a447981c3226cf3c161826367b2b2e0ea0b3d15b0acdde27",
+      "source": "website/assets/art/source/scene-poster-demo-standard-2026-12-15T11-06-15-816Z.webp",
+      "source_sha256": "287279e6b90b55a884350184dba69e46a64c7775b7a6371915efaf6489502e4f",
       "capture_record": "website/assets/art/scene-poster.json",
-      "capture_record_sha256": "56ccd62a5553ae7067c3edc2f24f5a10fa16db18117766d01c431603695488cb",
-      "captured_with": "157.0.8103.40; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r186",
+      "capture_record_sha256": "f24ed5d4b8d10687d6eec6c85414f904907dbe34fbc60f3d9307d094fc9366f9",
+      "captured_with": "159.0.8154.58; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r187",
       "source_inputs": [
         {
           "path": "src/scripts/main.ts",
@@ -2342,7 +2342,7 @@
         },
         {
           "path": "src/scripts/court-scene.ts",
-          "sha256": "b980eec2ccc0459857d31c7eca2b661850dc926a51ce2fc3307e7cbfc1939f00"
+          "sha256": "37197ac1b5dd9a3aa0b6848842c4ea4cc1c255a7f1c93771f0dbc76b4ab5c938"
         },
         {
           "path": "src/scripts/camera-placement.ts",
@@ -2606,7 +2606,7 @@
         },
         {
           "path": "package-lock.json",
-          "sha256": "d6a9e698942cf477ae9f89920746dcfac1b4f2a7c4d3825a9c977bfcb11da494"
+          "sha256": "9ef40be2b7fa0a5e0dc27b6ee0c49b26e7b025c46d3d524ed5a704f18043d6f8"
         },
         {
           "path": "scripts/export-scene-poster.mjs",
@@ -2627,12 +2627,12 @@
     {
       "output": "public/art/scene-poster-demo-wide.webp",
       "bytes": 11484,
-      "sha256": "f78e56eb0f5b99722a9b17016cc914b93be72f1a6184ea3e920d352faa877bc2",
-      "source": "website/assets/art/source/scene-poster-demo-wide-2026-11-18T06-15-47-249Z.webp",
-      "source_sha256": "d303ec85431c87acba9261613d50fa49e0ab916c7cbe2e9fab9ac5d0afd8ddd8",
+      "sha256": "51653818cc294c2790f3f4f22c47329ec76e938ac2082cad59842c560c154ffe",
+      "source": "website/assets/art/source/scene-poster-demo-wide-2026-12-15T11-06-15-816Z.webp",
+      "source_sha256": "3ee0c8881ea3a7ba1d97f1bcca1141797f726a3c5f11aa9a2c00f28d4e0c7570",
       "capture_record": "website/assets/art/scene-poster.json",
-      "capture_record_sha256": "56ccd62a5553ae7067c3edc2f24f5a10fa16db18117766d01c431603695488cb",
-      "captured_with": "157.0.8103.40; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r186",
+      "capture_record_sha256": "f24ed5d4b8d10687d6eec6c85414f904907dbe34fbc60f3d9307d094fc9366f9",
+      "captured_with": "159.0.8154.58; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r187",
       "source_inputs": [
         {
           "path": "src/scripts/main.ts",
@@ -2688,7 +2688,7 @@
         },
         {
           "path": "src/scripts/court-scene.ts",
-          "sha256": "b980eec2ccc0459857d31c7eca2b661850dc926a51ce2fc3307e7cbfc1939f00"
+          "sha256": "37197ac1b5dd9a3aa0b6848842c4ea4cc1c255a7f1c93771f0dbc76b4ab5c938"
         },
         {
           "path": "src/scripts/camera-placement.ts",
@@ -2952,7 +2952,7 @@
         },
         {
           "path": "package-lock.json",
-          "sha256": "d6a9e698942cf477ae9f89920746dcfac1b4f2a7c4d3825a9c977bfcb11da494"
+          "sha256": "9ef40be2b7fa0a5e0dc27b6ee0c49b26e7b025c46d3d524ed5a704f18043d6f8"
         },
         {
           "path": "scripts/export-scene-poster.mjs",
@@ -2972,13 +2972,13 @@
     },
     {
       "output": "public/art/scene-mobile-hero.webp",
-      "bytes": 31138,
-      "sha256": "f4e9b3dde82a53489ba382dd7659e7c510636d7a3de3d5cf9d9db4fe522d206d",
-      "source": "website/assets/art/source/scene-poster-mobile-hero-2026-11-18T06-15-47-249Z.webp",
-      "source_sha256": "909d54b53eaecbf906dd8e90d3e22177b77a45de3c220a64622494b001633c43",
+      "bytes": 31074,
+      "sha256": "4952f6dee45cb94d0d7425594acc85db37a7f40aa32c7888798c13f41e09f296",
+      "source": "website/assets/art/source/scene-poster-mobile-hero-2026-12-15T11-06-15-816Z.webp",
+      "source_sha256": "502e84f48fce96e6192183644c4f1d36ecd765216b1e9ffe91e4ab500258f392",
       "capture_record": "website/assets/art/scene-poster.json",
-      "capture_record_sha256": "56ccd62a5553ae7067c3edc2f24f5a10fa16db18117766d01c431603695488cb",
-      "captured_with": "157.0.8103.40; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r186",
+      "capture_record_sha256": "f24ed5d4b8d10687d6eec6c85414f904907dbe34fbc60f3d9307d094fc9366f9",
+      "captured_with": "159.0.8154.58; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r187",
       "source_inputs": [
         {
           "path": "src/scripts/main.ts",
@@ -3034,7 +3034,7 @@
         },
         {
           "path": "src/scripts/court-scene.ts",
-          "sha256": "b980eec2ccc0459857d31c7eca2b661850dc926a51ce2fc3307e7cbfc1939f00"
+          "sha256": "37197ac1b5dd9a3aa0b6848842c4ea4cc1c255a7f1c93771f0dbc76b4ab5c938"
         },
         {
           "path": "src/scripts/camera-placement.ts",
@@ -3298,7 +3298,7 @@
         },
         {
           "path": "package-lock.json",
-          "sha256": "d6a9e698942cf477ae9f89920746dcfac1b4f2a7c4d3825a9c977bfcb11da494"
+          "sha256": "9ef40be2b7fa0a5e0dc27b6ee0c49b26e7b025c46d3d524ed5a704f18043d6f8"
         },
         {
           "path": "scripts/export-scene-poster.mjs",
@@ -3328,13 +3328,13 @@
     },
     {
       "output": "public/art/scene-mobile-court.webp",
-      "bytes": 23460,
-      "sha256": "fb3fa0c27fc10de455e65d92cfb3c4d9e2745323887a6e7441bc0b01ce2a010c",
-      "source": "website/assets/art/source/scene-poster-mobile-court-2026-11-18T06-15-47-249Z.webp",
-      "source_sha256": "cdb5f21d2e5041273163647324bb6536752ac85586c6ed9601fb172feb4b3099",
+      "bytes": 23570,
+      "sha256": "1e172109d5b677248d2f28f5c9fd14a208e3204b6304afdef70a37f63ce275d7",
+      "source": "website/assets/art/source/scene-poster-mobile-court-2026-12-15T11-06-15-816Z.webp",
+      "source_sha256": "3d54634cc1f03090325cfb533c1d5b8fdd2e3ea603b1c3f5f4965fd79937e7e2",
       "capture_record": "website/assets/art/scene-poster.json",
-      "capture_record_sha256": "56ccd62a5553ae7067c3edc2f24f5a10fa16db18117766d01c431603695488cb",
-      "captured_with": "157.0.8103.40; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r186",
+      "capture_record_sha256": "f24ed5d4b8d10687d6eec6c85414f904907dbe34fbc60f3d9307d094fc9366f9",
+      "captured_with": "159.0.8154.58; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r187",
       "source_inputs": [
         {
           "path": "src/scripts/main.ts",
@@ -3390,7 +3390,7 @@
         },
         {
           "path": "src/scripts/court-scene.ts",
-          "sha256": "b980eec2ccc0459857d31c7eca2b661850dc926a51ce2fc3307e7cbfc1939f00"
+          "sha256": "37197ac1b5dd9a3aa0b6848842c4ea4cc1c255a7f1c93771f0dbc76b4ab5c938"
         },
         {
           "path": "src/scripts/camera-placement.ts",
@@ -3654,7 +3654,7 @@
         },
         {
           "path": "package-lock.json",
-          "sha256": "d6a9e698942cf477ae9f89920746dcfac1b4f2a7c4d3825a9c977bfcb11da494"
+          "sha256": "9ef40be2b7fa0a5e0dc27b6ee0c49b26e7b025c46d3d524ed5a704f18043d6f8"
         },
         {
           "path": "scripts/export-scene-poster.mjs",
@@ -3684,13 +3684,13 @@
     },
     {
       "output": "public/art/scene-mobile-hoop.webp",
-      "bytes": 19386,
-      "sha256": "e1fbf07c4dfea11b7e11f1875ff0bb18e3f8efe9ebdcffe435a87db82f574ac7",
-      "source": "website/assets/art/source/scene-poster-mobile-hoop-2026-11-18T06-15-47-249Z.webp",
-      "source_sha256": "4541362b7e08d9a14fcd0a4476fb24b0b1bf39dbb3a3dc088c6150f31ab24c0a",
+      "bytes": 19468,
+      "sha256": "9d83d03454c79fb8bf90d99986a733960d62c37f22ac2be08104c96e5bcd345a",
+      "source": "website/assets/art/source/scene-poster-mobile-hoop-2026-12-15T11-06-15-816Z.webp",
+      "source_sha256": "d21dd2e6b2893fdfe80c7804fc16d18c4bb5e4a2f691162fc39d3ba4516ceec2",
       "capture_record": "website/assets/art/scene-poster.json",
-      "capture_record_sha256": "56ccd62a5553ae7067c3edc2f24f5a10fa16db18117766d01c431603695488cb",
-      "captured_with": "157.0.8103.40; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r186",
+      "capture_record_sha256": "f24ed5d4b8d10687d6eec6c85414f904907dbe34fbc60f3d9307d094fc9366f9",
+      "captured_with": "159.0.8154.58; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r187",
       "source_inputs": [
         {
           "path": "src/scripts/main.ts",
@@ -3746,7 +3746,7 @@
         },
         {
           "path": "src/scripts/court-scene.ts",
-          "sha256": "b980eec2ccc0459857d31c7eca2b661850dc926a51ce2fc3307e7cbfc1939f00"
+          "sha256": "37197ac1b5dd9a3aa0b6848842c4ea4cc1c255a7f1c93771f0dbc76b4ab5c938"
         },
         {
           "path": "src/scripts/camera-placement.ts",
@@ -4010,7 +4010,7 @@
         },
         {
           "path": "package-lock.json",
-          "sha256": "d6a9e698942cf477ae9f89920746dcfac1b4f2a7c4d3825a9c977bfcb11da494"
+          "sha256": "9ef40be2b7fa0a5e0dc27b6ee0c49b26e7b025c46d3d524ed5a704f18043d6f8"
         },
         {
           "path": "scripts/export-scene-poster.mjs",
@@ -5137,7 +5137,7 @@
         },
         {
           "path": "src/scripts/court-scene.ts",
-          "sha256": "b980eec2ccc0459857d31c7eca2b661850dc926a51ce2fc3307e7cbfc1939f00"
+          "sha256": "37197ac1b5dd9a3aa0b6848842c4ea4cc1c255a7f1c93771f0dbc76b4ab5c938"
         },
         {
           "path": "src/scripts/court-textures.ts",
@@ -5425,7 +5425,7 @@
       "bytes": 112963,
       "sha256": "b74a382dbdedb119fab75e8b0d2f2c07153cbfe1ec1646e35f0add5921572cfa",
       "source": "scripts/prepare-assets.mjs",
-      "source_sha256": "99c2677574b4ce507a8367a46e8927beb8434fd7c5fdd030f91eedfc9d5ffe1b",
+      "source_sha256": "db917ce58642c65f3326995daaf77c963dd232a660bf8f546832b5d67e887e3a",
       "source_dependencies": [
         {
           "source": "assets/icons/hoopito-app-icon-foreground.png",
@@ -5462,7 +5462,7 @@
       "source": "node_modules/astro/LICENSE",
       "source_sha256": "4aa72be797aad0e5e21827eaae6a1df9e122d7a401f07d2c308a6b9a5f0e1278",
       "package": "astro",
-      "version": "7.4.0",
+      "version": "7.4.11",
       "license": "MIT",
       "transformation": "Verbatim upstream package license"
     },
@@ -5473,7 +5473,7 @@
       "source": "node_modules/three/LICENSE",
       "source_sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
       "package": "three",
-      "version": "0.186.1",
+      "version": "0.187.0",
       "license": "MIT",
       "transformation": "Verbatim upstream package license"
     },
@@ -5524,11 +5524,11 @@
     {
       "output": "public/licenses/GSAP.txt",
       "bytes": 567,
-      "sha256": "6c1ecb1f4b5c4c3afb65b184dbc2e5f38925cd17847e9907af2cb1b531ca7aea",
+      "sha256": "81e981fe76f1abe9219d4adbe473bbd8b8c975b4ef9c3808b7dc534864533169",
       "source": "node_modules/gsap/package.json",
       "package": "gsap",
-      "version": "3.15.0",
-      "source_sha256": "85cc13e31f7a3cd124b587a40f545f265f47d0dfb9a556bb122d70fc0fca3459",
+      "version": "3.15.1",
+      "source_sha256": "bb007d5ec76d1cf381d61609e8553eb798c9b307cd8b195e439a50cb559328a4",
       "license": "Standard No Charge GSAP License",
       "license_url": "https://gsap.com/community/standard-license/",
       "transformation": "License identification and authoritative source link; no claim of MIT licensing"

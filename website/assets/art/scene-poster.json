@@ -1,13 +1,13 @@
 {
   "version": 3,
   "source_hash_encoding": "utf8-lf",
-  "captured_at": "2026-11-18T06:15:58.210Z",
+  "captured_at": "2026-12-15T11:06:28.654Z",
   "generated_by": "node scripts/export-scene-poster.mjs",
   "capture_method": "The actual production page scene observed at its dynamic factory export; no second renderer or authored capture pose.",
-  "browser": "157.0.8103.40",
+  "browser": "159.0.8154.58",
   "compiled_scene": {
-    "path": "_astro/court-scene.BvsW_6Yv.js",
-    "sha256": "e747660d035b33b98c9268aead2df8b7f2cfd2ed6183b8ce1b2c9fa9fe0e2fa1"
+    "path": "_astro/court-scene.CizftYSP.js",
+    "sha256": "30571e7a5b08f51256d266cabe15f9e7c9f016f389039b50bf068d9ecf9c6d0a"
   },
   "source_inputs": [
     {
@@ -64,7 +64,7 @@
     },
     {
       "path": "src/scripts/court-scene.ts",
-      "sha256": "b980eec2ccc0459857d31c7eca2b661850dc926a51ce2fc3307e7cbfc1939f00"
+      "sha256": "37197ac1b5dd9a3aa0b6848842c4ea4cc1c255a7f1c93771f0dbc76b4ab5c938"
     },
     {
       "path": "src/scripts/camera-placement.ts",
@@ -328,7 +328,7 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "d6a9e698942cf477ae9f89920746dcfac1b4f2a7c4d3825a9c977bfcb11da494"
+      "sha256": "9ef40be2b7fa0a5e0dc27b6ee0c49b26e7b025c46d3d524ed5a704f18043d6f8"
     },
     {
       "path": "scripts/export-scene-poster.mjs",
@@ -338,8 +338,8 @@
   "captures": [
     {
       "id": "compact",
-      "source": "source/scene-poster-compact-2026-11-18T06-15-47-249Z.webp",
-      "source_sha256": "4fc0e5420d649fd0cfa56e87efe47cab4021fa3d401c7df8faa30ed223625fd2",
+      "source": "source/scene-poster-compact-2026-12-15T11-06-15-816Z.webp",
+      "source_sha256": "00195acac895f89d736c0da940bf308d20ede5aa9964851c53ef63bc6d263846",
       "viewport": {
         "width": 1024,
         "height": 768,
@@ -374,7 +374,7 @@
         "height": 768
       },
       "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-      "engine": "three.js r186",
+      "engine": "three.js r187",
       "width": 1024,
       "height": 768,
       "pixel_ratio": 1,
@@ -384,8 +384,8 @@
     },
     {
       "id": "standard",
-      "source": "source/scene-poster-standard-2026-11-18T06-15-47-249Z.webp",
-      "source_sha256": "f3921ad114c22ca4b1db566de5200200b24022d5646b5f2954ee53d31d2a5db1",
+      "source": "source/scene-poster-standard-2026-12-15T11-06-15-816Z.webp",
+      "source_sha256": "a1501c8e3e6711b76a43041295a64d00c4c6c68cc29a4d6b78f08ae74bf6c37a",
       "viewport": {
         "width": 1440,
         "height": 900,
@@ -420,7 +420,7 @@
         "height": 900
       },
       "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-      "engine": "three.js r186",
+      "engine": "three.js r187",
       "width": 1440,
       "height": 900,
       "pixel_ratio": 1,
@@ -430,8 +430,8 @@
     },
     {
       "id": "mobile",
-      "source": "source/scene-poster-mobile-2026-11-18T06-15-47-249Z.webp",
-      "source_sha256": "f3921ad114c22ca4b1db566de5200200b24022d5646b5f2954ee53d31d2a5db1",
+      "source": "source/scene-poster-mobile-2026-12-15T11-06-15-816Z.webp",
+      "source_sha256": "a1501c8e3e6711b76a43041295a64d00c4c6c68cc29a4d6b78f08ae74bf6c37a",
       "viewport": {
         "width": 1440,
         "height": 900,
@@ -466,7 +466,7 @@
         "height": 900
       },
       "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-      "engine": "three.js r186",
+      "engine": "three.js r187",
       "width": 1440,
       "height": 900,
       "pixel_ratio": 1,
@@ -476,8 +476,8 @@
     },
     {
       "id": "wide",
-      "source": "source/scene-poster-wide-2026-11-18T06-15-47-249Z.webp",
-      "source_sha256": "999eaaf699d48f81d5499e1633ae366475744961b5baf6f7d302b67cdc985d83",
+      "source": "source/scene-poster-wide-2026-12-15T11-06-15-816Z.webp",
+      "source_sha256": "684bfeff1680f864ea47fe7abe7fe9e813be553cff10434fdc9467f4174ff505",
       "viewport": {
         "width": 1920,
         "height": 1080,
@@ -512,7 +512,7 @@
         "height": 1080
       },
       "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-      "engine": "three.js r186",
+      "engine": "three.js r187",
       "width": 1920,
       "height": 1080,
       "pixel_ratio": 1,
@@ -522,8 +522,8 @@
     },
     {
       "id": "demo-compact",
-      "source": "source/scene-poster-demo-compact-2026-11-18T06-15-47-249Z.webp",
-      "source_sha256": "0a0c99f1a257ca48c479103f0d7160549a61c61ab7181297fa2c3ab153c075aa",
+      "source": "source/scene-poster-demo-compact-2026-12-15T11-06-15-816Z.webp",
+      "source_sha256": "bcb004a58ffe8c29dad15cf60d9f16ed0de0704a8da77c091177a7caef4e1513",
       "viewport": {
         "width": 1024,
         "height": 768,
@@ -558,7 +558,7 @@
         "height": 768
       },
       "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-      "engine": "three.js r186",
+      "engine": "three.js r187",
       "width": 1024,
       "height": 768,
       "pixel_ratio": 1,
@@ -568,8 +568,8 @@
     },
     {
       "id": "demo-standard",
-      "source": "source/scene-poster-demo-standard-2026-11-18T06-15-47-249Z.webp",
-      "source_sha256": "37099fa8d820d8176ba96a6afd72c49797c93b64043b90a1925ed4f4adaa28d2",
+      "source": "source/scene-poster-demo-standard-2026-12-15T11-06-15-816Z.webp",
+      "source_sha256": "287279e6b90b55a884350184dba69e46a64c7775b7a6371915efaf6489502e4f",
       "viewport": {
         "width": 1440,
         "height": 900,
@@ -604,7 +604,7 @@
         "height": 900
       },
       "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-      "engine": "three.js r186",
+      "engine": "three.js r187",
       "width": 1440,
       "height": 900,
       "pixel_ratio": 1,
@@ -614,8 +614,8 @@
     },
     {
       "id": "demo-wide",
-      "source": "source/scene-poster-demo-wide-2026-11-18T06-15-47-249Z.webp",
-      "source_sha256": "d303ec85431c87acba9261613d50fa49e0ab916c7cbe2e9fab9ac5d0afd8ddd8",
+      "source": "source/scene-poster-demo-wide-2026-12-15T11-06-15-816Z.webp",
+      "source_sha256": "3ee0c8881ea3a7ba1d97f1bcca1141797f726a3c5f11aa9a2c00f28d4e0c7570",
       "viewport": {
         "width": 1920,
         "height": 1080,
@@ -650,7 +650,7 @@
         "height": 1080
       },
       "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-      "engine": "three.js r186",
+      "engine": "three.js r187",
       "width": 1920,
       "height": 1080,
       "pixel_ratio": 1,
@@ -660,8 +660,8 @@
     },
     {
       "id": "mobile-hero",
-      "source": "source/scene-poster-mobile-hero-2026-11-18T06-15-47-249Z.webp",
-      "source_sha256": "909d54b53eaecbf906dd8e90d3e22177b77a45de3c220a64622494b001633c43",
+      "source": "source/scene-poster-mobile-hero-2026-12-15T11-06-15-816Z.webp",
+      "source_sha256": "502e84f48fce96e6192183644c4f1d36ecd765216b1e9ffe91e4ab500258f392",
       "viewport": {
         "width": 2560,
         "height": 1600,
@@ -696,7 +696,7 @@
         "height": 1600
       },
       "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-      "engine": "three.js r186",
+      "engine": "three.js r187",
       "width": 2560,
       "height": 1600,
       "pixel_ratio": 1,
@@ -706,8 +706,8 @@
     },
     {
       "id": "mobile-court",
-      "source": "source/scene-poster-mobile-court-2026-11-18T06-15-47-249Z.webp",
-      "source_sha256": "cdb5f21d2e5041273163647324bb6536752ac85586c6ed9601fb172feb4b3099",
+      "source": "source/scene-poster-mobile-court-2026-12-15T11-06-15-816Z.webp",
+      "source_sha256": "3d54634cc1f03090325cfb533c1d5b8fdd2e3ea603b1c3f5f4965fd79937e7e2",
       "viewport": {
         "width": 2560,
         "height": 1600,
@@ -742,7 +742,7 @@
         "height": 1600
       },
       "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-      "engine": "three.js r186",
+      "engine": "three.js r187",
       "width": 2560,
       "height": 1600,
       "pixel_ratio": 1,
@@ -752,8 +752,8 @@
     },
     {
       "id": "mobile-hoop",
-      "source": "source/scene-poster-mobile-hoop-2026-11-18T06-15-47-249Z.webp",
-      "source_sha256": "4541362b7e08d9a14fcd0a4476fb24b0b1bf39dbb3a3dc088c6150f31ab24c0a",
+      "source": "source/scene-poster-mobile-hoop-2026-12-15T11-06-15-816Z.webp",
+      "source_sha256": "d21dd2e6b2893fdfe80c7804fc16d18c4bb5e4a2f691162fc39d3ba4516ceec2",
       "viewport": {
         "width": 2560,
         "height": 1600,
@@ -788,7 +788,7 @@
         "height": 1600
       },
       "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-      "engine": "three.js r186",
+      "engine": "three.js r187",
       "width": 2560,
       "height": 1600,
       "pixel_ratio": 1,
