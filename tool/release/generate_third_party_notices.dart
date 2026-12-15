@@ -90,9 +90,9 @@ Future<void> main() async {
     exitCode = 6;
     return;
   }
-  if (!androidComponents.contains('androidx.work:work-runtime-ktx:2.11.2')) {
+  if (!androidComponents.contains('androidx.work:work-runtime-ktx:2.12.0')) {
     stderr.writeln(
-      'Android runtime manifest does not contain WorkManager 2.11.2.',
+      'Android runtime manifest does not contain WorkManager 2.12.0.',
     );
     exitCode = 7;
     return;
