@@ -635,7 +635,7 @@ export async function createCourtScene(
       fail('initialization');
     };
     renderer.info.autoReset = false;
-    // Three r186 creates a WebGL2 context; the installed declarations also retain the legacy union.
+    // Three r187 creates a WebGL2 context; the installed declarations also retain the legacy union.
     const gl = renderer.getContext() as WebGL2RenderingContext;
     const hasGpuTimer = !!gl.getExtension('EXT_disjoint_timer_query_webgl2');
     nativeSamples = gl.getContextAttributes()?.antialias
@@ -1176,7 +1176,7 @@ export async function createCourtScene(
     bloom = own(
       new UnrealBloomPass(new THREE.Vector2(1024, 768), 0.28, 0.4, 1.1),
     );
-    // Three r186's bloom dispose omits this material.
+    // Three r187's bloom dispose omits this material.
     own(bloom.materialHighPassFilter);
     composer.addPass(bloom);
     try {

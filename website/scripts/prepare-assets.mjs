@@ -680,12 +680,12 @@ for (const [packageName, licenseFilename] of [
 await output(
   'licenses/GSAP.txt',
   Buffer.from(
-    `GSAP and ScrollTrigger 3.15.0\nLibrary notice: Copyright 2008-2026, GreenSock. All rights reserved.\nStandard license notice: Copyright (c) 2025 Webflow. All rights reserved.\n\nDistributed under the Standard \"No Charge\" GSAP License, not the MIT License.\nThe license allows implementation on websites and digital interfaces, subject\nto its terms and restrictions. The upstream license and notices continue to\napply to the bundled library.\n\nAuthoritative license: https://gsap.com/community/standard-license/\nPackage metadata: https://www.npmjs.com/package/gsap/v/3.15.0\n`,
+    `GSAP and ScrollTrigger 3.15.1\nLibrary notice: Copyright 2008-2026, GreenSock. All rights reserved.\nStandard license notice: Copyright (c) 2025 Webflow. All rights reserved.\n\nDistributed under the Standard \"No Charge\" GSAP License, not the MIT License.\nThe license allows implementation on websites and digital interfaces, subject\nto its terms and restrictions. The upstream license and notices continue to\napply to the bundled library.\n\nAuthoritative license: https://gsap.com/community/standard-license/\nPackage metadata: https://www.npmjs.com/package/gsap/v/3.15.1\n`,
   ),
   {
     source: 'node_modules/gsap/package.json',
     package: 'gsap',
-    version: '3.15.0',
+    version: '3.15.1',
     source_sha256: sha256(
       await readFile(join(websiteRoot, 'node_modules/gsap/package.json')),
     ),
