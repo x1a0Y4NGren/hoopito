@@ -1,7 +1,7 @@
 63a22dd60f40fff082ac3e09afa507f6787da36df76ded2fbe145fa233e22c21  assets/hoopito_voice/decoder-epoch-13-avg-2-chunk-16-left-64.onnx
 408bbd740838c42d5bf6d1c5b80b3c88b616c7860b92d980328b5b068c76ae48  assets/hoopito_voice/encoder-epoch-13-avg-2-chunk-16-left-64.int8.onnx
 190d4067b4cc20b72a42a1916e69d92052000fb7051a427ebb1bc72a69207dc1  assets/hoopito_voice/joiner-epoch-13-avg-2-chunk-16-left-64.int8.onnx
-1540fb526e0d388f58e9dc756d7dc4a0f282e709466c50b8082d2fcd1cc9b415  assets/hoopito_voice/keywords.txt
+2700cd2438815cde75a8b902b6611d857ec0cfd13434dacaa79ec8c14c31e860  assets/hoopito_voice/keywords.txt
 60832e2f53b530a4c4c15c5db69a85deac097fe7696802b42f9d14ca68cb5978  assets/hoopito_voice/phrases/0.pcm
 638479a8409d572cd3dd9929056c1265fd7cad2ca4dfda8f451b89139dfa86f6  assets/hoopito_voice/phrases/1.pcm
 4523158bc309f67dc6b281593b12effb26c0ba43a0abb365d1313532b76a53c0  assets/hoopito_voice/phrases/10.pcm
