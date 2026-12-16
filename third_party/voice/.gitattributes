@@ -1,0 +1,5 @@
+*.aar binary
+*.onnx binary
+*.pcm binary
+*.txt text eol=lf
+SHA256SUMS text eol=lf

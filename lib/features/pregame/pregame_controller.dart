@@ -2,6 +2,7 @@ import 'package:hoopito/core/domain/domain_enums.dart';
 import 'package:hoopito/core/domain/entities/player.dart';
 import 'package:hoopito/core/domain/entities/match_setup_preset.dart';
 import 'package:hoopito/core/domain/entities/rule_template.dart';
+import 'package:hoopito/features/voice/score_input.dart';
 
 const defaultRedPlayerName = '红方';
 const defaultBluePlayerName = '蓝方';
@@ -46,6 +47,7 @@ class PregameValidationResult {
 class MatchSetup {
   const MatchSetup({
     required this.matchId,
+    this.input = const ScoreInput.screen(),
     this.continuous = false,
     required this.redName,
     required this.blueName,
@@ -69,6 +71,7 @@ class MatchSetup {
   });
 
   final String matchId;
+  final ScoreInput input;
   final bool continuous;
   final String redName;
   final String blueName;
@@ -467,10 +470,15 @@ class PregameController {
     return PregameValidationResult(List.unmodifiable(errors));
   }
 
-  MatchSetup createMatchSetup({bool continuous = false}) {
+  MatchSetup createMatchSetup({
+    bool continuous = false,
+    ScoreInput input = const ScoreInput.screen(),
+    String? matchId,
+  }) {
     final selected = selectedRules;
     return MatchSetup(
-      matchId: _matchIdFactory(),
+      matchId: matchId ?? _matchIdFactory(),
+      input: input,
       continuous: continuous,
       redName: _state.redName,
       blueName: _state.blueName,

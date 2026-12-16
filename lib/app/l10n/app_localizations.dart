@@ -98,6 +98,312 @@ abstract class AppLocalizations {
     Locale('zh'),
   ];
 
+  /// No description provided for @voiceOperation.
+  ///
+  /// In zh, this message translates to:
+  /// **'计分操作'**
+  String get voiceOperation;
+
+  /// No description provided for @voiceScreen.
+  ///
+  /// In zh, this message translates to:
+  /// **'屏幕点击'**
+  String get voiceScreen;
+
+  /// No description provided for @voiceMode.
+  ///
+  /// In zh, this message translates to:
+  /// **'语音计分'**
+  String get voiceMode;
+
+  /// No description provided for @voiceFuture.
+  ///
+  /// In zh, this message translates to:
+  /// **'更多计分方式'**
+  String get voiceFuture;
+
+  /// No description provided for @voiceLater.
+  ///
+  /// In zh, this message translates to:
+  /// **'待后续开发'**
+  String get voiceLater;
+
+  /// No description provided for @voiceEarbuds.
+  ///
+  /// In zh, this message translates to:
+  /// **'耳机手势'**
+  String get voiceEarbuds;
+
+  /// No description provided for @voiceRemote.
+  ///
+  /// In zh, this message translates to:
+  /// **'蓝牙按钮'**
+  String get voiceRemote;
+
+  /// No description provided for @voiceWatch.
+  ///
+  /// In zh, this message translates to:
+  /// **'智能手表'**
+  String get voiceWatch;
+
+  /// No description provided for @voiceCamera.
+  ///
+  /// In zh, this message translates to:
+  /// **'摄像头手势'**
+  String get voiceCamera;
+
+  /// No description provided for @voiceIntro.
+  ///
+  /// In zh, this message translates to:
+  /// **'说一句，就能记分'**
+  String get voiceIntro;
+
+  /// No description provided for @voiceQuickHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'想听比分就喊“球豆，报比分”。记错了，在播报结束后 10 秒内喊“球豆，撤销”。'**
+  String get voiceQuickHelp;
+
+  /// No description provided for @voiceHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'建议戴上耳机，收音更清楚。两人各戴一只时，开赛前先分别试喊，看看两边的声音能不能都收到。'**
+  String get voiceHint;
+
+  /// No description provided for @voiceNotice.
+  ///
+  /// In zh, this message translates to:
+  /// **'请用普通话喊完整口令。声音只在本机处理，不保存录音。'**
+  String get voiceNotice;
+
+  /// No description provided for @voiceTest.
+  ///
+  /// In zh, this message translates to:
+  /// **'试试语音计分'**
+  String get voiceTest;
+
+  /// No description provided for @voiceTesting.
+  ///
+  /// In zh, this message translates to:
+  /// **'轮流试喊，不计入比赛'**
+  String get voiceTesting;
+
+  /// No description provided for @voiceNoMatch.
+  ///
+  /// In zh, this message translates to:
+  /// **'没听清，试着说完整句'**
+  String get voiceNoMatch;
+
+  /// No description provided for @voiceHeard.
+  ///
+  /// In zh, this message translates to:
+  /// **'听到了'**
+  String get voiceHeard;
+
+  /// No description provided for @voiceRules.
+  ///
+  /// In zh, this message translates to:
+  /// **'本局没有这个分值'**
+  String get voiceRules;
+
+  /// No description provided for @voiceReady.
+  ///
+  /// In zh, this message translates to:
+  /// **'等你开口'**
+  String get voiceReady;
+
+  /// No description provided for @voiceLoading.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在准备麦克风'**
+  String get voiceLoading;
+
+  /// No description provided for @voiceInput.
+  ///
+  /// In zh, this message translates to:
+  /// **'收音设备'**
+  String get voiceInput;
+
+  /// No description provided for @voiceHeadset.
+  ///
+  /// In zh, this message translates to:
+  /// **'耳机麦克风'**
+  String get voiceHeadset;
+
+  /// No description provided for @voiceAuto.
+  ///
+  /// In zh, this message translates to:
+  /// **'优先用耳机'**
+  String get voiceAuto;
+
+  /// No description provided for @voicePhone.
+  ///
+  /// In zh, this message translates to:
+  /// **'手机麦克风'**
+  String get voicePhone;
+
+  /// No description provided for @voiceUsePhone.
+  ///
+  /// In zh, this message translates to:
+  /// **'改为只用手机收音'**
+  String get voiceUsePhone;
+
+  /// No description provided for @voicePreferHeadset.
+  ///
+  /// In zh, this message translates to:
+  /// **'改为优先用耳机'**
+  String get voicePreferHeadset;
+
+  /// No description provided for @voiceActualMic.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在用{mic}收音'**
+  String voiceActualMic(String mic);
+
+  /// No description provided for @voiceUnsupported.
+  ///
+  /// In zh, this message translates to:
+  /// **'语音计分暂时只支持 Android。'**
+  String get voiceUnsupported;
+
+  /// No description provided for @voicePermission.
+  ///
+  /// In zh, this message translates to:
+  /// **'需要麦克风权限才能听到口令。可在系统设置中允许球豆使用麦克风。'**
+  String get voicePermission;
+
+  /// No description provided for @voiceTts.
+  ///
+  /// In zh, this message translates to:
+  /// **'播报没能播放。请检查耳机或手机扬声器，或改用屏幕计分。'**
+  String get voiceTts;
+
+  /// No description provided for @voiceRoute.
+  ///
+  /// In zh, this message translates to:
+  /// **'收音设备已断开或无法使用。请重新连接耳机，或改用手机麦克风。'**
+  String get voiceRoute;
+
+  /// No description provided for @voiceUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'语音计分暂时不可用，请重试或用屏幕计分。'**
+  String get voiceUnavailable;
+
+  /// No description provided for @voiceSettings.
+  ///
+  /// In zh, this message translates to:
+  /// **'打开设置'**
+  String get voiceSettings;
+
+  /// No description provided for @voiceSwitchScreen.
+  ///
+  /// In zh, this message translates to:
+  /// **'用屏幕计分'**
+  String get voiceSwitchScreen;
+
+  /// No description provided for @voiceRetry.
+  ///
+  /// In zh, this message translates to:
+  /// **'重试'**
+  String get voiceRetry;
+
+  /// No description provided for @voiceClose.
+  ///
+  /// In zh, this message translates to:
+  /// **'完成'**
+  String get voiceClose;
+
+  /// No description provided for @voiceListening.
+  ///
+  /// In zh, this message translates to:
+  /// **'收音中'**
+  String get voiceListening;
+
+  /// No description provided for @voiceSpeaking.
+  ///
+  /// In zh, this message translates to:
+  /// **'播报中'**
+  String get voiceSpeaking;
+
+  /// No description provided for @voiceStopped.
+  ///
+  /// In zh, this message translates to:
+  /// **'语音已停'**
+  String get voiceStopped;
+
+  /// No description provided for @voiceTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'语音口令'**
+  String get voiceTitle;
+
+  /// No description provided for @voiceUndoHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'播报结束后 10 秒内可撤销刚才的语音得分。手动操作后，请用屏幕撤销。'**
+  String get voiceUndoHint;
+
+  /// No description provided for @voiceOutOfTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有可撤销的语音得分，请用屏幕纠错。'**
+  String get voiceOutOfTime;
+
+  /// No description provided for @voiceStartingHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'计分页亮屏时收音，暂停或离开页面就会停止。'**
+  String get voiceStartingHint;
+
+  /// No description provided for @voiceConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'开启语音计分'**
+  String get voiceConfirm;
+
+  /// No description provided for @voiceBall.
+  ///
+  /// In zh, this message translates to:
+  /// **'球豆，红方加一球'**
+  String get voiceBall;
+
+  /// No description provided for @voiceAsk.
+  ///
+  /// In zh, this message translates to:
+  /// **'球豆，报比分'**
+  String get voiceAsk;
+
+  /// No description provided for @voiceUndo.
+  ///
+  /// In zh, this message translates to:
+  /// **'球豆，撤销'**
+  String get voiceUndo;
+
+  /// No description provided for @voiceSpokenReport.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前比分，红方{red}，蓝方{blue}。'**
+  String voiceSpokenReport(int red, int blue);
+
+  /// No description provided for @voiceSpokenUndo.
+  ///
+  /// In zh, this message translates to:
+  /// **'已撤销。'**
+  String get voiceSpokenUndo;
+
+  /// No description provided for @voicePracticeReport.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前比分，红方零，蓝方零。'**
+  String get voicePracticeReport;
+
+  /// No description provided for @voicePracticeUndo.
+  ///
+  /// In zh, this message translates to:
+  /// **'已识别撤销口令。'**
+  String get voicePracticeUndo;
+
   /// No description provided for @v2Saving.
   ///
   /// In zh, this message translates to:
@@ -5403,6 +5709,696 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'确认当前落点'**
   String get courtConfirmPoint;
+
+  /// No description provided for @duelTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'双人对打'**
+  String get duelTitle;
+
+  /// No description provided for @duelStartHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'两部手机连接同一 Wi-Fi 或手机热点，就能互相记分。'**
+  String get duelStartHelp;
+
+  /// No description provided for @duelHost.
+  ///
+  /// In zh, this message translates to:
+  /// **'创建对局'**
+  String get duelHost;
+
+  /// No description provided for @duelJoin.
+  ///
+  /// In zh, this message translates to:
+  /// **'扫码加入'**
+  String get duelJoin;
+
+  /// No description provided for @duelPaste.
+  ///
+  /// In zh, this message translates to:
+  /// **'粘贴配对码'**
+  String get duelPaste;
+
+  /// No description provided for @duelInviteCode.
+  ///
+  /// In zh, this message translates to:
+  /// **'配对码'**
+  String get duelInviteCode;
+
+  /// No description provided for @duelInviteCopied.
+  ///
+  /// In zh, this message translates to:
+  /// **'已复制配对码'**
+  String get duelInviteCopied;
+
+  /// No description provided for @duelCopy.
+  ///
+  /// In zh, this message translates to:
+  /// **'复制配对码'**
+  String get duelCopy;
+
+  /// No description provided for @duelInviteHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'请蓝方用球豆扫码。配对码 3 分钟内有效。'**
+  String get duelInviteHelp;
+
+  /// No description provided for @duelHostApprove.
+  ///
+  /// In zh, this message translates to:
+  /// **'蓝方请求加入'**
+  String get duelHostApprove;
+
+  /// No description provided for @duelApprove.
+  ///
+  /// In zh, this message translates to:
+  /// **'同意加入'**
+  String get duelApprove;
+
+  /// No description provided for @duelReject.
+  ///
+  /// In zh, this message translates to:
+  /// **'拒绝'**
+  String get duelReject;
+
+  /// No description provided for @duelOpening.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在连接…'**
+  String get duelOpening;
+
+  /// No description provided for @duelWaiting.
+  ///
+  /// In zh, this message translates to:
+  /// **'等待主机确认…'**
+  String get duelWaiting;
+
+  /// No description provided for @duelReady.
+  ///
+  /// In zh, this message translates to:
+  /// **'两台手机已连接'**
+  String get duelReady;
+
+  /// No description provided for @duelReconnect.
+  ///
+  /// In zh, this message translates to:
+  /// **'连接已断开，计分已暂停。'**
+  String get duelReconnect;
+
+  /// No description provided for @duelNewInvite.
+  ///
+  /// In zh, this message translates to:
+  /// **'生成新配对码'**
+  String get duelNewInvite;
+
+  /// No description provided for @duelGuestWait.
+  ///
+  /// In zh, this message translates to:
+  /// **'等红方开始比赛。'**
+  String get duelGuestWait;
+
+  /// No description provided for @duelPairError.
+  ///
+  /// In zh, this message translates to:
+  /// **'连接失败。请确认两台手机连着同一网络，或请红方重新生成配对码。'**
+  String get duelPairError;
+
+  /// No description provided for @duelOpponent.
+  ///
+  /// In zh, this message translates to:
+  /// **'给对手加分'**
+  String get duelOpponent;
+
+  /// No description provided for @duelSelf.
+  ///
+  /// In zh, this message translates to:
+  /// **'给自己加分'**
+  String get duelSelf;
+
+  /// No description provided for @duelTargetHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'留空为自由计分'**
+  String get duelTargetHelp;
+
+  /// No description provided for @duelTargetError.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入 1 到 999 之间的目标分。'**
+  String get duelTargetError;
+
+  /// No description provided for @duelRed.
+  ///
+  /// In zh, this message translates to:
+  /// **'红方'**
+  String get duelRed;
+
+  /// No description provided for @duelBlue.
+  ///
+  /// In zh, this message translates to:
+  /// **'蓝方'**
+  String get duelBlue;
+
+  /// No description provided for @duelYourSide.
+  ///
+  /// In zh, this message translates to:
+  /// **'你是{side}'**
+  String duelYourSide(String side);
+
+  /// No description provided for @duelAward.
+  ///
+  /// In zh, this message translates to:
+  /// **'给{side} +{points}'**
+  String duelAward(String side, int points);
+
+  /// No description provided for @duelScoreOnly.
+  ///
+  /// In zh, this message translates to:
+  /// **'标准计分 · 只记比分'**
+  String get duelScoreOnly;
+
+  /// No description provided for @duelHeadset.
+  ///
+  /// In zh, this message translates to:
+  /// **'耳机计分'**
+  String get duelHeadset;
+
+  /// No description provided for @duelHeadsetOn.
+  ///
+  /// In zh, this message translates to:
+  /// **'耳机计分已开启。单击 +1，双击 +2，三击 +3。'**
+  String get duelHeadsetOn;
+
+  /// No description provided for @duelHeadsetOff.
+  ///
+  /// In zh, this message translates to:
+  /// **'本机使用屏幕计分。'**
+  String get duelHeadsetOff;
+
+  /// No description provided for @duelHeadsetUnsupported.
+  ///
+  /// In zh, this message translates to:
+  /// **'这一套手机和耳机还未通过接管验证。'**
+  String get duelHeadsetUnsupported;
+
+  /// No description provided for @duelHeadsetMissing.
+  ///
+  /// In zh, this message translates to:
+  /// **'请先连接蓝牙耳机。'**
+  String get duelHeadsetMissing;
+
+  /// No description provided for @duelTestAudio.
+  ///
+  /// In zh, this message translates to:
+  /// **'试听播报'**
+  String get duelTestAudio;
+
+  /// No description provided for @duelVoiceUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'本机没有当前语言可用的离线语音。'**
+  String get duelVoiceUnavailable;
+
+  /// No description provided for @duelCalibrate.
+  ///
+  /// In zh, this message translates to:
+  /// **'测试耳机'**
+  String get duelCalibrate;
+
+  /// No description provided for @duelDiagnostic.
+  ///
+  /// In zh, this message translates to:
+  /// **'耳机诊断（调试版）'**
+  String get duelDiagnostic;
+
+  /// No description provided for @duelHeard.
+  ///
+  /// In zh, this message translates to:
+  /// **'听到了，开始校准'**
+  String get duelHeard;
+
+  /// No description provided for @duelGesture.
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {step}/6 步 · 请{gesture}耳机'**
+  String duelGesture(int step, String gesture);
+
+  /// No description provided for @duelSingle.
+  ///
+  /// In zh, this message translates to:
+  /// **'单击'**
+  String get duelSingle;
+
+  /// No description provided for @duelDouble.
+  ///
+  /// In zh, this message translates to:
+  /// **'双击'**
+  String get duelDouble;
+
+  /// No description provided for @duelTriple.
+  ///
+  /// In zh, this message translates to:
+  /// **'三击'**
+  String get duelTriple;
+
+  /// No description provided for @duelCalibrationFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'没能区分这三种按法，本机使用屏幕计分。'**
+  String get duelCalibrationFailed;
+
+  /// No description provided for @duelDiagnosticPassed.
+  ///
+  /// In zh, this message translates to:
+  /// **'三种手势可区分。仍需完成真机接管验证，才能开启耳机计分。'**
+  String get duelDiagnosticPassed;
+
+  /// No description provided for @duelUseScreen.
+  ///
+  /// In zh, this message translates to:
+  /// **'改用屏幕计分'**
+  String get duelUseScreen;
+
+  /// No description provided for @duelPaused.
+  ///
+  /// In zh, this message translates to:
+  /// **'比赛已暂停'**
+  String get duelPaused;
+
+  /// No description provided for @duelResume.
+  ///
+  /// In zh, this message translates to:
+  /// **'恢复计分'**
+  String get duelResume;
+
+  /// No description provided for @duelPause.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂停计分'**
+  String get duelPause;
+
+  /// No description provided for @duelTargetReached.
+  ///
+  /// In zh, this message translates to:
+  /// **'已达到目标分。请红方确认结果。'**
+  String get duelTargetReached;
+
+  /// No description provided for @duelFinished.
+  ///
+  /// In zh, this message translates to:
+  /// **'比赛已结束'**
+  String get duelFinished;
+
+  /// No description provided for @duelLeave.
+  ///
+  /// In zh, this message translates to:
+  /// **'离开对打'**
+  String get duelLeave;
+
+  /// No description provided for @duelLeaveHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'离开后会断开两台手机的连接。已确认的比分保存在红方手机。'**
+  String get duelLeaveHelp;
+
+  /// No description provided for @duelDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看本局结果'**
+  String get duelDone;
+
+  /// No description provided for @duelActiveGate.
+  ///
+  /// In zh, this message translates to:
+  /// **'请先结束本机的比赛，再创建或加入双人对打。'**
+  String get duelActiveGate;
+
+  /// No description provided for @duelMatchError.
+  ///
+  /// In zh, this message translates to:
+  /// **'这步没有记上，请再试一次。'**
+  String get duelMatchError;
+
+  /// No description provided for @duelSinglePhone.
+  ///
+  /// In zh, this message translates to:
+  /// **'一台手机'**
+  String get duelSinglePhone;
+
+  /// No description provided for @duelTwoPhones.
+  ///
+  /// In zh, this message translates to:
+  /// **'两台手机'**
+  String get duelTwoPhones;
+
+  /// No description provided for @duelSingleHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'共用一台手机，可用屏幕或耳机手势计分。'**
+  String get duelSingleHelp;
+
+  /// No description provided for @duelLocalLeaveHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'已确认的比分保存在本机，可以稍后继续。'**
+  String get duelLocalLeaveHelp;
+
+  /// No description provided for @duelLocalTargetReached.
+  ///
+  /// In zh, this message translates to:
+  /// **'已达到目标分，可以结束比赛。'**
+  String get duelLocalTargetReached;
+
+  /// No description provided for @duelPlayerControls.
+  ///
+  /// In zh, this message translates to:
+  /// **'{side}操作'**
+  String duelPlayerControls(String side);
+
+  /// No description provided for @duelSharedHeadsetUnsupported.
+  ///
+  /// In zh, this message translates to:
+  /// **'这副耳机和手机的组合还未通过真机验收，可以用屏幕计分。'**
+  String get duelSharedHeadsetUnsupported;
+
+  /// No description provided for @duelSharedCalibrationFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'耳机手势校准没有完成，可以继续用屏幕计分。'**
+  String get duelSharedCalibrationFailed;
+
+  /// No description provided for @duelSharedDiagnosticPassed.
+  ///
+  /// In zh, this message translates to:
+  /// **'手势绑定和滑动检查通过。启用耳机计分仍需真机验收。'**
+  String get duelSharedDiagnosticPassed;
+
+  /// No description provided for @duelLeftEar.
+  ///
+  /// In zh, this message translates to:
+  /// **'左耳'**
+  String get duelLeftEar;
+
+  /// No description provided for @duelRightEar.
+  ///
+  /// In zh, this message translates to:
+  /// **'右耳'**
+  String get duelRightEar;
+
+  /// No description provided for @duelListenTogether.
+  ///
+  /// In zh, this message translates to:
+  /// **'两位都听到试听后，再开始校准。'**
+  String get duelListenTogether;
+
+  /// No description provided for @duelBothHeard.
+  ///
+  /// In zh, this message translates to:
+  /// **'两人都听到了，开始校准'**
+  String get duelBothHeard;
+
+  /// No description provided for @duelScreenStartTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'耳机尚未校准'**
+  String get duelScreenStartTitle;
+
+  /// No description provided for @duelScreenStartBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'现在开赛将使用屏幕计分。'**
+  String get duelScreenStartBody;
+
+  /// No description provided for @duelScreenStartAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'先用屏幕计分'**
+  String get duelScreenStartAction;
+
+  /// No description provided for @duelCalibrateShortcut.
+  ///
+  /// In zh, this message translates to:
+  /// **'校准耳机'**
+  String get duelCalibrateShortcut;
+
+  /// No description provided for @duelCalibrateShortcutHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'校准耳机，开启耳机计分'**
+  String get duelCalibrateShortcutHint;
+
+  /// No description provided for @duelHeadsetEnabledShortcut.
+  ///
+  /// In zh, this message translates to:
+  /// **'耳机已开启'**
+  String get duelHeadsetEnabledShortcut;
+
+  /// No description provided for @duelSharedPreparing.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在准备耳机测试…'**
+  String get duelSharedPreparing;
+
+  /// No description provided for @duelSharedWaiting.
+  ///
+  /// In zh, this message translates to:
+  /// **'等待耳机信号'**
+  String get duelSharedWaiting;
+
+  /// No description provided for @duelSharedAccepted.
+  ///
+  /// In zh, this message translates to:
+  /// **'信号已收到'**
+  String get duelSharedAccepted;
+
+  /// No description provided for @duelSharedRetry.
+  ///
+  /// In zh, this message translates to:
+  /// **'连续收到了多个信号。请做一个动作，等圆圈变回灰色再试。'**
+  String get duelSharedRetry;
+
+  /// No description provided for @duelSharedUnavailableController.
+  ///
+  /// In zh, this message translates to:
+  /// **'收到「{command}」媒体控制指令，Android 没有提供耳机按键信息，暂无法绑定。'**
+  String duelSharedUnavailableController(String command);
+
+  /// No description provided for @duelSharedUnavailableVolume.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个动作发出的是音量指令，无法绑定计分。'**
+  String get duelSharedUnavailableVolume;
+
+  /// No description provided for @duelSharedUnavailableSystem.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个动作发出的是系统助手指令，无法绑定计分。'**
+  String get duelSharedUnavailableSystem;
+
+  /// No description provided for @duelSharedUnavailableHeld.
+  ///
+  /// In zh, this message translates to:
+  /// **'收到长按或按住产生的重复信号，无法绑定这一动作。'**
+  String get duelSharedUnavailableHeld;
+
+  /// No description provided for @duelMediaSkipForward.
+  ///
+  /// In zh, this message translates to:
+  /// **'向前跳播'**
+  String get duelMediaSkipForward;
+
+  /// No description provided for @duelMediaSkipBackward.
+  ///
+  /// In zh, this message translates to:
+  /// **'向后跳播'**
+  String get duelMediaSkipBackward;
+
+  /// No description provided for @duelMediaStepForward.
+  ///
+  /// In zh, this message translates to:
+  /// **'向前逐帧'**
+  String get duelMediaStepForward;
+
+  /// No description provided for @duelMediaStepBackward.
+  ///
+  /// In zh, this message translates to:
+  /// **'向后逐帧'**
+  String get duelMediaStepBackward;
+
+  /// No description provided for @duelSharedMismatch.
+  ///
+  /// In zh, this message translates to:
+  /// **'这次收到「{actual}」，上次是「{expected}」。请再做一次上次的动作，或选择换个动作。'**
+  String duelSharedMismatch(String actual, String expected);
+
+  /// No description provided for @duelSharedAbort.
+  ///
+  /// In zh, this message translates to:
+  /// **'校准失败，改用屏幕'**
+  String get duelSharedAbort;
+
+  /// No description provided for @duelSharedVolumeTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'检查滑动手势'**
+  String get duelSharedVolumeTitle;
+
+  /// No description provided for @duelSharedVolumePrompt.
+  ///
+  /// In zh, this message translates to:
+  /// **'试试{ear}支持的每个滑动方向。滑动前后各试听一次，留意手机音量和耳机听感。'**
+  String duelSharedVolumePrompt(String ear);
+
+  /// No description provided for @duelSharedVolumeUnchanged.
+  ///
+  /// In zh, this message translates to:
+  /// **'音量没变或没有滑动手势'**
+  String get duelSharedVolumeUnchanged;
+
+  /// No description provided for @duelSharedVolumeUnsafe.
+  ///
+  /// In zh, this message translates to:
+  /// **'音量有变化或不确定'**
+  String get duelSharedVolumeUnsafe;
+
+  /// No description provided for @duelSharedVolumeFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'滑动检查未通过，已改用屏幕计分。若耳机支持关闭滑动手势，可关闭后重试。'**
+  String get duelSharedVolumeFailed;
+
+  /// No description provided for @duelSharedHeadsetOn.
+  ///
+  /// In zh, this message translates to:
+  /// **'耳机计分已开启，按你分配的手势计分。'**
+  String get duelSharedHeadsetOn;
+
+  /// No description provided for @duelSharedDetect.
+  ///
+  /// In zh, this message translates to:
+  /// **'试一个耳机手势，例如双击或三击。'**
+  String get duelSharedDetect;
+
+  /// No description provided for @duelSharedRepeat.
+  ///
+  /// In zh, this message translates to:
+  /// **'再做一次相同的动作。'**
+  String get duelSharedRepeat;
+
+  /// No description provided for @duelSharedTryAnother.
+  ///
+  /// In zh, this message translates to:
+  /// **'换个动作'**
+  String get duelSharedTryAnother;
+
+  /// No description provided for @duelSharedDiscovered.
+  ///
+  /// In zh, this message translates to:
+  /// **'已识别 {count}/{total} 种手势'**
+  String duelSharedDiscovered(int count, int total);
+
+  /// No description provided for @duelSharedDetectedGesture.
+  ///
+  /// In zh, this message translates to:
+  /// **'手势 {number} · {command}'**
+  String duelSharedDetectedGesture(int number, String command);
+
+  /// No description provided for @duelSharedDuplicate.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个动作与手势 {number} 的信号相同。'**
+  String duelSharedDuplicate(int number);
+
+  /// No description provided for @duelSharedUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'收到了「{command}」信号，目前无法绑定。'**
+  String duelSharedUnavailable(String command);
+
+  /// No description provided for @duelSharedAssign.
+  ///
+  /// In zh, this message translates to:
+  /// **'分配已识别手势'**
+  String get duelSharedAssign;
+
+  /// No description provided for @duelSharedAssignHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'为每个手势选择给哪一方加几分。重做手势可预览。'**
+  String get duelSharedAssignHelp;
+
+  /// No description provided for @duelSharedChooseAward.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择得分方和分值'**
+  String get duelSharedChooseAward;
+
+  /// No description provided for @duelSharedBindingPreview.
+  ///
+  /// In zh, this message translates to:
+  /// **'预览 · {award}'**
+  String duelSharedBindingPreview(String award);
+
+  /// No description provided for @duelSharedBindingPreviewUnassigned.
+  ///
+  /// In zh, this message translates to:
+  /// **'收到了 {gesture}，请先分配。'**
+  String duelSharedBindingPreviewUnassigned(String gesture);
+
+  /// No description provided for @duelSharedNextSwipe.
+  ///
+  /// In zh, this message translates to:
+  /// **'检查滑动手势'**
+  String get duelSharedNextSwipe;
+
+  /// No description provided for @duelMediaHeadset.
+  ///
+  /// In zh, this message translates to:
+  /// **'耳机按键'**
+  String get duelMediaHeadset;
+
+  /// No description provided for @duelMediaPlayPause.
+  ///
+  /// In zh, this message translates to:
+  /// **'播放或暂停'**
+  String get duelMediaPlayPause;
+
+  /// No description provided for @duelMediaStop.
+  ///
+  /// In zh, this message translates to:
+  /// **'停止播放'**
+  String get duelMediaStop;
+
+  /// No description provided for @duelMediaNext.
+  ///
+  /// In zh, this message translates to:
+  /// **'下一曲'**
+  String get duelMediaNext;
+
+  /// No description provided for @duelMediaPrevious.
+  ///
+  /// In zh, this message translates to:
+  /// **'上一曲'**
+  String get duelMediaPrevious;
+
+  /// No description provided for @duelMediaRewind.
+  ///
+  /// In zh, this message translates to:
+  /// **'快退'**
+  String get duelMediaRewind;
+
+  /// No description provided for @duelMediaFastForward.
+  ///
+  /// In zh, this message translates to:
+  /// **'快进'**
+  String get duelMediaFastForward;
+
+  /// No description provided for @duelMediaUnknown.
+  ///
+  /// In zh, this message translates to:
+  /// **'媒体指令 {code}'**
+  String duelMediaUnknown(int code);
 }
 
 class _AppLocalizationsDelegate

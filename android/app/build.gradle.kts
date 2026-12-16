@@ -1,4 +1,5 @@
 import java.io.FileInputStream
+import java.security.MessageDigest
 import java.util.Properties
 
 plugins {
@@ -28,6 +29,9 @@ tasks.matching { it.name == "preReleaseBuild" }.configureEach {
     }
 }
 
+val voiceDirectory = rootProject.file("../third_party/voice")
+val voiceRuntime = voiceDirectory.resolve("sherpa-onnx-static-link-onnxruntime-2.0.4.aar")
+
 android {
     namespace = "io.github.x1a0y4ngren.hooptrace"
     compileSdk = 36
@@ -42,6 +46,8 @@ android {
     kotlinOptions {
         jvmTarget = JavaVersion.VERSION_17.toString()
     }
+
+    sourceSets.getByName("main").assets.srcDir(voiceDirectory.resolve("assets"))
 
     defaultConfig {
         applicationId = "io.github.x1a0y4ngren.hooptrace"
@@ -66,6 +72,7 @@ android {
 
     buildTypes {
         release {
+            proguardFile("proguard-voice.pro")
             if (hasReleaseSigning) {
                 signingConfig = signingConfigs.getByName("release")
             }
@@ -74,8 +81,34 @@ android {
 }
 
 dependencies {
+    implementation(files(voiceRuntime))
     implementation("androidx.work:work-runtime-ktx:2.12.0")
+    implementation("com.journeyapps:zxing-android-embedded:4.3.0")
+    implementation("com.google.zxing:core:3.5.4")
 }
+
+// These files are distributed with the app and never downloaded at runtime.
+val verifyVoiceInputs = tasks.register("verifyVoiceInputs") {
+    inputs.dir(voiceDirectory)
+    doLast {
+        for (line in voiceDirectory.resolve("SHA256SUMS").readLines()) {
+            val (expected, path) = line.split("  ", limit = 2)
+            val digest = MessageDigest.getInstance("SHA-256")
+            voiceDirectory.resolve(path).inputStream().buffered().use { stream ->
+                val buffer = ByteArray(64 * 1024)
+                while (true) {
+                    val count = stream.read(buffer)
+                    if (count < 0) break
+                    digest.update(buffer, 0, count)
+                }
+            }
+            val actual = digest.digest().joinToString("") { "%02x".format(it) }
+            check(expected == actual) { "Unexpected voice input checksum for $path" }
+        }
+    }
+}
+
+tasks.named("preBuild") { dependsOn(verifyVoiceInputs) }
 
 flutter {
     source = "../.."

@@ -9,6 +9,163 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
+  String get voiceOperation => '计分操作';
+
+  @override
+  String get voiceScreen => '屏幕点击';
+
+  @override
+  String get voiceMode => '语音计分';
+
+  @override
+  String get voiceFuture => '更多计分方式';
+
+  @override
+  String get voiceLater => '待后续开发';
+
+  @override
+  String get voiceEarbuds => '耳机手势';
+
+  @override
+  String get voiceRemote => '蓝牙按钮';
+
+  @override
+  String get voiceWatch => '智能手表';
+
+  @override
+  String get voiceCamera => '摄像头手势';
+
+  @override
+  String get voiceIntro => '说一句，就能记分';
+
+  @override
+  String get voiceQuickHelp => '想听比分就喊“球豆，报比分”。记错了，在播报结束后 10 秒内喊“球豆，撤销”。';
+
+  @override
+  String get voiceHint => '建议戴上耳机，收音更清楚。两人各戴一只时，开赛前先分别试喊，看看两边的声音能不能都收到。';
+
+  @override
+  String get voiceNotice => '请用普通话喊完整口令。声音只在本机处理，不保存录音。';
+
+  @override
+  String get voiceTest => '试试语音计分';
+
+  @override
+  String get voiceTesting => '轮流试喊，不计入比赛';
+
+  @override
+  String get voiceNoMatch => '没听清，试着说完整句';
+
+  @override
+  String get voiceHeard => '听到了';
+
+  @override
+  String get voiceRules => '本局没有这个分值';
+
+  @override
+  String get voiceReady => '等你开口';
+
+  @override
+  String get voiceLoading => '正在准备麦克风';
+
+  @override
+  String get voiceInput => '收音设备';
+
+  @override
+  String get voiceHeadset => '耳机麦克风';
+
+  @override
+  String get voiceAuto => '优先用耳机';
+
+  @override
+  String get voicePhone => '手机麦克风';
+
+  @override
+  String get voiceUsePhone => '改为只用手机收音';
+
+  @override
+  String get voicePreferHeadset => '改为优先用耳机';
+
+  @override
+  String voiceActualMic(String mic) {
+    return '正在用$mic收音';
+  }
+
+  @override
+  String get voiceUnsupported => '语音计分暂时只支持 Android。';
+
+  @override
+  String get voicePermission => '需要麦克风权限才能听到口令。可在系统设置中允许球豆使用麦克风。';
+
+  @override
+  String get voiceTts => '播报没能播放。请检查耳机或手机扬声器，或改用屏幕计分。';
+
+  @override
+  String get voiceRoute => '收音设备已断开或无法使用。请重新连接耳机，或改用手机麦克风。';
+
+  @override
+  String get voiceUnavailable => '语音计分暂时不可用，请重试或用屏幕计分。';
+
+  @override
+  String get voiceSettings => '打开设置';
+
+  @override
+  String get voiceSwitchScreen => '用屏幕计分';
+
+  @override
+  String get voiceRetry => '重试';
+
+  @override
+  String get voiceClose => '完成';
+
+  @override
+  String get voiceListening => '收音中';
+
+  @override
+  String get voiceSpeaking => '播报中';
+
+  @override
+  String get voiceStopped => '语音已停';
+
+  @override
+  String get voiceTitle => '语音口令';
+
+  @override
+  String get voiceUndoHint => '播报结束后 10 秒内可撤销刚才的语音得分。手动操作后，请用屏幕撤销。';
+
+  @override
+  String get voiceOutOfTime => '没有可撤销的语音得分，请用屏幕纠错。';
+
+  @override
+  String get voiceStartingHint => '计分页亮屏时收音，暂停或离开页面就会停止。';
+
+  @override
+  String get voiceConfirm => '开启语音计分';
+
+  @override
+  String get voiceBall => '球豆，红方加一球';
+
+  @override
+  String get voiceAsk => '球豆，报比分';
+
+  @override
+  String get voiceUndo => '球豆，撤销';
+
+  @override
+  String voiceSpokenReport(int red, int blue) {
+    return '当前比分，红方$red，蓝方$blue。';
+  }
+
+  @override
+  String get voiceSpokenUndo => '已撤销。';
+
+  @override
+  String get voicePracticeReport => '当前比分，红方零，蓝方零。';
+
+  @override
+  String get voicePracticeUndo => '已识别撤销口令。';
+
+  @override
   String get v2Saving => '正在保存';
 
   @override
@@ -2763,4 +2920,377 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get courtConfirmPoint => '确认当前落点';
+
+  @override
+  String get duelTitle => '双人对打';
+
+  @override
+  String get duelStartHelp => '两部手机连接同一 Wi-Fi 或手机热点，就能互相记分。';
+
+  @override
+  String get duelHost => '创建对局';
+
+  @override
+  String get duelJoin => '扫码加入';
+
+  @override
+  String get duelPaste => '粘贴配对码';
+
+  @override
+  String get duelInviteCode => '配对码';
+
+  @override
+  String get duelInviteCopied => '已复制配对码';
+
+  @override
+  String get duelCopy => '复制配对码';
+
+  @override
+  String get duelInviteHelp => '请蓝方用球豆扫码。配对码 3 分钟内有效。';
+
+  @override
+  String get duelHostApprove => '蓝方请求加入';
+
+  @override
+  String get duelApprove => '同意加入';
+
+  @override
+  String get duelReject => '拒绝';
+
+  @override
+  String get duelOpening => '正在连接…';
+
+  @override
+  String get duelWaiting => '等待主机确认…';
+
+  @override
+  String get duelReady => '两台手机已连接';
+
+  @override
+  String get duelReconnect => '连接已断开，计分已暂停。';
+
+  @override
+  String get duelNewInvite => '生成新配对码';
+
+  @override
+  String get duelGuestWait => '等红方开始比赛。';
+
+  @override
+  String get duelPairError => '连接失败。请确认两台手机连着同一网络，或请红方重新生成配对码。';
+
+  @override
+  String get duelOpponent => '给对手加分';
+
+  @override
+  String get duelSelf => '给自己加分';
+
+  @override
+  String get duelTargetHelp => '留空为自由计分';
+
+  @override
+  String get duelTargetError => '请输入 1 到 999 之间的目标分。';
+
+  @override
+  String get duelRed => '红方';
+
+  @override
+  String get duelBlue => '蓝方';
+
+  @override
+  String duelYourSide(String side) {
+    return '你是$side';
+  }
+
+  @override
+  String duelAward(String side, int points) {
+    return '给$side +$points';
+  }
+
+  @override
+  String get duelScoreOnly => '标准计分 · 只记比分';
+
+  @override
+  String get duelHeadset => '耳机计分';
+
+  @override
+  String get duelHeadsetOn => '耳机计分已开启。单击 +1，双击 +2，三击 +3。';
+
+  @override
+  String get duelHeadsetOff => '本机使用屏幕计分。';
+
+  @override
+  String get duelHeadsetUnsupported => '这一套手机和耳机还未通过接管验证。';
+
+  @override
+  String get duelHeadsetMissing => '请先连接蓝牙耳机。';
+
+  @override
+  String get duelTestAudio => '试听播报';
+
+  @override
+  String get duelVoiceUnavailable => '本机没有当前语言可用的离线语音。';
+
+  @override
+  String get duelCalibrate => '测试耳机';
+
+  @override
+  String get duelDiagnostic => '耳机诊断（调试版）';
+
+  @override
+  String get duelHeard => '听到了，开始校准';
+
+  @override
+  String duelGesture(int step, String gesture) {
+    return '第 $step/6 步 · 请$gesture耳机';
+  }
+
+  @override
+  String get duelSingle => '单击';
+
+  @override
+  String get duelDouble => '双击';
+
+  @override
+  String get duelTriple => '三击';
+
+  @override
+  String get duelCalibrationFailed => '没能区分这三种按法，本机使用屏幕计分。';
+
+  @override
+  String get duelDiagnosticPassed => '三种手势可区分。仍需完成真机接管验证，才能开启耳机计分。';
+
+  @override
+  String get duelUseScreen => '改用屏幕计分';
+
+  @override
+  String get duelPaused => '比赛已暂停';
+
+  @override
+  String get duelResume => '恢复计分';
+
+  @override
+  String get duelPause => '暂停计分';
+
+  @override
+  String get duelTargetReached => '已达到目标分。请红方确认结果。';
+
+  @override
+  String get duelFinished => '比赛已结束';
+
+  @override
+  String get duelLeave => '离开对打';
+
+  @override
+  String get duelLeaveHelp => '离开后会断开两台手机的连接。已确认的比分保存在红方手机。';
+
+  @override
+  String get duelDone => '查看本局结果';
+
+  @override
+  String get duelActiveGate => '请先结束本机的比赛，再创建或加入双人对打。';
+
+  @override
+  String get duelMatchError => '这步没有记上，请再试一次。';
+
+  @override
+  String get duelSinglePhone => '一台手机';
+
+  @override
+  String get duelTwoPhones => '两台手机';
+
+  @override
+  String get duelSingleHelp => '共用一台手机，可用屏幕或耳机手势计分。';
+
+  @override
+  String get duelLocalLeaveHelp => '已确认的比分保存在本机，可以稍后继续。';
+
+  @override
+  String get duelLocalTargetReached => '已达到目标分，可以结束比赛。';
+
+  @override
+  String duelPlayerControls(String side) {
+    return '$side操作';
+  }
+
+  @override
+  String get duelSharedHeadsetUnsupported => '这副耳机和手机的组合还未通过真机验收，可以用屏幕计分。';
+
+  @override
+  String get duelSharedCalibrationFailed => '耳机手势校准没有完成，可以继续用屏幕计分。';
+
+  @override
+  String get duelSharedDiagnosticPassed => '手势绑定和滑动检查通过。启用耳机计分仍需真机验收。';
+
+  @override
+  String get duelLeftEar => '左耳';
+
+  @override
+  String get duelRightEar => '右耳';
+
+  @override
+  String get duelListenTogether => '两位都听到试听后，再开始校准。';
+
+  @override
+  String get duelBothHeard => '两人都听到了，开始校准';
+
+  @override
+  String get duelScreenStartTitle => '耳机尚未校准';
+
+  @override
+  String get duelScreenStartBody => '现在开赛将使用屏幕计分。';
+
+  @override
+  String get duelScreenStartAction => '先用屏幕计分';
+
+  @override
+  String get duelCalibrateShortcut => '校准耳机';
+
+  @override
+  String get duelCalibrateShortcutHint => '校准耳机，开启耳机计分';
+
+  @override
+  String get duelHeadsetEnabledShortcut => '耳机已开启';
+
+  @override
+  String get duelSharedPreparing => '正在准备耳机测试…';
+
+  @override
+  String get duelSharedWaiting => '等待耳机信号';
+
+  @override
+  String get duelSharedAccepted => '信号已收到';
+
+  @override
+  String get duelSharedRetry => '连续收到了多个信号。请做一个动作，等圆圈变回灰色再试。';
+
+  @override
+  String duelSharedUnavailableController(String command) {
+    return '收到「$command」媒体控制指令，Android 没有提供耳机按键信息，暂无法绑定。';
+  }
+
+  @override
+  String get duelSharedUnavailableVolume => '这个动作发出的是音量指令，无法绑定计分。';
+
+  @override
+  String get duelSharedUnavailableSystem => '这个动作发出的是系统助手指令，无法绑定计分。';
+
+  @override
+  String get duelSharedUnavailableHeld => '收到长按或按住产生的重复信号，无法绑定这一动作。';
+
+  @override
+  String get duelMediaSkipForward => '向前跳播';
+
+  @override
+  String get duelMediaSkipBackward => '向后跳播';
+
+  @override
+  String get duelMediaStepForward => '向前逐帧';
+
+  @override
+  String get duelMediaStepBackward => '向后逐帧';
+
+  @override
+  String duelSharedMismatch(String actual, String expected) {
+    return '这次收到「$actual」，上次是「$expected」。请再做一次上次的动作，或选择换个动作。';
+  }
+
+  @override
+  String get duelSharedAbort => '校准失败，改用屏幕';
+
+  @override
+  String get duelSharedVolumeTitle => '检查滑动手势';
+
+  @override
+  String duelSharedVolumePrompt(String ear) {
+    return '试试$ear支持的每个滑动方向。滑动前后各试听一次，留意手机音量和耳机听感。';
+  }
+
+  @override
+  String get duelSharedVolumeUnchanged => '音量没变或没有滑动手势';
+
+  @override
+  String get duelSharedVolumeUnsafe => '音量有变化或不确定';
+
+  @override
+  String get duelSharedVolumeFailed => '滑动检查未通过，已改用屏幕计分。若耳机支持关闭滑动手势，可关闭后重试。';
+
+  @override
+  String get duelSharedHeadsetOn => '耳机计分已开启，按你分配的手势计分。';
+
+  @override
+  String get duelSharedDetect => '试一个耳机手势，例如双击或三击。';
+
+  @override
+  String get duelSharedRepeat => '再做一次相同的动作。';
+
+  @override
+  String get duelSharedTryAnother => '换个动作';
+
+  @override
+  String duelSharedDiscovered(int count, int total) {
+    return '已识别 $count/$total 种手势';
+  }
+
+  @override
+  String duelSharedDetectedGesture(int number, String command) {
+    return '手势 $number · $command';
+  }
+
+  @override
+  String duelSharedDuplicate(int number) {
+    return '这个动作与手势 $number 的信号相同。';
+  }
+
+  @override
+  String duelSharedUnavailable(String command) {
+    return '收到了「$command」信号，目前无法绑定。';
+  }
+
+  @override
+  String get duelSharedAssign => '分配已识别手势';
+
+  @override
+  String get duelSharedAssignHelp => '为每个手势选择给哪一方加几分。重做手势可预览。';
+
+  @override
+  String get duelSharedChooseAward => '选择得分方和分值';
+
+  @override
+  String duelSharedBindingPreview(String award) {
+    return '预览 · $award';
+  }
+
+  @override
+  String duelSharedBindingPreviewUnassigned(String gesture) {
+    return '收到了 $gesture，请先分配。';
+  }
+
+  @override
+  String get duelSharedNextSwipe => '检查滑动手势';
+
+  @override
+  String get duelMediaHeadset => '耳机按键';
+
+  @override
+  String get duelMediaPlayPause => '播放或暂停';
+
+  @override
+  String get duelMediaStop => '停止播放';
+
+  @override
+  String get duelMediaNext => '下一曲';
+
+  @override
+  String get duelMediaPrevious => '上一曲';
+
+  @override
+  String get duelMediaRewind => '快退';
+
+  @override
+  String get duelMediaFastForward => '快进';
+
+  @override
+  String duelMediaUnknown(int code) {
+    return '媒体指令 $code';
+  }
 }

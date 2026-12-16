@@ -1,5 +1,58 @@
 {
   "@@locale": "en",
+  "voiceOperation": "Score input",
+  "voiceScreen": "Tap screen",
+  "voiceMode": "Voice scoring",
+  "voiceFuture": "More input options",
+  "voiceLater": "Coming later",
+  "voiceEarbuds": "Headset gestures",
+  "voiceRemote": "Bluetooth button",
+  "voiceWatch": "Smartwatch",
+  "voiceCamera": "Camera gestures",
+  "voiceIntro": "Say the score in Mandarin",
+  "voiceQuickHelp": "Say “球豆，报比分” to hear the score. Say “球豆，撤销” within 10 seconds of the announcement to undo a voice score.",
+  "voiceHint": "A headset can help pick up your voice. If you share a pair, try a command each before tip-off.",
+  "voiceNotice": "Use the full Mandarin command. Audio stays on this device and is never saved.",
+  "voiceTest": "Try voice scoring",
+  "voiceTesting": "Take turns. Test commands never change a match.",
+  "voiceNoMatch": "Try saying the full command again",
+  "voiceHeard": "Recognized",
+  "voiceRules": "That score is unavailable under these rules",
+  "voiceReady": "Listening",
+  "voiceLoading": "Getting the microphone ready",
+  "voiceInput": "Microphone",
+  "voiceHeadset": "Headset mic",
+  "voiceAuto": "Prefer headset",
+  "voicePhone": "Phone mic",
+  "voiceUsePhone": "Use only the phone mic",
+  "voicePreferHeadset": "Prefer the headset mic",
+  "voiceActualMic": "Active microphone · {mic}",
+  "@voiceActualMic": {"placeholders":{"mic":{"type":"String"}}},
+  "voiceUnsupported": "Voice scoring is currently available on Android only.",
+  "voicePermission": "Allow microphone access for Hoopito in system settings to use voice commands.",
+  "voiceTts": "The announcement couldn’t play. Check your headphones or phone speaker, or use screen scoring.",
+  "voiceRoute": "The microphone disconnected or is unavailable. Reconnect the headset or switch to the phone mic.",
+  "voiceUnavailable": "Voice scoring is unavailable. Retry or use the screen.",
+  "voiceSettings": "Open settings",
+  "voiceSwitchScreen": "Use screen",
+  "voiceRetry": "Try again",
+  "voiceClose": "Done",
+  "voiceListening": "Listening",
+  "voiceSpeaking": "Speaking",
+  "voiceStopped": "Mic off",
+  "voiceTitle": "Voice commands",
+  "voiceUndoHint": "Undo the latest voice score within 10 seconds of the announcement. After a manual action, use the screen to undo.",
+  "voiceOutOfTime": "No recent voice score to undo. Use the screen to make corrections.",
+  "voiceStartingHint": "Keep the scoring page on screen. Pausing or leaving it stops listening.",
+  "voiceConfirm": "Enable voice scoring",
+  "voiceBall": "球豆，红方加一球",
+  "voiceAsk": "球豆，报比分",
+  "voiceUndo": "球豆，撤销",
+  "voiceSpokenReport": "当前比分，红方{red}，蓝方{blue}。",
+  "voiceSpokenUndo": "已撤销。",
+  "voicePracticeReport": "当前比分，红方零，蓝方零。",
+  "voicePracticeUndo": "已识别撤销口令。",
+  "@voiceSpokenReport": {"placeholders":{"red":{"type":"int"},"blue":{"type":"int"}}},
   "v2Saving": "Saving",
   "v2Saved": "Saved on device",
   "v2SaveFailed": "Could not save. Try again.",
@@ -915,5 +968,233 @@
   "courtMoveRight": "Move location right",
   "courtMoveUp": "Move location toward the basket",
   "courtMoveDown": "Move location away from the basket",
-  "courtConfirmPoint": "Confirm current location"
+  "courtConfirmPoint": "Confirm current location",
+  "duelTitle": "Two-player game",
+  "duelStartHelp": "Connect both phones to the same Wi-Fi or phone hotspot to keep score together.",
+  "duelHost": "Host a game",
+  "duelJoin": "Scan to join",
+  "duelPaste": "Paste an invite",
+  "duelInviteCode": "Invite code",
+  "duelInviteCopied": "Invite copied",
+  "duelCopy": "Copy invite",
+  "duelInviteHelp": "Have the blue player scan with Hoopito. The invite expires in 3 minutes.",
+  "duelHostApprove": "The blue player wants to join",
+  "duelApprove": "Approve",
+  "duelReject": "Decline",
+  "duelOpening": "Connecting…",
+  "duelWaiting": "Waiting for the host…",
+  "duelReady": "Both phones are connected",
+  "duelReconnect": "Connection lost. Scoring is paused.",
+  "duelNewInvite": "Generate a new invite",
+  "duelGuestWait": "Waiting for the red player to start the game.",
+  "duelPairError": "Couldn't connect. Check that both phones are on the same network, or ask the red player for a new invite.",
+  "duelOpponent": "Score for your opponent",
+  "duelSelf": "Score for yourself",
+  "duelTargetHelp": "Leave empty for open scoring",
+  "duelTargetError": "Enter a target score from 1 to 999.",
+  "duelRed": "Red",
+  "duelBlue": "Blue",
+  "duelYourSide": "You’re {side}",
+  "@duelYourSide": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "duelAward": "Add +{points} to {side}",
+  "@duelAward": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "duelScoreOnly": "Standard scoring · Score only",
+  "duelHeadset": "Headset scoring",
+  "duelHeadsetOn": "Headset scoring is on. Single press +1, double +2, triple +3.",
+  "duelHeadsetOff": "Use the on-screen buttons on this phone.",
+  "duelHeadsetUnsupported": "This phone and headset combination hasn’t been verified for media button control.",
+  "duelHeadsetMissing": "Connect a Bluetooth headset first.",
+  "duelTestAudio": "Play a test announcement",
+  "duelVoiceUnavailable": "No offline voice is available for this language on this phone.",
+  "duelCalibrate": "Test headset",
+  "duelDiagnostic": "Headset diagnostics (debug)",
+  "duelHeard": "I heard it. Calibrate",
+  "duelGesture": "Step {step} of 6 · {gesture} the headset",
+  "@duelGesture": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "gesture": {
+        "type": "String"
+      }
+    }
+  },
+  "duelSingle": "Single-press",
+  "duelDouble": "Double-press",
+  "duelTriple": "Triple-press",
+  "duelCalibrationFailed": "This phone couldn’t distinguish the three gestures. Use the on-screen buttons.",
+  "duelDiagnosticPassed": "The three gestures are distinct. Headset scoring still requires device verification.",
+  "duelUseScreen": "Use the screen",
+  "duelPaused": "Game paused",
+  "duelResume": "Resume scoring",
+  "duelPause": "Pause scoring",
+  "duelTargetReached": "Target reached. The red player can confirm the result.",
+  "duelFinished": "Game finished",
+  "duelLeave": "Leave two-player game",
+  "duelLeaveHelp": "Leaving disconnects the phones. Confirmed scores are saved on the red player’s phone.",
+  "duelDone": "View game result",
+  "duelActiveGate": "Finish the active game on this phone before starting or joining a two-player game.",
+  "duelMatchError": "That action wasn’t saved. Try again.",
+  "duelSinglePhone": "One phone",
+  "duelTwoPhones": "Two phones",
+  "duelSingleHelp": "Share one phone and score on the screen or with earbud gestures.",
+  "duelLocalLeaveHelp": "Confirmed scores are saved on this phone so you can continue later.",
+  "duelLocalTargetReached": "Target reached. You can finish the game.",
+  "duelPlayerControls": "{side} player controls",
+  "@duelPlayerControls": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "duelSharedHeadsetUnsupported": "This phone and headset combination hasn’t been verified yet. You can score on the screen.",
+  "duelSharedCalibrationFailed": "Earbud gesture calibration couldn’t be completed. You can keep scoring on the screen.",
+  "duelSharedDiagnosticPassed": "Gesture assignments and swipe checks passed. Headset scoring still requires device verification.",
+  "duelLeftEar": "the left earbud",
+  "duelRightEar": "the right earbud",
+  "duelListenTogether": "Start calibration after both players hear the test announcement.",
+  "duelBothHeard": "We both heard it. Calibrate",
+  "duelScreenStartTitle": "Headset not calibrated",
+  "duelScreenStartBody": "Starting now will use on-screen scoring.",
+  "duelScreenStartAction": "Use on-screen scoring",
+  "duelCalibrateShortcut": "Calibrate headset",
+  "duelCalibrateShortcutHint": "Calibrate the headset to enable headset scoring",
+  "duelHeadsetEnabledShortcut": "Headset scoring on",
+  "duelSharedPreparing": "Getting the headset test ready…",
+  "duelSharedWaiting": "Waiting for an earbud signal",
+  "duelSharedAccepted": "Signal received",
+  "duelSharedRetry": "Received several signals close together. Try one gesture, then wait for the circle to turn gray.",
+  "duelSharedUnavailableController": "Received the “{command}” media command. Android didn’t provide an earbud button event to bind.",
+  "@duelSharedUnavailableController": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "duelSharedUnavailableVolume": "This gesture sends a volume command and can’t be assigned to scoring.",
+  "duelSharedUnavailableSystem": "This gesture sends a system assistant command and can’t be assigned to scoring.",
+  "duelSharedUnavailableHeld": "Received a hold or a repeating button signal. This gesture can’t be assigned.",
+  "duelMediaSkipForward": "Skip forward",
+  "duelMediaSkipBackward": "Skip backward",
+  "duelMediaStepForward": "Step forward",
+  "duelMediaStepBackward": "Step backward",
+  "duelSharedMismatch": "Received “{actual}”. The first signal was “{expected}”. Repeat the first gesture or try a different one.",
+  "@duelSharedMismatch": {
+    "placeholders": {
+      "actual": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "duelSharedAbort": "End calibration and use the screen",
+  "duelSharedVolumeTitle": "Check swipe gestures",
+  "duelSharedVolumePrompt": "Try each swipe direction on {ear}. Play the test announcement before and after each swipe and check the phone and earbud volume.",
+  "@duelSharedVolumePrompt": {
+    "placeholders": {
+      "ear": {
+        "type": "String"
+      }
+    }
+  },
+  "duelSharedVolumeUnchanged": "Volume stayed the same or there's no swipe gesture",
+  "duelSharedVolumeUnsafe": "Volume changed or I'm unsure",
+  "duelSharedVolumeFailed": "The swipe check didn’t pass. Use on-screen scoring. If your earbuds let you turn off swipe gestures, try again with swipes disabled.",
+  "duelSharedHeadsetOn": "Headset scoring is on. Use your assigned gestures.",
+  "duelSharedDetect": "Try an earbud gesture, such as a double or triple tap.",
+  "duelSharedRepeat": "Repeat the same gesture.",
+  "duelSharedTryAnother": "Try a different gesture",
+  "duelSharedDiscovered": "{count} of {total} gestures recognized",
+  "@duelSharedDiscovered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "duelSharedDetectedGesture": "Gesture {number} · {command}",
+  "@duelSharedDetectedGesture": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "duelSharedDuplicate": "This sends the same signal as gesture {number}.",
+  "@duelSharedDuplicate": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "duelSharedUnavailable": "Received “{command}”. This signal can’t be assigned.",
+  "@duelSharedUnavailable": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "duelSharedAssign": "Assign recognized gestures",
+  "duelSharedAssignHelp": "Choose the team and points for each gesture. Repeat a gesture to preview its score.",
+  "duelSharedChooseAward": "Choose team and points",
+  "duelSharedBindingPreview": "Preview · {award}",
+  "@duelSharedBindingPreview": {
+    "placeholders": {
+      "award": {
+        "type": "String"
+      }
+    }
+  },
+  "duelSharedBindingPreviewUnassigned": "Received {gesture}. Choose its score first.",
+  "@duelSharedBindingPreviewUnassigned": {
+    "placeholders": {
+      "gesture": {
+        "type": "String"
+      }
+    }
+  },
+  "duelSharedNextSwipe": "Check swipe gestures",
+  "duelMediaHeadset": "Headset button",
+  "duelMediaPlayPause": "Play or pause",
+  "duelMediaStop": "Stop",
+  "duelMediaNext": "Next track",
+  "duelMediaPrevious": "Previous track",
+  "duelMediaRewind": "Rewind",
+  "duelMediaFastForward": "Fast-forward",
+  "duelMediaUnknown": "Media command {code}",
+  "@duelMediaUnknown": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -1,5 +1,58 @@
 {
   "@@locale": "zh",
+  "voiceOperation": "计分操作",
+  "voiceScreen": "屏幕点击",
+  "voiceMode": "语音计分",
+  "voiceFuture": "更多计分方式",
+  "voiceLater": "待后续开发",
+  "voiceEarbuds": "耳机手势",
+  "voiceRemote": "蓝牙按钮",
+  "voiceWatch": "智能手表",
+  "voiceCamera": "摄像头手势",
+  "voiceIntro": "说一句，就能记分",
+  "voiceQuickHelp": "想听比分就喊“球豆，报比分”。记错了，在播报结束后 10 秒内喊“球豆，撤销”。",
+  "voiceHint": "建议戴上耳机，收音更清楚。两人各戴一只时，开赛前先分别试喊，看看两边的声音能不能都收到。",
+  "voiceNotice": "请用普通话喊完整口令。声音只在本机处理，不保存录音。",
+  "voiceTest": "试试语音计分",
+  "voiceTesting": "轮流试喊，不计入比赛",
+  "voiceNoMatch": "没听清，试着说完整句",
+  "voiceHeard": "听到了",
+  "voiceRules": "本局没有这个分值",
+  "voiceReady": "等你开口",
+  "voiceLoading": "正在准备麦克风",
+  "voiceInput": "收音设备",
+  "voiceHeadset": "耳机麦克风",
+  "voiceAuto": "优先用耳机",
+  "voicePhone": "手机麦克风",
+  "voiceUsePhone": "改为只用手机收音",
+  "voicePreferHeadset": "改为优先用耳机",
+  "voiceActualMic": "正在用{mic}收音",
+  "@voiceActualMic": {"placeholders":{"mic":{"type":"String"}}},
+  "voiceUnsupported": "语音计分暂时只支持 Android。",
+  "voicePermission": "需要麦克风权限才能听到口令。可在系统设置中允许球豆使用麦克风。",
+  "voiceTts": "播报没能播放。请检查耳机或手机扬声器，或改用屏幕计分。",
+  "voiceRoute": "收音设备已断开或无法使用。请重新连接耳机，或改用手机麦克风。",
+  "voiceUnavailable": "语音计分暂时不可用，请重试或用屏幕计分。",
+  "voiceSettings": "打开设置",
+  "voiceSwitchScreen": "用屏幕计分",
+  "voiceRetry": "重试",
+  "voiceClose": "完成",
+  "voiceListening": "收音中",
+  "voiceSpeaking": "播报中",
+  "voiceStopped": "语音已停",
+  "voiceTitle": "语音口令",
+  "voiceUndoHint": "播报结束后 10 秒内可撤销刚才的语音得分。手动操作后，请用屏幕撤销。",
+  "voiceOutOfTime": "没有可撤销的语音得分，请用屏幕纠错。",
+  "voiceStartingHint": "计分页亮屏时收音，暂停或离开页面就会停止。",
+  "voiceConfirm": "开启语音计分",
+  "voiceBall": "球豆，红方加一球",
+  "voiceAsk": "球豆，报比分",
+  "voiceUndo": "球豆，撤销",
+  "voiceSpokenReport": "当前比分，红方{red}，蓝方{blue}。",
+  "voiceSpokenUndo": "已撤销。",
+  "voicePracticeReport": "当前比分，红方零，蓝方零。",
+  "voicePracticeUndo": "已识别撤销口令。",
+  "@voiceSpokenReport": {"placeholders":{"red":{"type":"int"},"blue":{"type":"int"}}},
   "v2Saving": "正在保存",
   "v2Saved": "已保存到本机",
   "v2SaveFailed": "保存失败，请重试",
@@ -915,5 +968,233 @@
   "courtMoveRight": "向右移动落点",
   "courtMoveUp": "向篮筐移动落点",
   "courtMoveDown": "远离篮筐移动落点",
-  "courtConfirmPoint": "确认当前落点"
+  "courtConfirmPoint": "确认当前落点",
+  "duelTitle": "双人对打",
+  "duelStartHelp": "两部手机连接同一 Wi-Fi 或手机热点，就能互相记分。",
+  "duelHost": "创建对局",
+  "duelJoin": "扫码加入",
+  "duelPaste": "粘贴配对码",
+  "duelInviteCode": "配对码",
+  "duelInviteCopied": "已复制配对码",
+  "duelCopy": "复制配对码",
+  "duelInviteHelp": "请蓝方用球豆扫码。配对码 3 分钟内有效。",
+  "duelHostApprove": "蓝方请求加入",
+  "duelApprove": "同意加入",
+  "duelReject": "拒绝",
+  "duelOpening": "正在连接…",
+  "duelWaiting": "等待主机确认…",
+  "duelReady": "两台手机已连接",
+  "duelReconnect": "连接已断开，计分已暂停。",
+  "duelNewInvite": "生成新配对码",
+  "duelGuestWait": "等红方开始比赛。",
+  "duelPairError": "连接失败。请确认两台手机连着同一网络，或请红方重新生成配对码。",
+  "duelOpponent": "给对手加分",
+  "duelSelf": "给自己加分",
+  "duelTargetHelp": "留空为自由计分",
+  "duelTargetError": "请输入 1 到 999 之间的目标分。",
+  "duelRed": "红方",
+  "duelBlue": "蓝方",
+  "duelYourSide": "你是{side}",
+  "@duelYourSide": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "duelAward": "给{side} +{points}",
+  "@duelAward": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "duelScoreOnly": "标准计分 · 只记比分",
+  "duelHeadset": "耳机计分",
+  "duelHeadsetOn": "耳机计分已开启。单击 +1，双击 +2，三击 +3。",
+  "duelHeadsetOff": "本机使用屏幕计分。",
+  "duelHeadsetUnsupported": "这一套手机和耳机还未通过接管验证。",
+  "duelHeadsetMissing": "请先连接蓝牙耳机。",
+  "duelTestAudio": "试听播报",
+  "duelVoiceUnavailable": "本机没有当前语言可用的离线语音。",
+  "duelCalibrate": "测试耳机",
+  "duelDiagnostic": "耳机诊断（调试版）",
+  "duelHeard": "听到了，开始校准",
+  "duelGesture": "第 {step}/6 步 · 请{gesture}耳机",
+  "@duelGesture": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "gesture": {
+        "type": "String"
+      }
+    }
+  },
+  "duelSingle": "单击",
+  "duelDouble": "双击",
+  "duelTriple": "三击",
+  "duelCalibrationFailed": "没能区分这三种按法，本机使用屏幕计分。",
+  "duelDiagnosticPassed": "三种手势可区分。仍需完成真机接管验证，才能开启耳机计分。",
+  "duelUseScreen": "改用屏幕计分",
+  "duelPaused": "比赛已暂停",
+  "duelResume": "恢复计分",
+  "duelPause": "暂停计分",
+  "duelTargetReached": "已达到目标分。请红方确认结果。",
+  "duelFinished": "比赛已结束",
+  "duelLeave": "离开对打",
+  "duelLeaveHelp": "离开后会断开两台手机的连接。已确认的比分保存在红方手机。",
+  "duelDone": "查看本局结果",
+  "duelActiveGate": "请先结束本机的比赛，再创建或加入双人对打。",
+  "duelMatchError": "这步没有记上，请再试一次。",
+  "duelSinglePhone": "一台手机",
+  "duelTwoPhones": "两台手机",
+  "duelSingleHelp": "共用一台手机，可用屏幕或耳机手势计分。",
+  "duelLocalLeaveHelp": "已确认的比分保存在本机，可以稍后继续。",
+  "duelLocalTargetReached": "已达到目标分，可以结束比赛。",
+  "duelPlayerControls": "{side}操作",
+  "@duelPlayerControls": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "duelSharedHeadsetUnsupported": "这副耳机和手机的组合还未通过真机验收，可以用屏幕计分。",
+  "duelSharedCalibrationFailed": "耳机手势校准没有完成，可以继续用屏幕计分。",
+  "duelSharedDiagnosticPassed": "手势绑定和滑动检查通过。启用耳机计分仍需真机验收。",
+  "duelLeftEar": "左耳",
+  "duelRightEar": "右耳",
+  "duelListenTogether": "两位都听到试听后，再开始校准。",
+  "duelBothHeard": "两人都听到了，开始校准",
+  "duelScreenStartTitle": "耳机尚未校准",
+  "duelScreenStartBody": "现在开赛将使用屏幕计分。",
+  "duelScreenStartAction": "先用屏幕计分",
+  "duelCalibrateShortcut": "校准耳机",
+  "duelCalibrateShortcutHint": "校准耳机，开启耳机计分",
+  "duelHeadsetEnabledShortcut": "耳机已开启",
+  "duelSharedPreparing": "正在准备耳机测试…",
+  "duelSharedWaiting": "等待耳机信号",
+  "duelSharedAccepted": "信号已收到",
+  "duelSharedRetry": "连续收到了多个信号。请做一个动作，等圆圈变回灰色再试。",
+  "duelSharedUnavailableController": "收到「{command}」媒体控制指令，Android 没有提供耳机按键信息，暂无法绑定。",
+  "@duelSharedUnavailableController": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "duelSharedUnavailableVolume": "这个动作发出的是音量指令，无法绑定计分。",
+  "duelSharedUnavailableSystem": "这个动作发出的是系统助手指令，无法绑定计分。",
+  "duelSharedUnavailableHeld": "收到长按或按住产生的重复信号，无法绑定这一动作。",
+  "duelMediaSkipForward": "向前跳播",
+  "duelMediaSkipBackward": "向后跳播",
+  "duelMediaStepForward": "向前逐帧",
+  "duelMediaStepBackward": "向后逐帧",
+  "duelSharedMismatch": "这次收到「{actual}」，上次是「{expected}」。请再做一次上次的动作，或选择换个动作。",
+  "@duelSharedMismatch": {
+    "placeholders": {
+      "actual": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "duelSharedAbort": "校准失败，改用屏幕",
+  "duelSharedVolumeTitle": "检查滑动手势",
+  "duelSharedVolumePrompt": "试试{ear}支持的每个滑动方向。滑动前后各试听一次，留意手机音量和耳机听感。",
+  "@duelSharedVolumePrompt": {
+    "placeholders": {
+      "ear": {
+        "type": "String"
+      }
+    }
+  },
+  "duelSharedVolumeUnchanged": "音量没变或没有滑动手势",
+  "duelSharedVolumeUnsafe": "音量有变化或不确定",
+  "duelSharedVolumeFailed": "滑动检查未通过，已改用屏幕计分。若耳机支持关闭滑动手势，可关闭后重试。",
+  "duelSharedHeadsetOn": "耳机计分已开启，按你分配的手势计分。",
+  "duelSharedDetect": "试一个耳机手势，例如双击或三击。",
+  "duelSharedRepeat": "再做一次相同的动作。",
+  "duelSharedTryAnother": "换个动作",
+  "duelSharedDiscovered": "已识别 {count}/{total} 种手势",
+  "@duelSharedDiscovered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "duelSharedDetectedGesture": "手势 {number} · {command}",
+  "@duelSharedDetectedGesture": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "duelSharedDuplicate": "这个动作与手势 {number} 的信号相同。",
+  "@duelSharedDuplicate": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "duelSharedUnavailable": "收到了「{command}」信号，目前无法绑定。",
+  "@duelSharedUnavailable": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "duelSharedAssign": "分配已识别手势",
+  "duelSharedAssignHelp": "为每个手势选择给哪一方加几分。重做手势可预览。",
+  "duelSharedChooseAward": "选择得分方和分值",
+  "duelSharedBindingPreview": "预览 · {award}",
+  "@duelSharedBindingPreview": {
+    "placeholders": {
+      "award": {
+        "type": "String"
+      }
+    }
+  },
+  "duelSharedBindingPreviewUnassigned": "收到了 {gesture}，请先分配。",
+  "@duelSharedBindingPreviewUnassigned": {
+    "placeholders": {
+      "gesture": {
+        "type": "String"
+      }
+    }
+  },
+  "duelSharedNextSwipe": "检查滑动手势",
+  "duelMediaHeadset": "耳机按键",
+  "duelMediaPlayPause": "播放或暂停",
+  "duelMediaStop": "停止播放",
+  "duelMediaNext": "下一曲",
+  "duelMediaPrevious": "上一曲",
+  "duelMediaRewind": "快退",
+  "duelMediaFastForward": "快进",
+  "duelMediaUnknown": "媒体指令 {code}",
+  "@duelMediaUnknown": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -1,0 +1,28 @@
+q iú d òu h óng f āng j iā y ī f ēn @red1
+q iú d òu h óng f āng j iā l iǎng f ēn @red2
+q iú d òu h óng f āng j iā èr f ēn @red2
+q iú d òu h óng f āng j iā s ān f ēn @red3
+q iú d òu h óng f āng j iā y ī q iú @redBall
+q iú d òu l án f āng j iā y ī f ēn @blue1
+q iú d òu l án f āng j iā l iǎng f ēn @blue2
+q iú d òu l án f āng j iā èr f ēn @blue2
+q iú d òu l án f āng j iā s ān f ēn @blue3
+q iú d òu l án f āng j iā y ī q iú @blueBall
+q iú d òu ch è x iāo @undo
+q iú d òu b ào b ǐ f ēn @report
+q iú d òu h óng f āng j iā s ì f ēn @rejected
+q iú d òu h óng f āng j iā w ǔ f ēn @rejected
+q iú d òu h óng f āng j iā l iù f ēn @rejected
+q iú d òu h óng f āng j iā q ī f ēn @rejected
+q iú d òu h óng f āng j iā b ā f ēn @rejected
+q iú d òu h óng f āng j iā j iǔ f ēn @rejected
+q iú d òu h óng f āng j iā sh í f ēn @rejected
+q iú d òu h óng f āng j iā l íng f ēn @rejected
+q iú d òu l án f āng j iā s ì f ēn @rejected
+q iú d òu l án f āng j iā w ǔ f ēn @rejected
+q iú d òu l án f āng j iā l iù f ēn @rejected
+q iú d òu l án f āng j iā q ī f ēn @rejected
+q iú d òu l án f āng j iā b ā f ēn @rejected
+q iú d òu l án f āng j iā j iǔ f ēn @rejected
+q iú d òu l án f āng j iā sh í f ēn @rejected
+q iú d òu l án f āng j iā l íng f ēn @rejected

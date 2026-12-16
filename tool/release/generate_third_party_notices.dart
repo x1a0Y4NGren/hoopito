@@ -117,6 +117,24 @@ Future<void> main() async {
   for (final coordinate in androidComponents) {
     androidGroup.packages.add('Android/Maven release runtime: $coordinate');
   }
+  androidGroup.packages.addAll(const [
+    'sherpa-onnx 2.0.4',
+    'sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20',
+    'Kokoro-82M-v1.1-zh (used to synthesize bundled Mandarin prompts, '
+        'model not distributed)',
+  ]);
+  for (final name in const ['silero', 'onnxruntime']) {
+    final license = File('third_party/voice/LICENSE.$name');
+    final body = (await license.readAsString()).replaceAll('\r\n', '\n').trim();
+    groups
+        .putIfAbsent(body, () => _NoticeGroup(body))
+        .packages
+        .add(
+          name == 'silero'
+              ? 'Silero VAD'
+              : 'ONNX Runtime (sherpa-onnx Android)',
+        );
+  }
 
   final sortedGroups = groups.values.toList()
     ..sort(
@@ -127,7 +145,8 @@ Future<void> main() async {
     ..writeln()
     ..writeln(
       'This file contains the license notices for every package in the resolved '
-      'Flutter package graph, the vendored SQLite amalgamation, and every '
+      'Flutter package graph, the vendored SQLite amalgamation, the offline '
+      'voice runtime and models, and every '
       'component in the pinned Android/Maven release-runtime graph.',
     )
     ..writeln()

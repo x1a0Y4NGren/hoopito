@@ -311,7 +311,10 @@ class _SeriesNextRouteState extends ConsumerState<SeriesNextRoute> {
                     ),
                   );
               if (context.mounted) {
-                context.pushReplacement('/scoring/${setup.matchId}');
+                context.pushReplacement(
+                  '/scoring/${setup.matchId}',
+                  extra: setup.input,
+                );
               }
             },
           ),

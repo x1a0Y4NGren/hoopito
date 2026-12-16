@@ -18,6 +18,7 @@ import 'package:hoopito/core/domain/entities/clock_state.dart';
 import 'package:hoopito/core/domain/clock/clock_engine.dart';
 import 'package:hoopito/core/domain/scoring/scoring_reducer.dart';
 import 'package:hoopito/core/domain/domain_enums.dart';
+import 'package:hoopito/core/domain/rules/duel_scoring.dart';
 import 'package:hoopito/core/domain/value_objects/court_point.dart';
 import 'package:hoopito/core/domain/value_objects/team_side.dart';
 import 'package:uuid/uuid.dart';
@@ -61,9 +62,14 @@ class MatchRepository {
               lifecycle: Value(match.lifecycle.name),
               recordingMode: Value(match.recordingMode.name),
               trackingCoverage: Value(match.trackingCoverage.name),
-              ruleTemplateJson: jsonEncode(
-                _ruleTemplateToJson(match.ruleTemplateSnapshot),
-              ),
+              ruleTemplateJson: jsonEncode({
+                ..._ruleTemplateToJson(match.ruleTemplateSnapshot),
+                ...duelScoringFields(
+                  isDuel: match.isDuel,
+                  selfScore: match.duelSelfScore,
+                  mode: match.duelMode,
+                ),
+              }),
               createdAt: match.createdAt,
               startedAt: Value(match.startedAt),
               endedAt: Value(match.endedAt),
@@ -914,6 +920,8 @@ class MatchRepository {
             )
             .toList(growable: false) ??
         const <domain_match.MatchParticipant>[];
+    final snapshot = (jsonDecode(row.ruleTemplateJson) as Map)
+        .cast<String, Object?>();
     return domain_match.Match(
       id: row.id,
       createdAt: row.createdAt.toUtc(),
@@ -921,7 +929,7 @@ class MatchRepository {
       endedAt: row.endedAt?.toUtc(),
       participants: participants.length == 2 ? participants : const [],
       lifecycle: domain_match.MatchLifecycle.values.byName(row.lifecycle),
-      ruleTemplateSnapshot: _ruleTemplateFromJson(row.ruleTemplateJson),
+      ruleTemplateSnapshot: _ruleTemplateFromMap(snapshot),
       recordingMode: domain_match.RecordingMode.values.byName(
         row.recordingMode,
       ),
@@ -929,6 +937,9 @@ class MatchRepository {
         row.trackingCoverage,
       ),
       timerEnabled: row.timerEnabled,
+      isDuel: isDuelSnapshot(snapshot),
+      duelSelfScore: snapshot[duelSelfScoreKey] == true,
+      duelMode: duelModeFromSnapshot(snapshot),
       note: row.note,
     );
   }
@@ -1191,8 +1202,12 @@ class MatchRepository {
     };
   }
 
-  static RuleTemplate _ruleTemplateFromJson(String encoded) {
-    final json = (jsonDecode(encoded) as Map).cast<String, Object?>();
+  static RuleTemplate _ruleTemplateFromJson(String encoded) =>
+      _ruleTemplateFromMap(
+        (jsonDecode(encoded) as Map).cast<String, Object?>(),
+      );
+
+  static RuleTemplate _ruleTemplateFromMap(Map<String, Object?> json) {
     return RuleTemplate(
       id: json['id'] as String,
       name: json['name'] as String,

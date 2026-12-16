@@ -3,11 +3,13 @@ import 'package:hoopito/features/series/series_detail_page.dart';
 import 'package:hoopito/core/domain/entities/match_series.dart';
 import 'dart:async';
 
+import 'package:hoopito/features/voice/score_input.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoopito/app/app_providers.dart';
 import 'package:hoopito/app/design_system/design_system.dart';
+import 'package:hoopito/app/duel_route.dart';
 import 'package:hoopito/app/l10n/app_localizations.dart';
 import 'package:hoopito/app/l10n/app_localizations_zh.dart';
 import 'package:hoopito/app/match_view_data_mapper.dart';
@@ -22,6 +24,7 @@ import 'package:hoopito/core/domain/entities/match_history_entry.dart';
 import 'package:hoopito/core/domain/domain_enums.dart';
 import 'package:hoopito/core/domain/entities/player.dart';
 import 'package:hoopito/core/domain/entities/rule_template.dart';
+import 'package:hoopito/core/domain/rules/duel_scoring.dart';
 import 'package:hoopito/core/export/automatic_backup_service.dart';
 import 'package:hoopito/features/history/history_controller.dart';
 import 'package:hoopito/features/history/history_page.dart';
@@ -173,6 +176,21 @@ GoRouter buildProviderAppRouter({
         ),
       ),
       GoRoute(
+        path: '/duel',
+        builder: (context, state) => const DuelModeRoute(),
+        routes: [
+          GoRoute(
+            path: 'single-phone',
+            builder: (context, state) =>
+                const DuelRoute(mode: DuelMode.singlePhone),
+          ),
+          GoRoute(
+            path: 'two-phones',
+            builder: (context, state) => const DuelRoute(),
+          ),
+        ],
+      ),
+      GoRoute(
         path: '/practice',
         builder: (context, state) => const PracticeRoute(),
       ),
@@ -186,13 +204,12 @@ GoRouter buildProviderAppRouter({
       ),
       GoRoute(
         path: '/scoring/:matchId',
-        builder: (context, state) {
-          final matchId = state.pathParameters['matchId']!;
-          return OrientationShell(
-            mode: HoopitoOrientationMode.landscapeRequired,
-            child: _ScoringRoute(matchId: matchId),
-          );
-        },
+        builder: (context, state) => _ScoringRoute(
+          matchId: state.pathParameters['matchId']!,
+          input: state.extra is ScoreInput
+              ? state.extra as ScoreInput
+              : const ScoreInput.screen(),
+        ),
       ),
       ...buildPlayerRoutes().skip(1),
       GoRoute(
@@ -469,7 +486,9 @@ Widget _buildPregamePage(
 }
 
 class _ScoringRoute extends ConsumerWidget {
-  const _ScoringRoute({required this.matchId});
+  const _ScoringRoute({required this.matchId, required this.input});
+
+  final ScoreInput input;
 
   final String matchId;
 
@@ -477,6 +496,21 @@ class _ScoringRoute extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context) ?? AppLocalizationsZh();
     final detail = ref.watch(liveMatchProvider(matchId));
+    final match = detail.valueOrNull?.match;
+    return OrientationShell(
+      mode: match == null || match.duelMode == DuelMode.singlePhone
+          ? HoopitoOrientationMode.portraitFriendly
+          : HoopitoOrientationMode.landscapeRequired,
+      child: _content(context, ref, l10n, detail),
+    );
+  }
+
+  Widget _content(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l10n,
+    AsyncValue<MatchDetail?> detail,
+  ) {
     // A missing/terminal/error projection is a real route state. Check it
     // before controller availability so a controller that is still being
     // reconstructed cannot mask a useful explanation with an endless
@@ -490,6 +524,13 @@ class _ScoringRoute extends ConsumerWidget {
     }
     if (detail.hasValue) {
       final projection = detail.valueOrNull;
+      if (projection != null && projection.match.isDuel) {
+        return DuelRoute(
+          key: ValueKey(matchId),
+          matchId: matchId,
+          mode: projection.match.duelMode,
+        );
+      }
       final canViewReplay =
           projection != null &&
           (projection.match.lifecycle == MatchLifecycle.finished ||
@@ -520,6 +561,7 @@ class _ScoringRoute extends ConsumerWidget {
       final feedback = ref.watch(scoringFeedbackServiceProvider);
       return ScoringPage(
         controller: controller,
+        input: input,
         seriesContextLabel:
             ref.watch(matchSeriesProvider(matchId)).valueOrNull == null
             ? null
@@ -976,7 +1018,7 @@ class _ReplayRouteState extends ConsumerState<_ReplayRoute> {
               }
             }
           : null,
-      onCorrectShotLocation: replayEditable
+      onCorrectShotLocation: replayEditable && !detail.match.isDuel
           ? (eventId, point, reason) async {
               try {
                 final projection = await commandService.correctShotLocation(
@@ -1319,7 +1361,9 @@ Future<void> _startMatch(
                 ),
               ),
         );
-    if (context.mounted) context.pushReplacement('/scoring/${setup.matchId}');
+    if (context.mounted) {
+      context.pushReplacement('/scoring/${setup.matchId}', extra: setup.input);
+    }
   } on PregameSetupValidationException catch (error) {
     if (context.mounted) {
       final message = error.result.errors

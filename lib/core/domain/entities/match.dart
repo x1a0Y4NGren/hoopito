@@ -1,5 +1,6 @@
 import 'package:hoopito/core/domain/entities/rule_template.dart';
 import 'package:hoopito/core/domain/domain_enums.dart';
+import 'package:hoopito/core/domain/rules/duel_scoring.dart';
 import 'package:hoopito/core/domain/value_objects/team_side.dart';
 
 export 'package:hoopito/core/domain/domain_enums.dart'
@@ -39,6 +40,9 @@ class Match {
     this.startedAt,
     this.endedAt,
     this.timerEnabled = false,
+    this.isDuel = false,
+    this.duelSelfScore = false,
+    this.duelMode = DuelMode.twoPhones,
     this.note,
   }) : lifecycle = _resolveLifecycle(lifecycle, status),
        participants = _normalizeParticipants(
@@ -47,6 +51,14 @@ class Match {
          redName: redName,
          blueName: blueName,
        ) {
+    if ((!isDuel && (duelSelfScore || duelMode != DuelMode.twoPhones)) ||
+        (isDuel &&
+            (recordingMode != RecordingMode.simple ||
+                trackingCoverage != TrackingCoverage.scoresOnly ||
+                timerEnabled ||
+                !acceptsDuelRules(ruleTemplateSnapshot)))) {
+      throw ArgumentError('Duel matches require standard scores-only rules.');
+    }
     if (this.participants.length != 2 ||
         this.participants
                 .map((participant) => participant.side)
@@ -85,6 +97,9 @@ class Match {
   final RecordingMode recordingMode;
   final TrackingCoverage trackingCoverage;
   final bool timerEnabled;
+  final bool isDuel;
+  final bool duelSelfScore;
+  final DuelMode duelMode;
   final String? note;
 
   /// Compatibility getter for the old property name.
