@@ -461,7 +461,7 @@
     {
       "output": "public/art/arena-tall-768.avif",
       "bytes": 27044,
-      "sha256": "c6551149f4b4dabd6645022f671e41253f18ded311d1574c6350810c72719708",
+      "sha256": "b32d405d02a6eab023cbc109ebe3d615388bf440df8458ea8047b566a244a587",
       "source": "website/assets/art/source/arena-tall.png",
       "source_sha256": "eb96fcac658c83f8d46191ffc8341fd5b9fe042690a1994c6802324bc3c9efeb",
       "generation_record": "website/assets/art/generation.json",
@@ -542,10 +542,10 @@
       "output": "public/art/scene-poster-compact.webp",
       "bytes": 24784,
       "sha256": "4e80cc6dec6cf279fea3f5ba5a58f573f98a9b6934b090b21a9121579138ad2c",
-      "source": "website/assets/art/source/scene-poster-compact-2026-12-15T11-06-15-816Z.webp",
+      "source": "website/assets/art/source/scene-poster-compact-2026-12-15T16-20-40-324Z.webp",
       "source_sha256": "00195acac895f89d736c0da940bf308d20ede5aa9964851c53ef63bc6d263846",
       "capture_record": "website/assets/art/scene-poster.json",
-      "capture_record_sha256": "f24ed5d4b8d10687d6eec6c85414f904907dbe34fbc60f3d9307d094fc9366f9",
+      "capture_record_sha256": "7ef327db6f593c26141b79875cb1a8efe3eec9359dd79f960f32dcb4b722165b",
       "captured_with": "159.0.8154.58; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r187",
       "source_inputs": [
         {
@@ -866,7 +866,7 @@
         },
         {
           "path": "package-lock.json",
-          "sha256": "9ef40be2b7fa0a5e0dc27b6ee0c49b26e7b025c46d3d524ed5a704f18043d6f8"
+          "sha256": "6d1cfb33f254cbd392e5a59a9678417f8bf5e9e46dd49322f9ea7e343800b18d"
         },
         {
           "path": "scripts/export-scene-poster.mjs",
@@ -888,10 +888,10 @@
       "output": "public/art/scene-poster-standard.webp",
       "bytes": 44840,
       "sha256": "e849e94adebe289a9757858158c025ceb0dcf1c8c31904b227b7a3e3efa3043e",
-      "source": "website/assets/art/source/scene-poster-standard-2026-12-15T11-06-15-816Z.webp",
+      "source": "website/assets/art/source/scene-poster-standard-2026-12-15T16-20-40-324Z.webp",
       "source_sha256": "a1501c8e3e6711b76a43041295a64d00c4c6c68cc29a4d6b78f08ae74bf6c37a",
       "capture_record": "website/assets/art/scene-poster.json",
-      "capture_record_sha256": "f24ed5d4b8d10687d6eec6c85414f904907dbe34fbc60f3d9307d094fc9366f9",
+      "capture_record_sha256": "7ef327db6f593c26141b79875cb1a8efe3eec9359dd79f960f32dcb4b722165b",
       "captured_with": "159.0.8154.58; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r187",
       "source_inputs": [
         {
@@ -1212,7 +1212,7 @@
         },
         {
           "path": "package-lock.json",
-          "sha256": "9ef40be2b7fa0a5e0dc27b6ee0c49b26e7b025c46d3d524ed5a704f18043d6f8"
+          "sha256": "6d1cfb33f254cbd392e5a59a9678417f8bf5e9e46dd49322f9ea7e343800b18d"
         },
         {
           "path": "scripts/export-scene-poster.mjs",
@@ -1234,10 +1234,10 @@
       "output": "public/art/scene-mobile.webp",
       "bytes": 10828,
       "sha256": "4c70650e7d75962f77076d16451307a717ce42c443666736991efe0b2d60728e",
-      "source": "website/assets/art/source/scene-poster-mobile-2026-12-15T11-06-15-816Z.webp",
+      "source": "website/assets/art/source/scene-poster-mobile-2026-12-15T16-20-40-324Z.webp",
       "source_sha256": "a1501c8e3e6711b76a43041295a64d00c4c6c68cc29a4d6b78f08ae74bf6c37a",
       "capture_record": "website/assets/art/scene-poster.json",
-      "capture_record_sha256": "f24ed5d4b8d10687d6eec6c85414f904907dbe34fbc60f3d9307d094fc9366f9",
+      "capture_record_sha256": "7ef327db6f593c26141b79875cb1a8efe3eec9359dd79f960f32dcb4b722165b",
       "captured_with": "159.0.8154.58; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r187",
       "source_inputs": [
         {
@@ -1558,7 +1558,7 @@
         },
         {
           "path": "package-lock.json",
-          "sha256": "9ef40be2b7fa0a5e0dc27b6ee0c49b26e7b025c46d3d524ed5a704f18043d6f8"
+          "sha256": "6d1cfb33f254cbd392e5a59a9678417f8bf5e9e46dd49322f9ea7e343800b18d"
         },
         {
           "path": "scripts/export-scene-poster.mjs",
@@ -1590,10 +1590,10 @@
       "output": "public/art/scene-poster-wide.webp",
       "bytes": 73414,
       "sha256": "be3bd3b6f800dd049dbd59ce6bc8ab95a86736575be328690883bad498792d5a",
-      "source": "website/assets/art/source/scene-poster-wide-2026-12-15T11-06-15-816Z.webp",
+      "source": "website/assets/art/source/scene-poster-wide-2026-12-15T16-20-40-324Z.webp",
       "source_sha256": "684bfeff1680f864ea47fe7abe7fe9e813be553cff10434fdc9467f4174ff505",
       "capture_record": "website/assets/art/scene-poster.json",
-      "capture_record_sha256": "f24ed5d4b8d10687d6eec6c85414f904907dbe34fbc60f3d9307d094fc9366f9",
+      "capture_record_sha256": "7ef327db6f593c26141b79875cb1a8efe3eec9359dd79f960f32dcb4b722165b",
       "captured_with": "159.0.8154.58; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r187",
       "source_inputs": [
         {
@@ -1914,7 +1914,7 @@
         },
         {
           "path": "package-lock.json",
-          "sha256": "9ef40be2b7fa0a5e0dc27b6ee0c49b26e7b025c46d3d524ed5a704f18043d6f8"
+          "sha256": "6d1cfb33f254cbd392e5a59a9678417f8bf5e9e46dd49322f9ea7e343800b18d"
         },
         {
           "path": "scripts/export-scene-poster.mjs",
@@ -1936,10 +1936,10 @@
       "output": "public/art/scene-poster-demo-compact.webp",
       "bytes": 5862,
       "sha256": "6fd16390f64acc4d733e2ccf71e1d621ddf9e77056b9cfc2415219b0d550b27d",
-      "source": "website/assets/art/source/scene-poster-demo-compact-2026-12-15T11-06-15-816Z.webp",
+      "source": "website/assets/art/source/scene-poster-demo-compact-2026-12-15T16-20-40-324Z.webp",
       "source_sha256": "bcb004a58ffe8c29dad15cf60d9f16ed0de0704a8da77c091177a7caef4e1513",
       "capture_record": "website/assets/art/scene-poster.json",
-      "capture_record_sha256": "f24ed5d4b8d10687d6eec6c85414f904907dbe34fbc60f3d9307d094fc9366f9",
+      "capture_record_sha256": "7ef327db6f593c26141b79875cb1a8efe3eec9359dd79f960f32dcb4b722165b",
       "captured_with": "159.0.8154.58; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r187",
       "source_inputs": [
         {
@@ -2260,7 +2260,7 @@
         },
         {
           "path": "package-lock.json",
-          "sha256": "9ef40be2b7fa0a5e0dc27b6ee0c49b26e7b025c46d3d524ed5a704f18043d6f8"
+          "sha256": "6d1cfb33f254cbd392e5a59a9678417f8bf5e9e46dd49322f9ea7e343800b18d"
         },
         {
           "path": "scripts/export-scene-poster.mjs",
@@ -2282,10 +2282,10 @@
       "output": "public/art/scene-poster-demo-standard.webp",
       "bytes": 8106,
       "sha256": "732021e685f0c921a447981c3226cf3c161826367b2b2e0ea0b3d15b0acdde27",
-      "source": "website/assets/art/source/scene-poster-demo-standard-2026-12-15T11-06-15-816Z.webp",
+      "source": "website/assets/art/source/scene-poster-demo-standard-2026-12-15T16-20-40-324Z.webp",
       "source_sha256": "287279e6b90b55a884350184dba69e46a64c7775b7a6371915efaf6489502e4f",
       "capture_record": "website/assets/art/scene-poster.json",
-      "capture_record_sha256": "f24ed5d4b8d10687d6eec6c85414f904907dbe34fbc60f3d9307d094fc9366f9",
+      "capture_record_sha256": "7ef327db6f593c26141b79875cb1a8efe3eec9359dd79f960f32dcb4b722165b",
       "captured_with": "159.0.8154.58; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r187",
       "source_inputs": [
         {
@@ -2606,7 +2606,7 @@
         },
         {
           "path": "package-lock.json",
-          "sha256": "9ef40be2b7fa0a5e0dc27b6ee0c49b26e7b025c46d3d524ed5a704f18043d6f8"
+          "sha256": "6d1cfb33f254cbd392e5a59a9678417f8bf5e9e46dd49322f9ea7e343800b18d"
         },
         {
           "path": "scripts/export-scene-poster.mjs",
@@ -2628,10 +2628,10 @@
       "output": "public/art/scene-poster-demo-wide.webp",
       "bytes": 11484,
       "sha256": "51653818cc294c2790f3f4f22c47329ec76e938ac2082cad59842c560c154ffe",
-      "source": "website/assets/art/source/scene-poster-demo-wide-2026-12-15T11-06-15-816Z.webp",
+      "source": "website/assets/art/source/scene-poster-demo-wide-2026-12-15T16-20-40-324Z.webp",
       "source_sha256": "3ee0c8881ea3a7ba1d97f1bcca1141797f726a3c5f11aa9a2c00f28d4e0c7570",
       "capture_record": "website/assets/art/scene-poster.json",
-      "capture_record_sha256": "f24ed5d4b8d10687d6eec6c85414f904907dbe34fbc60f3d9307d094fc9366f9",
+      "capture_record_sha256": "7ef327db6f593c26141b79875cb1a8efe3eec9359dd79f960f32dcb4b722165b",
       "captured_with": "159.0.8154.58; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r187",
       "source_inputs": [
         {
@@ -2952,7 +2952,7 @@
         },
         {
           "path": "package-lock.json",
-          "sha256": "9ef40be2b7fa0a5e0dc27b6ee0c49b26e7b025c46d3d524ed5a704f18043d6f8"
+          "sha256": "6d1cfb33f254cbd392e5a59a9678417f8bf5e9e46dd49322f9ea7e343800b18d"
         },
         {
           "path": "scripts/export-scene-poster.mjs",
@@ -2974,10 +2974,10 @@
       "output": "public/art/scene-mobile-hero.webp",
       "bytes": 31074,
       "sha256": "4952f6dee45cb94d0d7425594acc85db37a7f40aa32c7888798c13f41e09f296",
-      "source": "website/assets/art/source/scene-poster-mobile-hero-2026-12-15T11-06-15-816Z.webp",
+      "source": "website/assets/art/source/scene-poster-mobile-hero-2026-12-15T16-20-40-324Z.webp",
       "source_sha256": "502e84f48fce96e6192183644c4f1d36ecd765216b1e9ffe91e4ab500258f392",
       "capture_record": "website/assets/art/scene-poster.json",
-      "capture_record_sha256": "f24ed5d4b8d10687d6eec6c85414f904907dbe34fbc60f3d9307d094fc9366f9",
+      "capture_record_sha256": "7ef327db6f593c26141b79875cb1a8efe3eec9359dd79f960f32dcb4b722165b",
       "captured_with": "159.0.8154.58; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r187",
       "source_inputs": [
         {
@@ -3298,7 +3298,7 @@
         },
         {
           "path": "package-lock.json",
-          "sha256": "9ef40be2b7fa0a5e0dc27b6ee0c49b26e7b025c46d3d524ed5a704f18043d6f8"
+          "sha256": "6d1cfb33f254cbd392e5a59a9678417f8bf5e9e46dd49322f9ea7e343800b18d"
         },
         {
           "path": "scripts/export-scene-poster.mjs",
@@ -3328,12 +3328,12 @@
     },
     {
       "output": "public/art/scene-mobile-court.webp",
-      "bytes": 23570,
-      "sha256": "1e172109d5b677248d2f28f5c9fd14a208e3204b6304afdef70a37f63ce275d7",
-      "source": "website/assets/art/source/scene-poster-mobile-court-2026-12-15T11-06-15-816Z.webp",
-      "source_sha256": "3d54634cc1f03090325cfb533c1d5b8fdd2e3ea603b1c3f5f4965fd79937e7e2",
+      "bytes": 23578,
+      "sha256": "97f13a9a21fc5b71b4bfbb2fc3aa7f6dea21aa1c80a7b34c6c81ed1e4f78f566",
+      "source": "website/assets/art/source/scene-poster-mobile-court-2026-12-15T16-20-40-324Z.webp",
+      "source_sha256": "b3ff1265e5aa054bb388120950ec463c0aff00b3fb087206c9e12a6fefd7d815",
       "capture_record": "website/assets/art/scene-poster.json",
-      "capture_record_sha256": "f24ed5d4b8d10687d6eec6c85414f904907dbe34fbc60f3d9307d094fc9366f9",
+      "capture_record_sha256": "7ef327db6f593c26141b79875cb1a8efe3eec9359dd79f960f32dcb4b722165b",
       "captured_with": "159.0.8154.58; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r187",
       "source_inputs": [
         {
@@ -3654,7 +3654,7 @@
         },
         {
           "path": "package-lock.json",
-          "sha256": "9ef40be2b7fa0a5e0dc27b6ee0c49b26e7b025c46d3d524ed5a704f18043d6f8"
+          "sha256": "6d1cfb33f254cbd392e5a59a9678417f8bf5e9e46dd49322f9ea7e343800b18d"
         },
         {
           "path": "scripts/export-scene-poster.mjs",
@@ -3686,10 +3686,10 @@
       "output": "public/art/scene-mobile-hoop.webp",
       "bytes": 19468,
       "sha256": "9d83d03454c79fb8bf90d99986a733960d62c37f22ac2be08104c96e5bcd345a",
-      "source": "website/assets/art/source/scene-poster-mobile-hoop-2026-12-15T11-06-15-816Z.webp",
+      "source": "website/assets/art/source/scene-poster-mobile-hoop-2026-12-15T16-20-40-324Z.webp",
       "source_sha256": "d21dd2e6b2893fdfe80c7804fc16d18c4bb5e4a2f691162fc39d3ba4516ceec2",
       "capture_record": "website/assets/art/scene-poster.json",
-      "capture_record_sha256": "f24ed5d4b8d10687d6eec6c85414f904907dbe34fbc60f3d9307d094fc9366f9",
+      "capture_record_sha256": "7ef327db6f593c26141b79875cb1a8efe3eec9359dd79f960f32dcb4b722165b",
       "captured_with": "159.0.8154.58; ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11); three.js r187",
       "source_inputs": [
         {
@@ -4010,7 +4010,7 @@
         },
         {
           "path": "package-lock.json",
-          "sha256": "9ef40be2b7fa0a5e0dc27b6ee0c49b26e7b025c46d3d524ed5a704f18043d6f8"
+          "sha256": "6d1cfb33f254cbd392e5a59a9678417f8bf5e9e46dd49322f9ea7e343800b18d"
         },
         {
           "path": "scripts/export-scene-poster.mjs",
@@ -5495,7 +5495,7 @@
       "source": "node_modules/sharp/LICENSE",
       "source_sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68",
       "package": "sharp",
-      "version": "0.35.5",
+      "version": "0.35.6",
       "license": "Apache-2.0",
       "transformation": "Verbatim upstream package license"
     },
@@ -5517,7 +5517,7 @@
       "source": "node_modules/subset-font/LICENSE",
       "source_sha256": "b6a2bd466724fee12c200fc7a5ebd22c98606ecc1c4206cbae50ccb69b4c36f3",
       "package": "subset-font",
-      "version": "2.9.0",
+      "version": "2.10.0",
       "license": "BSD-3-Clause",
       "transformation": "Verbatim upstream package license"
     },

@@ -1,7 +1,7 @@
 {
   "version": 3,
   "source_hash_encoding": "utf8-lf",
-  "captured_at": "2026-12-15T11:06:28.654Z",
+  "captured_at": "2026-12-15T16:20:52.708Z",
   "generated_by": "node scripts/export-scene-poster.mjs",
   "capture_method": "The actual production page scene observed at its dynamic factory export; no second renderer or authored capture pose.",
   "browser": "159.0.8154.58",
@@ -328,7 +328,7 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "9ef40be2b7fa0a5e0dc27b6ee0c49b26e7b025c46d3d524ed5a704f18043d6f8"
+      "sha256": "6d1cfb33f254cbd392e5a59a9678417f8bf5e9e46dd49322f9ea7e343800b18d"
     },
     {
       "path": "scripts/export-scene-poster.mjs",
@@ -338,7 +338,7 @@
   "captures": [
     {
       "id": "compact",
-      "source": "source/scene-poster-compact-2026-12-15T11-06-15-816Z.webp",
+      "source": "source/scene-poster-compact-2026-12-15T16-20-40-324Z.webp",
       "source_sha256": "00195acac895f89d736c0da940bf308d20ede5aa9964851c53ef63bc6d263846",
       "viewport": {
         "width": 1024,
@@ -384,7 +384,7 @@
     },
     {
       "id": "standard",
-      "source": "source/scene-poster-standard-2026-12-15T11-06-15-816Z.webp",
+      "source": "source/scene-poster-standard-2026-12-15T16-20-40-324Z.webp",
       "source_sha256": "a1501c8e3e6711b76a43041295a64d00c4c6c68cc29a4d6b78f08ae74bf6c37a",
       "viewport": {
         "width": 1440,
@@ -430,7 +430,7 @@
     },
     {
       "id": "mobile",
-      "source": "source/scene-poster-mobile-2026-12-15T11-06-15-816Z.webp",
+      "source": "source/scene-poster-mobile-2026-12-15T16-20-40-324Z.webp",
       "source_sha256": "a1501c8e3e6711b76a43041295a64d00c4c6c68cc29a4d6b78f08ae74bf6c37a",
       "viewport": {
         "width": 1440,
@@ -476,7 +476,7 @@
     },
     {
       "id": "wide",
-      "source": "source/scene-poster-wide-2026-12-15T11-06-15-816Z.webp",
+      "source": "source/scene-poster-wide-2026-12-15T16-20-40-324Z.webp",
       "source_sha256": "684bfeff1680f864ea47fe7abe7fe9e813be553cff10434fdc9467f4174ff505",
       "viewport": {
         "width": 1920,
@@ -522,7 +522,7 @@
     },
     {
       "id": "demo-compact",
-      "source": "source/scene-poster-demo-compact-2026-12-15T11-06-15-816Z.webp",
+      "source": "source/scene-poster-demo-compact-2026-12-15T16-20-40-324Z.webp",
       "source_sha256": "bcb004a58ffe8c29dad15cf60d9f16ed0de0704a8da77c091177a7caef4e1513",
       "viewport": {
         "width": 1024,
@@ -568,7 +568,7 @@
     },
     {
       "id": "demo-standard",
-      "source": "source/scene-poster-demo-standard-2026-12-15T11-06-15-816Z.webp",
+      "source": "source/scene-poster-demo-standard-2026-12-15T16-20-40-324Z.webp",
       "source_sha256": "287279e6b90b55a884350184dba69e46a64c7775b7a6371915efaf6489502e4f",
       "viewport": {
         "width": 1440,
@@ -614,7 +614,7 @@
     },
     {
       "id": "demo-wide",
-      "source": "source/scene-poster-demo-wide-2026-12-15T11-06-15-816Z.webp",
+      "source": "source/scene-poster-demo-wide-2026-12-15T16-20-40-324Z.webp",
       "source_sha256": "3ee0c8881ea3a7ba1d97f1bcca1141797f726a3c5f11aa9a2c00f28d4e0c7570",
       "viewport": {
         "width": 1920,
@@ -660,7 +660,7 @@
     },
     {
       "id": "mobile-hero",
-      "source": "source/scene-poster-mobile-hero-2026-12-15T11-06-15-816Z.webp",
+      "source": "source/scene-poster-mobile-hero-2026-12-15T16-20-40-324Z.webp",
       "source_sha256": "502e84f48fce96e6192183644c4f1d36ecd765216b1e9ffe91e4ab500258f392",
       "viewport": {
         "width": 2560,
@@ -706,8 +706,8 @@
     },
     {
       "id": "mobile-court",
-      "source": "source/scene-poster-mobile-court-2026-12-15T11-06-15-816Z.webp",
-      "source_sha256": "3d54634cc1f03090325cfb533c1d5b8fdd2e3ea603b1c3f5f4965fd79937e7e2",
+      "source": "source/scene-poster-mobile-court-2026-12-15T16-20-40-324Z.webp",
+      "source_sha256": "b3ff1265e5aa054bb388120950ec463c0aff00b3fb087206c9e12a6fefd7d815",
       "viewport": {
         "width": 2560,
         "height": 1600,
@@ -752,7 +752,7 @@
     },
     {
       "id": "mobile-hoop",
-      "source": "source/scene-poster-mobile-hoop-2026-12-15T11-06-15-816Z.webp",
+      "source": "source/scene-poster-mobile-hoop-2026-12-15T16-20-40-324Z.webp",
       "source_sha256": "d21dd2e6b2893fdfe80c7804fc16d18c4bb5e4a2f691162fc39d3ba4516ceec2",
       "viewport": {
         "width": 2560,
