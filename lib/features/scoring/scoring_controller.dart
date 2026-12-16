@@ -184,9 +184,12 @@ class MatchScoringState {
     required this.score,
     required this.shotLocations,
     required this.ruleTemplate,
+    this.lifecycle = MatchLifecycle.draft,
     this.recordingMode = RecordingMode.simple,
     this.trackingCoverage = TrackingCoverage.scoresOnly,
     this.timerEnabled = false,
+    this.isDuel = false,
+    this.duelSelfScore = false,
     this.clock,
     this.currentPossession,
     this.pendingLocation,
@@ -207,9 +210,12 @@ class MatchScoringState {
   final ScoreState score;
   final List<ScoringShotLocation> shotLocations;
   final RuleTemplate ruleTemplate;
+  final MatchLifecycle lifecycle;
   final RecordingMode recordingMode;
   final TrackingCoverage trackingCoverage;
   final bool timerEnabled;
+  final bool isDuel;
+  final bool duelSelfScore;
   final ClockProjection? clock;
   final TeamSide? currentPossession;
   final PendingShotLocation? pendingLocation;
@@ -273,9 +279,12 @@ class MatchScoringState {
       score: score ?? this.score,
       shotLocations: shotLocations ?? this.shotLocations,
       ruleTemplate: ruleTemplate ?? this.ruleTemplate,
+      lifecycle: lifecycle,
       recordingMode: recordingMode ?? this.recordingMode,
       trackingCoverage: trackingCoverage ?? this.trackingCoverage,
       timerEnabled: timerEnabled ?? this.timerEnabled,
+      isDuel: isDuel,
+      duelSelfScore: duelSelfScore,
       clock: clock ?? this.clock,
       currentPossession: clearCurrentPossession
           ? null
@@ -399,6 +408,29 @@ class ScoringController extends ChangeNotifier {
 
   bool get isCommandBacked => _commandService != null;
 
+  /// A score-first supplement window is optional. Only an explicit location
+  /// draft, another write or a match interruption needs to block speech.
+  bool get canReceiveVoiceScore {
+    if (_disposed ||
+        !isCommandBacked ||
+        _state.lifecycle != MatchLifecycle.active ||
+        _state.isDuel ||
+        isSaving ||
+        hasSaveFailure ||
+        _ordinaryActionBlocked ||
+        isManuallyPaused ||
+        decision != null) {
+      return false;
+    }
+    if (!timerEnabled) return true;
+    final persisted = clock;
+    return persisted != null &&
+        persisted.isRunning &&
+        const ClockEngine()
+            .project(state: persisted.state, now: _nowUtc())
+            .isRunning;
+  }
+
   @override
   void dispose() {
     if (_disposed) return;
@@ -438,28 +470,81 @@ class ScoringController extends ChangeNotifier {
   }) async {
     if (_disposed || _ordinaryActionBlocked) return false;
     if (points <= 0) return false;
-    if (scoringPolicy.isStandard && points == 1) {
-      return recordFreeThrowCommitted(
-        side: side,
-        made: true,
-        occurredAt: occurredAt,
-      );
-    }
-    if (!scoringPolicy.allowsFieldGoal(points, null)) return false;
-    final service = _commandService;
-    if (service == null) {
-      return addScore(side: side, points: points);
+    final policy = scoringPolicy;
+    if (!(policy.isStandard && points == 1)) {
+      if (!policy.allowsFieldGoal(points, null)) return false;
+      if (!isCommandBacked) return addScore(side: side, points: points);
     }
     return recordEventCommitted(
-      RecordMatchEventCommand(
-        matchId: _state.matchId,
-        type: EventKind.fieldGoal,
-        side: side,
-        points: points,
-        outcome: ShotOutcome.made,
-        occurredAt: (occurredAt ?? _nowUtc()).toUtc(),
-      ),
+      _madeScoreCommand(side, points, occurredAt: occurredAt),
     );
+  }
+
+  RecordMatchEventCommand _madeScoreCommand(
+    TeamSide side,
+    int points, {
+    DateTime? occurredAt,
+    bool requireUnpaused = false,
+  }) {
+    final freeThrow = scoringPolicy.isStandard && points == 1;
+    return RecordMatchEventCommand(
+      matchId: _state.matchId,
+      type: freeThrow ? EventKind.freeThrow : EventKind.fieldGoal,
+      side: side,
+      points: points,
+      outcome: ShotOutcome.made,
+      occurredAt: (occurredAt ?? _nowUtc()).toUtc(),
+      requireUnpaused: requireUnpaused,
+    );
+  }
+
+  /// Return this command's event ID only after its transaction succeeds.
+  /// Later events and derived clock decisions may already follow the score.
+  Future<String?> recordVoiceScoreCommitted({
+    required TeamSide side,
+    required int points,
+  }) async {
+    if (!canReceiveVoiceScore ||
+        points <= 0 ||
+        !scoringPolicy.scoreButtons.contains(points)) {
+      return null;
+    }
+    final command = _madeScoreCommand(side, points, requireUnpaused: true);
+    if (!await recordEventCommitted(command)) return null;
+    return command.eventId;
+  }
+
+  /// True means a new score was committed and should be announced. A retry of
+  /// an already accepted request returns false and refreshes the current score.
+  Future<bool> recordDuelScoreCommitted({
+    required TeamSide side,
+    required int points,
+    required String requestId,
+  }) async {
+    final service = _commandService;
+    if (_disposed ||
+        _ordinaryActionBlocked ||
+        !_state.isDuel ||
+        service == null ||
+        points < 1 ||
+        points > 3 ||
+        !RecordDuelScoreCommand.isValidRequestId(requestId)) {
+      return false;
+    }
+    final command = RecordDuelScoreCommand(
+      matchId: _state.matchId,
+      requestId: requestId,
+      side: side,
+      points: points,
+      occurredAt: _nowUtc(),
+    );
+    var applied = false;
+    final completed = await _enqueueCommand(command, () async {
+      final result = await service.recordDuelScore(command);
+      applied = result.applied;
+      return result.projection;
+    });
+    return completed && applied;
   }
 
   Future<bool> recordFieldGoalCommitted({
@@ -648,6 +733,23 @@ class ScoringController extends ChangeNotifier {
     final command = UndoLastScoringActionCommand(
       matchId: _state.matchId,
       reason: 'Scoring UI undo',
+    );
+    return _runExclusive(command, () => service.undoLastScoringAction(command));
+  }
+
+  /// Check the action identity again inside the transaction. The live
+  /// projection can lag a manual score or a location confirmation.
+  Future<bool> undoVoiceScoreCommitted({
+    required String expectedEventId,
+  }) async {
+    final service = _commandService;
+    if (!canReceiveVoiceScore || service == null || expectedEventId.isEmpty) {
+      return false;
+    }
+    final command = UndoLastScoringActionCommand(
+      matchId: _state.matchId,
+      reason: 'Scoring UI undo',
+      expectedEventId: expectedEventId,
     );
     return _runExclusive(command, () => service.undoLastScoringAction(command));
   }
@@ -1040,6 +1142,7 @@ class ScoringController extends ChangeNotifier {
     bool freeThrowEligible = false,
   }) {
     if (_disposed ||
+        _state.isDuel ||
         _exclusiveBusy ||
         _drainingQueue ||
         _commandQueue.isNotEmpty ||
@@ -1162,6 +1265,7 @@ class ScoringController extends ChangeNotifier {
   /// the initial shooter when available, but remains explicitly correctable.
   bool beginDetailedShot(CourtPoint point, {TeamSide? side}) {
     if (_disposed ||
+        _state.isDuel ||
         _exclusiveBusy ||
         _drainingQueue ||
         _commandQueue.isNotEmpty ||
@@ -1472,7 +1576,8 @@ class ScoringController extends ChangeNotifier {
       }
     }
     final event = latestScoringEvent;
-    if (event != null &&
+    if (!projection.match.isDuel &&
+        event != null &&
         event.side != null &&
         (event.type == EventKind.score ||
             event.type == EventKind.fieldGoal ||
@@ -1500,9 +1605,12 @@ class ScoringController extends ChangeNotifier {
       shotLocations: List.unmodifiable(locations),
       locationSupplementWindow: supplement,
       ruleTemplate: projection.match.ruleTemplateSnapshot,
+      lifecycle: projection.match.lifecycle,
       recordingMode: projection.match.recordingMode,
       trackingCoverage: projection.match.trackingCoverage,
       timerEnabled: projection.match.timerEnabled,
+      isDuel: projection.match.isDuel,
+      duelSelfScore: projection.match.duelSelfScore,
       clock: projection.clock,
       // Command-backed projections already contain the durable possession
       // segment history. Reconstructing this value from event rows loses
@@ -1621,6 +1729,23 @@ class ScoringController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Delayed commands can become inapplicable between recognition and the
+  /// transaction. Refresh the board without reporting a failed disk write.
+  bool _handleStaleInput(MatchCommand command, Object error) {
+    if (error is! CommandValidationFailure ||
+        !(command is RecordMatchEventCommand && command.requireUnpaused ||
+            command is UndoLastScoringActionCommand &&
+                command.expectedEventId != null)) {
+      return false;
+    }
+    _failedWrites.remove(command.commandId);
+    final current = error.lastCommittedProjection;
+    if (current != null && current.match.id == _state.matchId) {
+      _replaceFromProjection(current);
+    }
+    return true;
+  }
+
   Future<bool> _enqueueCommand(
     MatchCommand command,
     Future<MatchDetail> Function() operation,
@@ -1660,6 +1785,10 @@ class ScoringController extends ChangeNotifier {
           notifyListeners();
           queued.completer.complete(true);
         } on Object catch (error, stackTrace) {
+          if (_handleStaleInput(queued.command, error)) {
+            queued.completer.complete(false);
+            continue;
+          }
           _failedWrites.add(queued.command.commandId);
           if (!queued.completer.isCompleted) {
             queued.completer.completeError(error, stackTrace);
@@ -1698,7 +1827,8 @@ class ScoringController extends ChangeNotifier {
       _failedWrites.remove(command.commandId);
       notifyListeners();
       return projection;
-    } on Object {
+    } on Object catch (error) {
+      if (_handleStaleInput(command, error)) return null;
       _failedWrites.add(command.commandId);
       rethrow;
     } finally {
@@ -1839,6 +1969,7 @@ class ScoringController extends ChangeNotifier {
       _state.pendingLocation != null || _state.detailedShotDraft != null;
 
   bool _acceptsScoringCommand(RecordMatchEventCommand command) {
+    if (_state.isDuel || command is RecordDuelScoreCommand) return false;
     if (_state.ruleTemplate.scoringConvention == null) return true;
     if (command.type == EventKind.freeThrow) {
       return (command.points == 0 || command.points == 1) &&
@@ -1857,6 +1988,7 @@ class ScoringController extends ChangeNotifier {
   }
 
   MatchEvent? get _latestUnlocatedShot {
+    if (_state.isDuel) return null;
     final locatedIds = _state.shotLocations.map((item) => item.eventId).toSet();
     final nowUtc = _nowUtc().toUtc();
     for (final event in _state.events.reversed) {

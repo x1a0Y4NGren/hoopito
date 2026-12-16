@@ -14,6 +14,7 @@ import 'package:hoopito/core/domain/entities/match_event.dart';
 import 'package:hoopito/core/domain/entities/possession_segment.dart'
     as domain_possession;
 import 'package:hoopito/core/domain/entities/rule_template.dart';
+import 'package:hoopito/core/domain/rules/duel_scoring.dart';
 import 'package:hoopito/core/domain/rules/shot_scoring_policy.dart';
 import 'package:hoopito/core/domain/clock/clock_engine.dart';
 import 'package:hoopito/core/domain/entities/clock_state.dart';
@@ -87,6 +88,9 @@ class StartMatchCommand extends MatchCommand {
     ClockMode clockMode = ClockMode.countUp,
     int? regulationSeconds,
     bool timerEnabled = false,
+    bool isDuel = false,
+    bool duelSelfScore = false,
+    DuelMode duelMode = DuelMode.twoPhones,
     DateTime? createdAt,
     DateTime? startedAt,
     String? note,
@@ -109,6 +113,9 @@ class StartMatchCommand extends MatchCommand {
       clockMode: clockMode,
       regulationSeconds: regulationSeconds,
       timerEnabled: timerEnabled,
+      isDuel: isDuel,
+      duelSelfScore: duelSelfScore,
+      duelMode: duelMode,
       createdAt: created,
       startedAt: (startedAt ?? created).toUtc(),
       note: note,
@@ -132,6 +139,9 @@ class StartMatchCommand extends MatchCommand {
     required this.clockMode,
     required this.regulationSeconds,
     required this.timerEnabled,
+    required this.isDuel,
+    required this.duelSelfScore,
+    required this.duelMode,
     required this.createdAt,
     required this.startedAt,
     required this.note,
@@ -156,6 +166,9 @@ class StartMatchCommand extends MatchCommand {
   final ClockMode clockMode;
   final int? regulationSeconds;
   final bool timerEnabled;
+  final bool isDuel;
+  final bool duelSelfScore;
+  final DuelMode duelMode;
   final DateTime createdAt;
   final DateTime startedAt;
   final String? note;
@@ -181,6 +194,11 @@ class StartMatchCommand extends MatchCommand {
     'clockMode': clockMode.name,
     'regulationSeconds': regulationSeconds,
     'timerEnabled': timerEnabled,
+    ...duelScoringFields(
+      isDuel: isDuel,
+      selfScore: duelSelfScore,
+      mode: duelMode,
+    ),
     'createdAt': createdAt.toUtc().toIso8601String(),
     'startedAt': startedAt.toUtc().toIso8601String(),
     'note': note,
@@ -221,6 +239,7 @@ class RecordMatchEventCommand extends MatchCommand {
     this.customLabel,
     this.matchClockPositionSeconds,
     this.shotLocation,
+    this.requireUnpaused = false,
     String? shotLocationId,
     String? auditId,
   }) : eventId = eventId ?? _newUuid(),
@@ -242,6 +261,9 @@ class RecordMatchEventCommand extends MatchCommand {
   final String? customLabel;
   final int? matchClockPositionSeconds;
   final MatchShotLocationInput? shotLocation;
+
+  /// Delayed input must not arrive after a pause, including on retry.
+  final bool requireUnpaused;
   final String? shotLocationId;
   final String auditId;
 
@@ -262,8 +284,58 @@ class RecordMatchEventCommand extends MatchCommand {
     'customLabel': customLabel,
     'matchClockPositionSeconds': matchClockPositionSeconds,
     'shotLocation': shotLocation?.toJson(resolvedId: shotLocationId),
+    if (requireUnpaused) 'requireUnpaused': true,
     'auditId': auditId,
   };
+}
+
+/// The paired device supplies the request identity, while the host supplies the
+/// event time and resolves which side scores. Requests can be retried on a new
+/// connection, including after the host process restarts.
+final class RecordDuelScoreCommand extends RecordMatchEventCommand {
+  factory RecordDuelScoreCommand({
+    required String matchId,
+    required String requestId,
+    required TeamSide side,
+    required int points,
+    required DateTime occurredAt,
+  }) {
+    if (!isValidRequestId(requestId)) {
+      throw ArgumentError.value(requestId, 'requestId', 'Invalid request ID.');
+    }
+    final digest = sha256.convert(
+      utf8.encode(jsonEncode([matchId, requestId])),
+    );
+    return RecordDuelScoreCommand._(
+      identity: 'duel:$digest',
+      matchId: matchId,
+      side: side,
+      points: points,
+      occurredAt: occurredAt,
+    );
+  }
+
+  RecordDuelScoreCommand._({
+    required String identity,
+    required super.matchId,
+    required TeamSide super.side,
+    required super.points,
+    required super.occurredAt,
+  }) : super(
+         commandId: identity,
+         eventId: '$identity:event',
+         auditId: '$identity:audit',
+         type: points == 1 ? EventKind.freeThrow : EventKind.fieldGoal,
+         outcome: ShotOutcome.made,
+       );
+
+  static final _requestIdPattern = RegExp(r'[A-Za-z0-9_-]{1,96}');
+
+  static bool isValidRequestId(String id) =>
+      _requestIdPattern.matchAsPrefix(id)?.end == id.length;
+
+  @override
+  Map<String, Object?> get payload => super.payload..remove('occurredAt');
 }
 
 class ConfirmShotLocationCommand extends MatchCommand {
@@ -317,6 +389,7 @@ class UndoLastScoringActionCommand extends MatchCommand {
     required this.matchId,
     this.reason,
     this.undoTargetScore = false,
+    this.expectedEventId,
     String? auditId,
   }) : auditId = auditId ?? _newUuid();
 
@@ -327,6 +400,11 @@ class UndoLastScoringActionCommand extends MatchCommand {
   /// The target-confirmation action undoes the score and its optional location
   /// together. Ordinary toolbar undo retains the original action chronology.
   final bool undoTargetScore;
+
+  /// A guarded undo must still select this made score as the latest live
+  /// action. A later location supplement is a different action, even when
+  /// it refers to this event.
+  final String? expectedEventId;
   final String auditId;
 
   @override
@@ -338,6 +416,7 @@ class UndoLastScoringActionCommand extends MatchCommand {
     'matchId': matchId,
     'reason': reason,
     if (undoTargetScore) 'undoTargetScore': true,
+    if (expectedEventId != null) 'expectedEventId': expectedEventId,
     'auditId': auditId,
   };
 }
@@ -1066,9 +1145,14 @@ class MatchCommandService {
                 lifecycle: Value(MatchLifecycle.active.name),
                 recordingMode: Value(command.recordingMode.name),
                 trackingCoverage: Value(command.trackingCoverage.name),
-                ruleTemplateJson: jsonEncode(
-                  _ruleTemplateJson(command.ruleTemplate),
-                ),
+                ruleTemplateJson: jsonEncode({
+                  ..._ruleTemplateJson(command.ruleTemplate),
+                  ...duelScoringFields(
+                    isDuel: command.isDuel,
+                    selfScore: command.duelSelfScore,
+                    mode: command.duelMode,
+                  ),
+                }),
                 createdAt: command.createdAt,
                 startedAt: Value(command.startedAt),
                 endedAt: const Value.absent(),
@@ -1139,7 +1223,31 @@ class MatchCommandService {
     });
   }
 
-  Future<MatchDetail> record(RecordMatchEventCommand command) async {
+  Future<MatchDetail> record(RecordMatchEventCommand command) =>
+      _record(command);
+
+  Future<({MatchDetail projection, bool applied})> recordDuelScore(
+    RecordDuelScoreCommand command,
+  ) async {
+    var applied = true;
+    final projection = await _record(
+      command,
+      onDuplicate: () async {
+        applied = false;
+        // The receipt proves acceptance. Scores displayed to peers must use
+        // the current projection, including later scores and any undo.
+        final current = await _projectionInTransaction(command.matchId);
+        if (current == null) throw StateError('Missing duel projection.');
+        return current;
+      },
+    );
+    return (projection: projection, applied: applied);
+  }
+
+  Future<MatchDetail> _record(
+    RecordMatchEventCommand command, {
+    Future<MatchDetail> Function()? onDuplicate,
+  }) async {
     // Normalize clock boundaries before opening the event transaction. A
     // countdown expiry or wall-clock recovery must remain persisted even
     // though the attempted score is rejected.
@@ -1155,9 +1263,12 @@ class MatchCommandService {
     return _execute(command, () {
       return _database.transaction(() async {
         final duplicate = await _returnForDuplicate(command);
-        if (duplicate != null) return duplicate;
+        if (duplicate != null) {
+          return onDuplicate == null ? duplicate : onDuplicate();
+        }
         await _requireActiveMatch(command);
         await _guardInputClock(command);
+        if (command.requireUnpaused) await _requireUnpaused(command);
         _validateRecord(command);
         await _validateScoringRegion(
           command,
@@ -1379,9 +1490,14 @@ class MatchCommandService {
         // finished/archived projection is durable history and cannot be
         // reopened through this command.
         await _requireActiveMatch(command);
+        if (command.expectedEventId != null) {
+          await _guardInputClock(command);
+          await _requireUnpaused(command);
+        }
         final selected = await _latestLiveUndoAction(
           command.matchId,
-          includeLocations: !command.undoTargetScore,
+          includeLocations:
+              !command.undoTargetScore || command.expectedEventId != null,
         );
         if (selected == null) {
           throw CommandValidationFailure(
@@ -1391,18 +1507,21 @@ class MatchCommandService {
           );
         }
 
+        if (command.expectedEventId != null &&
+            (command.undoTargetScore ||
+                selected.kind != _LiveUndoKind.event ||
+                selected.event?.id != command.expectedEventId ||
+                !_isMadeScoreRow(selected.event!))) {
+          throw CommandValidationFailure(
+            command: command,
+            message: 'The expected score is no longer the latest action.',
+            projectionMatchId: command.matchId,
+          );
+        }
         if (command.undoTargetScore) {
           final detail = await _projectionInTransaction(command.matchId);
-          final event = selected.event!;
-          final madeScore =
-              event.points > 0 &&
-              event.side != null &&
-              (event.type == EventKind.score.name ||
-                  ((event.type == EventKind.fieldGoal.name ||
-                          event.type == EventKind.freeThrow.name) &&
-                      event.outcome == ShotOutcome.made.name));
           if (detail?.decision?.reason != MatchDecisionReason.targetReached ||
-              !madeScore) {
+              !_isMadeScoreRow(selected.event!)) {
             throw CommandValidationFailure(
               command: command,
               message:
@@ -1548,6 +1667,18 @@ class MatchCommandService {
           throw CommandValidationFailure(
             command: command,
             message: 'Score events must have a made outcome.',
+            projectionMatchId: command.matchId,
+          );
+        }
+        if (await _isDuel(command.matchId) &&
+            !isDuelScore(
+              replacement.type,
+              replacement.points,
+              replacement.outcome,
+            )) {
+          throw CommandValidationFailure(
+            command: command,
+            message: 'Only made standard scores can be recorded in a duel.',
             projectionMatchId: command.matchId,
           );
         }
@@ -1732,6 +1863,13 @@ class MatchCommandService {
         final duplicate = await _returnForDuplicate(command);
         if (duplicate != null) return duplicate;
         await _requireReplayEditableMatch(command);
+        if (await _isDuel(command.matchId)) {
+          throw CommandValidationFailure(
+            command: command,
+            message: 'Duel matches do not support shot locations.',
+            projectionMatchId: command.matchId,
+          );
+        }
         final event = await _eventRow(command.eventId);
         if (event == null) {
           throw CommandValidationFailure(
@@ -1891,6 +2029,7 @@ class MatchCommandService {
           );
         }
         final current = TrackingCoverage.values.byName(row.trackingCoverage);
+        _validateDuelCoverage(command, row, command.trackingCoverage);
         if (current != command.trackingCoverage) {
           await (_database.update(
             _database.matches,
@@ -1930,6 +2069,13 @@ class MatchCommandService {
         final duplicate = await _returnForDuplicate(command);
         if (duplicate != null) return duplicate;
         await _requireActiveMatch(command);
+        if (await _isDuel(command.matchId)) {
+          throw CommandValidationFailure(
+            command: command,
+            message: 'Duel matches do not support possession recording.',
+            projectionMatchId: command.matchId,
+          );
+        }
         if (command.reason.trim().isEmpty) {
           throw CommandValidationFailure(
             command: command,
@@ -2628,6 +2774,7 @@ class MatchCommandService {
           if (command is FinishMatchCommand &&
               command.trackingCoverage != null) {
             final requested = command.trackingCoverage!;
+            _validateDuelCoverage(command, row, requested);
             final current = TrackingCoverage.values.byName(
               row.trackingCoverage,
             );
@@ -3149,6 +3296,14 @@ class MatchCommandService {
         'isConfirmed': row.isConfirmed,
       };
 
+  static bool _isMadeScoreRow(MatchEventRow event) =>
+      event.points > 0 &&
+      event.side != null &&
+      (event.type == EventKind.score.name ||
+          ((event.type == EventKind.fieldGoal.name ||
+                  event.type == EventKind.freeThrow.name) &&
+              event.outcome == ShotOutcome.made.name));
+
   static bool _eventTypeSupportsLocation(EventKind type) {
     return type == EventKind.fieldGoal ||
         type == EventKind.score ||
@@ -3507,6 +3662,16 @@ class MatchCommandService {
       after: _clockJson(restored),
       reason: 'undo-decision-clock',
     );
+  }
+
+  Future<void> _requireUnpaused(MatchCommand command) async {
+    if (await _latestSemanticLabel(command.matchId) == 'pause') {
+      throw CommandValidationFailure(
+        command: command,
+        message: 'Input arrived while the match was paused.',
+        projectionMatchId: command.matchId,
+      );
+    }
   }
 
   Future<void> _guardInputClock(MatchCommand command) async {
@@ -4197,6 +4362,21 @@ class MatchCommandService {
   }
 
   static void _validateStart(StartMatchCommand command) {
+    if ((!command.isDuel &&
+            (command.duelSelfScore ||
+                command.duelMode != DuelMode.twoPhones)) ||
+        (command.isDuel &&
+            (command.recordingMode != RecordingMode.simple ||
+                command.trackingCoverage != TrackingCoverage.scoresOnly ||
+                command.timerEnabled ||
+                command.clockMode != ClockMode.countUp ||
+                command.seriesContext != null ||
+                !acceptsDuelRules(command.ruleTemplate)))) {
+      throw CommandValidationFailure(
+        command: command,
+        message: 'Duel matches require untimed, standard scores-only rules.',
+      );
+    }
     if (command.redName.trim().isEmpty || command.blueName.trim().isEmpty) {
       throw CommandValidationFailure(
         command: command,
@@ -4230,6 +4410,26 @@ class MatchCommandService {
     }
   }
 
+  Future<bool> _isDuel(String matchId) async {
+    final row = await _matchRow(matchId);
+    return row != null && isDuelSnapshot(_decodeObject(row.ruleTemplateJson));
+  }
+
+  static void _validateDuelCoverage(
+    MatchCommand command,
+    Matche row,
+    TrackingCoverage coverage,
+  ) {
+    if (coverage != TrackingCoverage.scoresOnly &&
+        isDuelSnapshot(_decodeObject(row.ruleTemplateJson))) {
+      throw CommandValidationFailure(
+        command: command,
+        message: 'Duel matches only record scores.',
+        projectionMatchId: command.matchId,
+      );
+    }
+  }
+
   Future<void> _validateScoringRegion(
     MatchCommand command, {
     required EventKind type,
@@ -4238,7 +4438,27 @@ class MatchCommandService {
   }) async {
     final match = await _matchRow(command.matchId);
     if (match == null) return; // The active-match guard owns this failure.
-    final rules = _ruleTemplateFromMap(_decodeObject(match.ruleTemplateJson));
+    final snapshot = _decodeObject(match.ruleTemplateJson);
+    final duel = isDuelSnapshot(snapshot);
+    if (duel) {
+      if (command is! RecordDuelScoreCommand ||
+          point != null ||
+          !isDuelScore(type, points, command.outcome) ||
+          await _latestSemanticLabel(command.matchId) == 'pause') {
+        throw CommandValidationFailure(
+          command: command,
+          message: 'Duel matches accept only made scores from active play.',
+          projectionMatchId: command.matchId,
+        );
+      }
+    } else if (command is RecordDuelScoreCommand) {
+      throw CommandValidationFailure(
+        command: command,
+        message: 'Duel scores require a duel match.',
+        projectionMatchId: command.matchId,
+      );
+    }
+    final rules = _ruleTemplateFromMap(snapshot);
     if (rules.scoringConvention == null) return;
     final policy = ShotScoringPolicy(rules);
     final valid = switch (type) {
@@ -4421,7 +4641,14 @@ Map<String, Object?> _projectionJson(MatchDetail detail) {
       'trackingCoverage': detail.match.trackingCoverage.name,
       'timerEnabled': detail.match.timerEnabled,
       'note': detail.match.note,
-      'ruleTemplate': _ruleTemplateJson(detail.match.ruleTemplateSnapshot),
+      'ruleTemplate': <String, Object?>{
+        ..._ruleTemplateJson(detail.match.ruleTemplateSnapshot),
+        ...duelScoringFields(
+          isDuel: detail.match.isDuel,
+          selfScore: detail.match.duelSelfScore,
+          mode: detail.match.duelMode,
+        ),
+      },
       'participants': [
         for (final participant in detail.match.participants)
           <String, Object?>{
@@ -4539,6 +4766,9 @@ MatchDetail _projectionFromJson(Map<String, Object?> json) {
     ),
     ruleTemplateSnapshot: _ruleTemplateFromMap(ruleJson),
     timerEnabled: matchJson['timerEnabled'] as bool? ?? false,
+    isDuel: isDuelSnapshot(ruleJson),
+    duelSelfScore: ruleJson[duelSelfScoreKey] == true,
+    duelMode: duelModeFromSnapshot(ruleJson),
     note: matchJson['note'] as String?,
   );
 

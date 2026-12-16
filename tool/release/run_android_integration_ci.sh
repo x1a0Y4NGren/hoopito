@@ -62,4 +62,5 @@ flutter test integration_test/continuous_series_test.dart -d "$device"
 if [[ "$api_level" == 36 ]]; then
   flutter test integration_test/player_comparison_flow_test.dart -d "$device"
   flutter test integration_test/command_performance_test.dart -d "$device"
+  flutter test integration_test/voice_android_test.dart -d "$device"
 fi

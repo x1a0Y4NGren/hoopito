@@ -3,6 +3,7 @@ package io.github.x1a0y4ngren.hooptrace
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.view.KeyEvent
 import android.view.SurfaceHolder
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.android.FlutterSurfaceView
@@ -20,16 +21,39 @@ class MainActivity : FlutterActivity() {
     private lateinit var directoryPicker: AutomaticBackupDirectoryPickerDelegate
     private var appUpdateDelegate: AppUpdateDelegate? = null
     private var appUpdateChannel: MethodChannel? = null
+    private var duelTransport: DuelTransportPlugin? = null
+    private var duelHeadset: DuelHeadsetPlugin? = null
+    private var voiceScoring: VoiceScoringPlugin? = null
 
     override fun onResume() {
         super.onResume()
         appUpdateDelegate?.onResume()
+        duelHeadset?.onResume()
+        voiceScoring?.onResume()
     }
 
     override fun onPause() {
+        voiceScoring?.onPause()
+        duelHeadset?.onPause()
         appUpdateDelegate?.onPause()
         super.onPause()
     }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean =
+        duelHeadset?.dispatchKeyEvent(event) == true || super.dispatchKeyEvent(event)
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        duelHeadset?.onWindowFocusChanged(hasFocus)
+        voiceScoring?.onWindowFocusChanged(hasFocus)
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        if (voiceScoring?.permissionResult(requestCode) != true) {
+            super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        }
+    }
+
     private var entryMotionChannel: MethodChannel? = null
     private var entryRendererChannel: MethodChannel? = null
     private val entrySurfaceReadiness = EntrySurfaceReadiness()
@@ -94,6 +118,10 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        val messenger = flutterEngine.dartExecutor.binaryMessenger
+        duelTransport = DuelTransportPlugin(this, messenger)
+        duelHeadset = DuelHeadsetPlugin(this, messenger)
+        voiceScoring = VoiceScoringPlugin(this, messenger)
         appUpdateDelegate = AppUpdateDelegate(this)
         appUpdateChannel = MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger, AppUpdateDelegate.channelName,
@@ -168,12 +196,19 @@ class MainActivity : FlutterActivity() {
     @Suppress("DEPRECATION")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (duelTransport?.onActivityResult(requestCode, resultCode, data) == true) return
         if (::directoryPicker.isInitialized) {
             directoryPicker.onActivityResult(requestCode, resultCode, data)
         }
     }
 
     override fun onDestroy() {
+        voiceScoring?.close()
+        voiceScoring = null
+        duelTransport?.close()
+        duelTransport = null
+        duelHeadset?.close()
+        duelHeadset = null
         appUpdateChannel?.setMethodCallHandler(null)
         appUpdateChannel = null
         appUpdateDelegate?.dispose()

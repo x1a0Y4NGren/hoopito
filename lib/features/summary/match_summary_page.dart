@@ -195,7 +195,7 @@ class MatchSummaryPage extends StatelessWidget {
                           : l10n.v2CoverageScores,
                     ),
                     subtitle: Text(l10n.v2CoverageHelp),
-                    trailing: practice != null
+                    trailing: practice != null || detail.match.isDuel
                         ? null
                         : IconButton(
                             key: const Key('summary-correct-coverage'),

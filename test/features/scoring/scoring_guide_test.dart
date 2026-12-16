@@ -146,12 +146,15 @@ void main() {
     await tester.tap(find.byKey(const Key('scoring-guide-skip')));
     await tester.pump();
     await tester.tap(find.byKey(const Key('scoring-more')));
-    await tester.pumpAndSettle();
+    // The court keeps pulsing while the made basket awaits a location.
+    // This MaterialApp uses the sheet's zero-duration fallback.
+    await tester.pump();
     final help = find.byKey(const Key('more-quick-guide'));
     await tester.ensureVisible(help);
-    await tester.pumpAndSettle();
+    await tester.pump();
     await tester.tap(help);
-    await tester.pumpAndSettle();
+    await tester.pump();
+    expect(find.byKey(const Key('scoring-more-sheet')), findsNothing);
     expect(find.byKey(const Key('scoring-guide')), findsOneWidget);
     expect(controller.state.events, hasLength(1));
     expect(tester.takeException(), isNull);

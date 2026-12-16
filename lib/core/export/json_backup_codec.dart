@@ -9,6 +9,7 @@ import 'package:hoopito/core/domain/analytics/player_analytics_snapshot.dart';
 import 'package:hoopito/core/domain/analytics/player_analytics_snapshot_calculator.dart';
 import 'package:hoopito/core/domain/entities/match.dart' as domain_match;
 import 'package:hoopito/core/domain/domain_enums.dart';
+import 'package:hoopito/core/domain/rules/duel_scoring.dart';
 import 'package:hoopito/core/domain/rules/scoring_convention.dart';
 import 'package:hoopito/core/domain/value_objects/team_side.dart';
 import 'package:hoopito/core/export/backup_manifest.dart';
@@ -923,9 +924,10 @@ class JsonBackupCodec {
         );
       }
     }
-    for (final match in matches) {
-      _validateMatch(match);
-    }
+    final duelMatchIds = {
+      for (final match in matches)
+        if (_validateMatch(match)) match.id,
+    };
     final clocksByMatch = <String, String>{};
     for (final clock in clocks) {
       final match = matchesById[clock.matchId];
@@ -949,6 +951,11 @@ class JsonBackupCodec {
         throw BackupValidationException(
           'Clock ${clock.id} cannot be running for its match state.',
         );
+      }
+      if (duelMatchIds.contains(clock.matchId) &&
+          (clock.mode != ClockMode.countUp.name ||
+              clock.runningSinceUtc != null)) {
+        throw BackupValidationException('Duel clock ${clock.id} cannot run.');
       }
       if (clocksByMatch.containsKey(clock.matchId)) {
         throw BackupValidationException(
@@ -1005,12 +1012,24 @@ class JsonBackupCodec {
           'Event ${event.id} contains invalid domain values.',
         );
       }
+      if (duelMatchIds.contains(event.matchId) &&
+          event.type != EventKind.pause.name &&
+          !isDuelScore(
+            EventKind.values.byName(event.type),
+            event.points,
+            event.outcome == null
+                ? null
+                : ShotOutcome.values.byName(event.outcome!),
+          )) {
+        throw BackupValidationException('Duel event ${event.id} is invalid.');
+      }
     }
     final eventsById = {for (final event in events) event.id: event};
     final locatedEventIds = <String>{};
     for (final location in locations) {
       final event = eventsById[location.eventId];
       if (!matchIds.contains(location.matchId) ||
+          duelMatchIds.contains(location.matchId) ||
           event == null ||
           event.matchId != location.matchId ||
           !{'fieldGoal', 'score', 'miss'}.contains(event.type) ||
@@ -1044,6 +1063,7 @@ class JsonBackupCodec {
           ? null
           : eventsById[possession.endedAtEventId];
       if (!matchIds.contains(possession.matchId) ||
+          duelMatchIds.contains(possession.matchId) ||
           !_enumNames(TeamSide.values).contains(possession.side) ||
           !_enumNames(PossessionSource.values).contains(possession.source) ||
           start == null ||
@@ -1193,7 +1213,7 @@ class JsonBackupCodec {
     };
   }
 
-  void _validateMatch(Matche match) {
+  bool _validateMatch(Matche match) {
     if (!_enumNames(
           domain_match.MatchLifecycle.values,
         ).contains(match.lifecycle) ||
@@ -1216,6 +1236,28 @@ class JsonBackupCodec {
       match.ruleTemplateJson,
     );
     _validateRuleJson('Match ${match.id} rule snapshot', snapshot);
+    final duel = isDuelSnapshot(snapshot);
+    final selfScore = snapshot[duelSelfScoreKey];
+    if (snapshot.containsKey(duelScoreInputKey) && !duel ||
+        selfScore != null && (selfScore is! bool || selfScore && !duel) ||
+        snapshot.containsKey(duelModeKey) &&
+            (!duel || snapshot[duelModeKey] != DuelMode.singlePhone.name) ||
+        duel &&
+            (match.recordingMode != RecordingMode.simple.name ||
+                match.trackingCoverage != TrackingCoverage.scoresOnly.name ||
+                match.timerEnabled ||
+                snapshot['scoringConvention'] !=
+                    ScoringConvention.standard.name ||
+                snapshot['timeLimitSeconds'] != null ||
+                snapshot['foulLimit'] != null ||
+                snapshot['possessionHintEnabled'] == true ||
+                (snapshot['customEventTypes'] as List<dynamic>?)?.isNotEmpty ==
+                    true)) {
+      throw BackupValidationException(
+        'Match ${match.id} has invalid duel settings.',
+      );
+    }
+    return duel;
   }
 
   void _validateRuleTemplate(RuleTemplateRow template) {

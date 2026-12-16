@@ -22,6 +22,9 @@ import 'package:hoopito/features/scoring/widgets/court_painter.dart';
 import 'package:hoopito/features/scoring/widgets/score_side_panel.dart';
 import 'package:hoopito/features/scoring/widgets/scoring_guide.dart';
 import 'package:hoopito/features/scoring/motion/scoring_motion.dart';
+import 'package:hoopito/features/voice/score_input.dart';
+import 'package:hoopito/features/voice/voice_controls.dart';
+import 'package:hoopito/features/voice/voice_scoring_controller.dart';
 
 import 'package:hoopito/features/practice/practice_presentation.dart';
 import 'package:hoopito/features/practice/practice_coach.dart';
@@ -38,6 +41,7 @@ bool _usesPortraitScoringLayout(BoxConstraints constraints) =>
 class ScoringPage extends StatefulWidget {
   const ScoringPage({
     this.matchId,
+    this.input = const ScoreInput.screen(),
     this.seriesContextLabel,
     this.practice,
     this.setup,
@@ -64,6 +68,7 @@ class ScoringPage extends StatefulWidget {
 
   final PracticePresentation? practice;
   final String? matchId;
+  final ScoreInput input;
   final String? seriesContextLabel;
   final bool showInitialGuide;
   final VoidCallback? onGuideDismissed;
@@ -194,6 +199,81 @@ class _ScoringPageState extends State<ScoringPage>
   Timer? _freeThrowConfirmationTimer;
   bool _freeThrowConfirmation = false;
   bool _appResumed = true;
+  bool _foulMenuOpen = false;
+  bool _voiceSettingsOpen = false;
+  VoiceScoringController? _voice;
+  late ScoreInput _input = widget.input;
+
+  bool get _voiceVisible =>
+      mounted &&
+      !_disposed &&
+      _appResumed &&
+      !_interactionPaused &&
+      !_pauseTransitionBusy &&
+      !_pausedPanelVisible &&
+      !_guideVisible &&
+      !_matchControlsOpen &&
+      !_finishConfirmationOpen &&
+      !_voiceSettingsOpen &&
+      !_foulMenuOpen &&
+      !_leaveBusy &&
+      !_decisionBusy &&
+      ModalRoute.isCurrentOf(context) == true;
+
+  void _syncVoice() {
+    if (!mounted ||
+        _disposed ||
+        widget.practice != null ||
+        _input.mode != ScoreInputMode.voice) {
+      return;
+    }
+    final voice = _voice ??= (VoiceScoringController.match(
+      controller: _controller,
+      labels: _localizations(context),
+      input: _input.microphone,
+      canAct: () => _voiceVisible,
+      onCommit: (freeThrow) {
+        if (freeThrow) _confirmFreeThrow();
+        _notifyCommitted(voice: true);
+      },
+      onFailure: _showCommandFailure,
+      onExpired: () =>
+          _showActionRejected(_localizations(context).voiceOutOfTime),
+    )..addListener(_voiceChanged));
+    if (!_voiceVisible || (!voice.busy && !_controller.canReceiveVoiceScore)) {
+      voice.stop();
+    } else if (!voice.active && voice.issue == null) {
+      unawaited(voice.start());
+    }
+  }
+
+  void _voiceChanged() {
+    if (mounted && !_disposed) setState(() {});
+  }
+
+  Future<void> _configureVoice() async {
+    if (_voiceSettingsOpen || !mounted || _disposed) return;
+    _voiceSettingsOpen = true;
+    _voice?.stop();
+    try {
+      final next = await showVoiceSettings(
+        context,
+        initial: _input.microphone,
+        issue: _voice?.issue,
+        convention: _controller.state.ruleTemplate.scoringConvention,
+        buttons: _controller.scoringPolicy.scoreButtons,
+        enabled: _input.mode == ScoreInputMode.voice,
+      );
+      if (next != null && mounted && !_disposed) {
+        _voice?.dispose();
+        _voice = null;
+        _input = next;
+      }
+    } finally {
+      if (mounted && !_disposed) setState(() => _voiceSettingsOpen = false);
+    }
+  }
+
   final GlobalKey _motionWorkspaceKey = GlobalKey();
   final GlobalKey _courtGeometryKey = GlobalKey();
   late final Map<TeamSide, Map<int, GlobalKey>> _scoreButtonKeys = {
@@ -281,6 +361,12 @@ class _ScoringPageState extends State<ScoringPage>
     if (controllerChanged) {
       _actionGeneration++;
       _cancelAllMotions();
+      _voice?.dispose();
+      _voice = null;
+      if (oldWidget.controller?.state.matchId !=
+          widget.controller?.state.matchId) {
+        _input = widget.input;
+      }
       _detachController();
       _attachController();
       _showBlueMissLocations = true;
@@ -309,6 +395,7 @@ class _ScoringPageState extends State<ScoringPage>
   @override
   void dispose() {
     _disposed = true;
+    _voice?.dispose();
     _practiceCourtFocus.dispose();
     for (final route in _practicePopupRoutes.toList()) {
       final navigator = route.navigator;
@@ -444,6 +531,7 @@ class _ScoringPageState extends State<ScoringPage>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _appResumed = state == AppLifecycleState.resumed;
     if (!_appResumed) {
+      _voice?.stop();
       _cancelAllMotions();
     } else if (mounted && !_disposed) {
       setState(() {});
@@ -643,6 +731,11 @@ class _ScoringPageState extends State<ScoringPage>
   @override
   Widget build(BuildContext context) {
     final state = _controller.state;
+    if (_input.mode == ScoreInputMode.voice && widget.practice == null) {
+      // Subscribe to dialogs and route changes as well as app lifecycle.
+      ModalRoute.isCurrentOf(context);
+      WidgetsBinding.instance.addPostFrameCallback((_) => _syncVoice());
+    }
     final decisionControlsDeferred = _decisionControlsDeferred(state);
     final clock = _displayClock();
     final labels = _labels(context);
@@ -667,6 +760,11 @@ class _ScoringPageState extends State<ScoringPage>
                           clock: clock,
                           portrait: portrait,
                           onLeave: _requestLeave,
+                          onFoulMenuChanged: (open) {
+                            if (mounted && !_disposed) {
+                              setState(() => _foulMenuOpen = open);
+                            }
+                          },
                           onUndo: () => unawaited(
                             _practiceAction(
                               PracticeStep.undo,
@@ -1978,6 +2076,13 @@ class _ScoringPageState extends State<ScoringPage>
                 style: const TextStyle(fontSize: 12),
               ),
             ),
+            if (_voice case final voice?)
+              Flexible(
+                child: VoiceStatusButton(
+                  voice: voice,
+                  onPressed: _configureVoice,
+                ),
+              ),
           ],
         ),
       ),
@@ -2576,6 +2681,19 @@ class _ScoringPageState extends State<ScoringPage>
                               ),
                             ],
                           ),
+                          if (VoiceScoringController.supported &&
+                              widget.practice == null)
+                            ListTile(
+                              key: const Key('more-voice'),
+                              contentPadding: EdgeInsets.zero,
+                              leading: const Icon(Icons.mic_none_outlined),
+                              title: Text(labels.l10n.voiceMode),
+                              trailing: const Icon(Icons.chevron_right),
+                              onTap: () {
+                                Navigator.of(sheetContext).pop();
+                                unawaited(_configureVoice());
+                              },
+                            ),
                           _moreSection(
                             sheetBuilderContext,
                             key: const Key('more-section-match'),
@@ -3079,7 +3197,8 @@ class _ScoringPageState extends State<ScoringPage>
     return widget.onOpenReplay != null;
   }
 
-  void _notifyCommitted() {
+  void _notifyCommitted({bool voice = false}) {
+    if (!voice) _voice?.manualAction();
     final callback = widget.onActionCommitted;
     if (callback != null) unawaited(Future<void>.sync(callback));
   }
@@ -3265,6 +3384,7 @@ class _Scoreboard extends StatelessWidget {
     required this.onUndo,
     required this.onFoul,
     required this.foulEnabled,
+    required this.onFoulMenuChanged,
     required this.onMore,
     required this.onFinish,
     required this.labels,
@@ -3280,6 +3400,7 @@ class _Scoreboard extends StatelessWidget {
   final VoidCallback onUndo;
   final ValueChanged<TeamSide> onFoul;
   final bool foulEnabled;
+  final ValueChanged<bool> onFoulMenuChanged;
   final VoidCallback onMore;
   final VoidCallback? onFinish;
   final _ScoringLabels labels;
@@ -3343,6 +3464,8 @@ class _Scoreboard extends StatelessWidget {
 
     Widget foulSelector() {
       return MenuAnchor(
+        onOpen: () => onFoulMenuChanged(true),
+        onClose: () => onFoulMenuChanged(false),
         alignmentOffset: const Offset(0, 4),
         menuChildren: [
           for (final side in const [TeamSide.blue, TeamSide.red])

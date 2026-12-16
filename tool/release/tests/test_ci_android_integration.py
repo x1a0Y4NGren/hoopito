@@ -104,7 +104,7 @@ class AndroidIntegrationCiTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertNotIn('adb guard active', result.stdout)
 
-    def test_api36_runs_all_five_flows_in_order(self):
+    def test_api36_runs_all_six_flows_in_order(self):
         result, calls = self.run_action(36)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertNotIn('adb guard active', result.stdout)
@@ -114,6 +114,7 @@ class AndroidIntegrationCiTest(unittest.TestCase):
             'test integration_test/continuous_series_test.dart -d emulator-5554',
             'test integration_test/player_comparison_flow_test.dart -d emulator-5554',
             'test integration_test/command_performance_test.dart -d emulator-5554',
+            'test integration_test/voice_android_test.dart -d emulator-5554',
         ])
 
     def test_api24_ordinary_adb_failure_is_preserved_and_sdk_adb_is_restored(self):

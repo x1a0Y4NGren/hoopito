@@ -13,6 +13,9 @@ import 'package:hoopito/core/domain/entities/match_setup_preset.dart';
 import 'package:hoopito/core/domain/entities/rule_template.dart';
 import 'package:hoopito/features/pregame/pregame_controller.dart';
 import 'package:hoopito/features/rules/widgets/scoring_convention_settings.dart';
+import 'package:hoopito/features/voice/score_input.dart';
+import 'package:hoopito/features/voice/voice_controls.dart';
+import 'package:hoopito/features/voice/voice_scoring_controller.dart';
 
 import 'package:hoopito/features/practice/practice_presentation.dart';
 import 'package:hoopito/features/practice/practice_coach.dart';
@@ -96,7 +99,8 @@ class _PregamePageState extends State<PregamePage> {
   bool _blueNameUsesLocalizedDefault = true;
   bool _starting = false;
   bool _continuous = false;
-  MatchSetup? _pendingSetup;
+  ScoreInput _input = const ScoreInput.screen();
+  String? _pendingMatchId;
   bool _editingTargetScore = false;
   bool _creatingPlayer = false;
   final List<Player> _createdPlayers = [];
@@ -211,7 +215,7 @@ class _PregamePageState extends State<PregamePage> {
                             selected: !_continuous,
                             onPressed: () => setState(() {
                               _continuous = false;
-                              _pendingSetup = null;
+                              _pendingMatchId = null;
                             }),
                           ),
                           _SelectionButton(
@@ -220,7 +224,7 @@ class _PregamePageState extends State<PregamePage> {
                             selected: _continuous,
                             onPressed: () => setState(() {
                               _continuous = true;
-                              _pendingSetup = null;
+                              _pendingMatchId = null;
                             }),
                           ),
                         ],
@@ -448,6 +452,65 @@ class _PregamePageState extends State<PregamePage> {
                                   onExpansionChanged:
                                       _controller.setAdvancedExpanded,
                                   children: [
+                                    Text(
+                                      l10n.voiceOperation,
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.labelLarge,
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Wrap(
+                                      spacing: 8,
+                                      runSpacing: 8,
+                                      children: [
+                                        for (final mode
+                                            in ScoreInputMode.values)
+                                          _SelectionButton<ScoreInputMode>(
+                                            key: Key(
+                                              'pregame-input-${mode.name}',
+                                            ),
+                                            label: mode == ScoreInputMode.screen
+                                                ? l10n.voiceScreen
+                                                : l10n.voiceMode,
+                                            selected: _input.mode == mode,
+                                            onPressed: () => setState(() {
+                                              if (_starting ||
+                                                  _input.mode == mode) {
+                                                return;
+                                              }
+                                              _input =
+                                                  mode == ScoreInputMode.screen
+                                                  ? const ScoreInput.screen()
+                                                  : const ScoreInput.voice();
+                                            }),
+                                          ),
+                                      ],
+                                    ),
+                                    if (_input.mode ==
+                                        ScoreInputMode.voice) ...[
+                                      const SizedBox(height: 12),
+                                      if (VoiceScoringController.supported)
+                                        VoiceOptions(
+                                          input: _input.microphone,
+                                          convention: state.scoringConvention,
+                                          buttons:
+                                              _controller
+                                                  .selectedRules
+                                                  ?.scoreButtons ??
+                                              const [1, 2, 3],
+                                          onChange: (mic) => setState(() {
+                                            if (_starting) return;
+                                            _input = ScoreInput.voice(mic);
+                                          }),
+                                          onSwitchToScreen: () => setState(() {
+                                            if (_starting) return;
+                                            _input = const ScoreInput.screen();
+                                          }),
+                                        )
+                                      else
+                                        Text(l10n.voiceUnsupported),
+                                    ],
+                                    const SizedBox(height: 12),
                                     ScoringConventionSettings(
                                       keyPrefix: 'pregame',
                                       convention: state.scoringConvention,
@@ -478,6 +541,7 @@ class _PregamePageState extends State<PregamePage> {
                                         },
                                       ),
                                     const SizedBox(height: 12),
+                                    const FutureInputOptions(),
                                     _timerSettings(l10n),
                                   ],
                                 ),
@@ -891,11 +955,16 @@ class _PregamePageState extends State<PregamePage> {
       _starting = true;
     });
     try {
-      await onStart(
-        (_pendingSetup ??= _controller.createMatchSetup(
-          continuous: widget.practice == null && _continuous,
-        )),
+      final input = await checkVoiceSetup(context, _input);
+      if (!mounted || input == null) return;
+      _input = input;
+      final setup = _controller.createMatchSetup(
+        matchId: _pendingMatchId,
+        input: input,
+        continuous: widget.practice == null && _continuous,
       );
+      _pendingMatchId = setup.matchId;
+      await onStart(setup);
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -931,7 +1000,7 @@ class _PregamePageState extends State<PregamePage> {
   }
 
   void _clearValidation() {
-    _pendingSetup = null;
+    _pendingMatchId = null;
     if (_validationErrors.isNotEmpty) _validationErrors = const [];
   }
 

@@ -410,20 +410,23 @@ Future<void> _tapAction(
 }) async {
   await tester.ensureVisible(finder);
   if (scrollSheet) {
+    // Wait only for this sheet. The court's location prompt can pulse
+    // continuously beneath it while the last shot awaits a location.
+    final sheet = find.byKey(const Key('scoring-more-sheet'));
+    final route = ModalRoute.of(tester.element(sheet))!;
+    await _pumpUntil(tester, () async => route.animation!.isCompleted);
+    final scrollable = find.descendant(
+      of: sheet,
+      matching: find.byType(Scrollable),
+    );
     final viewport = tester.binding.renderViews.first.size;
     await tester.dragFrom(
       Offset(viewport.width / 2, viewport.height / 2),
       const Offset(0, -400),
     );
-    await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      finder,
-      500,
-      scrollable: find.descendant(
-        of: find.byKey(const Key('scoring-more-sheet')),
-        matching: find.byType(Scrollable),
-      ),
-    );
+    final position = tester.state<ScrollableState>(scrollable).position;
+    await _pumpUntil(tester, () async => !position.isScrollingNotifier.value);
+    await tester.scrollUntilVisible(finder, 500, scrollable: scrollable);
   }
   await tester.pump();
   await tester.tap(finder);

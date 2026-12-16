@@ -9,6 +9,174 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get voiceOperation => 'Score input';
+
+  @override
+  String get voiceScreen => 'Tap screen';
+
+  @override
+  String get voiceMode => 'Voice scoring';
+
+  @override
+  String get voiceFuture => 'More input options';
+
+  @override
+  String get voiceLater => 'Coming later';
+
+  @override
+  String get voiceEarbuds => 'Headset gestures';
+
+  @override
+  String get voiceRemote => 'Bluetooth button';
+
+  @override
+  String get voiceWatch => 'Smartwatch';
+
+  @override
+  String get voiceCamera => 'Camera gestures';
+
+  @override
+  String get voiceIntro => 'Say the score in Mandarin';
+
+  @override
+  String get voiceQuickHelp =>
+      'Say “球豆，报比分” to hear the score. Say “球豆，撤销” within 10 seconds of the announcement to undo a voice score.';
+
+  @override
+  String get voiceHint =>
+      'A headset can help pick up your voice. If you share a pair, try a command each before tip-off.';
+
+  @override
+  String get voiceNotice =>
+      'Use the full Mandarin command. Audio stays on this device and is never saved.';
+
+  @override
+  String get voiceTest => 'Try voice scoring';
+
+  @override
+  String get voiceTesting => 'Take turns. Test commands never change a match.';
+
+  @override
+  String get voiceNoMatch => 'Try saying the full command again';
+
+  @override
+  String get voiceHeard => 'Recognized';
+
+  @override
+  String get voiceRules => 'That score is unavailable under these rules';
+
+  @override
+  String get voiceReady => 'Listening';
+
+  @override
+  String get voiceLoading => 'Getting the microphone ready';
+
+  @override
+  String get voiceInput => 'Microphone';
+
+  @override
+  String get voiceHeadset => 'Headset mic';
+
+  @override
+  String get voiceAuto => 'Prefer headset';
+
+  @override
+  String get voicePhone => 'Phone mic';
+
+  @override
+  String get voiceUsePhone => 'Use only the phone mic';
+
+  @override
+  String get voicePreferHeadset => 'Prefer the headset mic';
+
+  @override
+  String voiceActualMic(String mic) {
+    return 'Active microphone · $mic';
+  }
+
+  @override
+  String get voiceUnsupported =>
+      'Voice scoring is currently available on Android only.';
+
+  @override
+  String get voicePermission =>
+      'Allow microphone access for Hoopito in system settings to use voice commands.';
+
+  @override
+  String get voiceTts =>
+      'The announcement couldn’t play. Check your headphones or phone speaker, or use screen scoring.';
+
+  @override
+  String get voiceRoute =>
+      'The microphone disconnected or is unavailable. Reconnect the headset or switch to the phone mic.';
+
+  @override
+  String get voiceUnavailable =>
+      'Voice scoring is unavailable. Retry or use the screen.';
+
+  @override
+  String get voiceSettings => 'Open settings';
+
+  @override
+  String get voiceSwitchScreen => 'Use screen';
+
+  @override
+  String get voiceRetry => 'Try again';
+
+  @override
+  String get voiceClose => 'Done';
+
+  @override
+  String get voiceListening => 'Listening';
+
+  @override
+  String get voiceSpeaking => 'Speaking';
+
+  @override
+  String get voiceStopped => 'Mic off';
+
+  @override
+  String get voiceTitle => 'Voice commands';
+
+  @override
+  String get voiceUndoHint =>
+      'Undo the latest voice score within 10 seconds of the announcement. After a manual action, use the screen to undo.';
+
+  @override
+  String get voiceOutOfTime =>
+      'No recent voice score to undo. Use the screen to make corrections.';
+
+  @override
+  String get voiceStartingHint =>
+      'Keep the scoring page on screen. Pausing or leaving it stops listening.';
+
+  @override
+  String get voiceConfirm => 'Enable voice scoring';
+
+  @override
+  String get voiceBall => '球豆，红方加一球';
+
+  @override
+  String get voiceAsk => '球豆，报比分';
+
+  @override
+  String get voiceUndo => '球豆，撤销';
+
+  @override
+  String voiceSpokenReport(int red, int blue) {
+    return '当前比分，红方$red，蓝方$blue。';
+  }
+
+  @override
+  String get voiceSpokenUndo => '已撤销。';
+
+  @override
+  String get voicePracticeReport => '当前比分，红方零，蓝方零。';
+
+  @override
+  String get voicePracticeUndo => '已识别撤销口令。';
+
+  @override
   String get v2Saving => 'Saving';
 
   @override
@@ -2914,4 +3082,405 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get courtConfirmPoint => 'Confirm current location';
+
+  @override
+  String get duelTitle => 'Two-player game';
+
+  @override
+  String get duelStartHelp =>
+      'Connect both phones to the same Wi-Fi or phone hotspot to keep score together.';
+
+  @override
+  String get duelHost => 'Host a game';
+
+  @override
+  String get duelJoin => 'Scan to join';
+
+  @override
+  String get duelPaste => 'Paste an invite';
+
+  @override
+  String get duelInviteCode => 'Invite code';
+
+  @override
+  String get duelInviteCopied => 'Invite copied';
+
+  @override
+  String get duelCopy => 'Copy invite';
+
+  @override
+  String get duelInviteHelp =>
+      'Have the blue player scan with Hoopito. The invite expires in 3 minutes.';
+
+  @override
+  String get duelHostApprove => 'The blue player wants to join';
+
+  @override
+  String get duelApprove => 'Approve';
+
+  @override
+  String get duelReject => 'Decline';
+
+  @override
+  String get duelOpening => 'Connecting…';
+
+  @override
+  String get duelWaiting => 'Waiting for the host…';
+
+  @override
+  String get duelReady => 'Both phones are connected';
+
+  @override
+  String get duelReconnect => 'Connection lost. Scoring is paused.';
+
+  @override
+  String get duelNewInvite => 'Generate a new invite';
+
+  @override
+  String get duelGuestWait => 'Waiting for the red player to start the game.';
+
+  @override
+  String get duelPairError =>
+      'Couldn\'t connect. Check that both phones are on the same network, or ask the red player for a new invite.';
+
+  @override
+  String get duelOpponent => 'Score for your opponent';
+
+  @override
+  String get duelSelf => 'Score for yourself';
+
+  @override
+  String get duelTargetHelp => 'Leave empty for open scoring';
+
+  @override
+  String get duelTargetError => 'Enter a target score from 1 to 999.';
+
+  @override
+  String get duelRed => 'Red';
+
+  @override
+  String get duelBlue => 'Blue';
+
+  @override
+  String duelYourSide(String side) {
+    return 'You’re $side';
+  }
+
+  @override
+  String duelAward(String side, int points) {
+    return 'Add +$points to $side';
+  }
+
+  @override
+  String get duelScoreOnly => 'Standard scoring · Score only';
+
+  @override
+  String get duelHeadset => 'Headset scoring';
+
+  @override
+  String get duelHeadsetOn =>
+      'Headset scoring is on. Single press +1, double +2, triple +3.';
+
+  @override
+  String get duelHeadsetOff => 'Use the on-screen buttons on this phone.';
+
+  @override
+  String get duelHeadsetUnsupported =>
+      'This phone and headset combination hasn’t been verified for media button control.';
+
+  @override
+  String get duelHeadsetMissing => 'Connect a Bluetooth headset first.';
+
+  @override
+  String get duelTestAudio => 'Play a test announcement';
+
+  @override
+  String get duelVoiceUnavailable =>
+      'No offline voice is available for this language on this phone.';
+
+  @override
+  String get duelCalibrate => 'Test headset';
+
+  @override
+  String get duelDiagnostic => 'Headset diagnostics (debug)';
+
+  @override
+  String get duelHeard => 'I heard it. Calibrate';
+
+  @override
+  String duelGesture(int step, String gesture) {
+    return 'Step $step of 6 · $gesture the headset';
+  }
+
+  @override
+  String get duelSingle => 'Single-press';
+
+  @override
+  String get duelDouble => 'Double-press';
+
+  @override
+  String get duelTriple => 'Triple-press';
+
+  @override
+  String get duelCalibrationFailed =>
+      'This phone couldn’t distinguish the three gestures. Use the on-screen buttons.';
+
+  @override
+  String get duelDiagnosticPassed =>
+      'The three gestures are distinct. Headset scoring still requires device verification.';
+
+  @override
+  String get duelUseScreen => 'Use the screen';
+
+  @override
+  String get duelPaused => 'Game paused';
+
+  @override
+  String get duelResume => 'Resume scoring';
+
+  @override
+  String get duelPause => 'Pause scoring';
+
+  @override
+  String get duelTargetReached =>
+      'Target reached. The red player can confirm the result.';
+
+  @override
+  String get duelFinished => 'Game finished';
+
+  @override
+  String get duelLeave => 'Leave two-player game';
+
+  @override
+  String get duelLeaveHelp =>
+      'Leaving disconnects the phones. Confirmed scores are saved on the red player’s phone.';
+
+  @override
+  String get duelDone => 'View game result';
+
+  @override
+  String get duelActiveGate =>
+      'Finish the active game on this phone before starting or joining a two-player game.';
+
+  @override
+  String get duelMatchError => 'That action wasn’t saved. Try again.';
+
+  @override
+  String get duelSinglePhone => 'One phone';
+
+  @override
+  String get duelTwoPhones => 'Two phones';
+
+  @override
+  String get duelSingleHelp =>
+      'Share one phone and score on the screen or with earbud gestures.';
+
+  @override
+  String get duelLocalLeaveHelp =>
+      'Confirmed scores are saved on this phone so you can continue later.';
+
+  @override
+  String get duelLocalTargetReached =>
+      'Target reached. You can finish the game.';
+
+  @override
+  String duelPlayerControls(String side) {
+    return '$side player controls';
+  }
+
+  @override
+  String get duelSharedHeadsetUnsupported =>
+      'This phone and headset combination hasn’t been verified yet. You can score on the screen.';
+
+  @override
+  String get duelSharedCalibrationFailed =>
+      'Earbud gesture calibration couldn’t be completed. You can keep scoring on the screen.';
+
+  @override
+  String get duelSharedDiagnosticPassed =>
+      'Gesture assignments and swipe checks passed. Headset scoring still requires device verification.';
+
+  @override
+  String get duelLeftEar => 'the left earbud';
+
+  @override
+  String get duelRightEar => 'the right earbud';
+
+  @override
+  String get duelListenTogether =>
+      'Start calibration after both players hear the test announcement.';
+
+  @override
+  String get duelBothHeard => 'We both heard it. Calibrate';
+
+  @override
+  String get duelScreenStartTitle => 'Headset not calibrated';
+
+  @override
+  String get duelScreenStartBody => 'Starting now will use on-screen scoring.';
+
+  @override
+  String get duelScreenStartAction => 'Use on-screen scoring';
+
+  @override
+  String get duelCalibrateShortcut => 'Calibrate headset';
+
+  @override
+  String get duelCalibrateShortcutHint =>
+      'Calibrate the headset to enable headset scoring';
+
+  @override
+  String get duelHeadsetEnabledShortcut => 'Headset scoring on';
+
+  @override
+  String get duelSharedPreparing => 'Getting the headset test ready…';
+
+  @override
+  String get duelSharedWaiting => 'Waiting for an earbud signal';
+
+  @override
+  String get duelSharedAccepted => 'Signal received';
+
+  @override
+  String get duelSharedRetry =>
+      'Received several signals close together. Try one gesture, then wait for the circle to turn gray.';
+
+  @override
+  String duelSharedUnavailableController(String command) {
+    return 'Received the “$command” media command. Android didn’t provide an earbud button event to bind.';
+  }
+
+  @override
+  String get duelSharedUnavailableVolume =>
+      'This gesture sends a volume command and can’t be assigned to scoring.';
+
+  @override
+  String get duelSharedUnavailableSystem =>
+      'This gesture sends a system assistant command and can’t be assigned to scoring.';
+
+  @override
+  String get duelSharedUnavailableHeld =>
+      'Received a hold or a repeating button signal. This gesture can’t be assigned.';
+
+  @override
+  String get duelMediaSkipForward => 'Skip forward';
+
+  @override
+  String get duelMediaSkipBackward => 'Skip backward';
+
+  @override
+  String get duelMediaStepForward => 'Step forward';
+
+  @override
+  String get duelMediaStepBackward => 'Step backward';
+
+  @override
+  String duelSharedMismatch(String actual, String expected) {
+    return 'Received “$actual”. The first signal was “$expected”. Repeat the first gesture or try a different one.';
+  }
+
+  @override
+  String get duelSharedAbort => 'End calibration and use the screen';
+
+  @override
+  String get duelSharedVolumeTitle => 'Check swipe gestures';
+
+  @override
+  String duelSharedVolumePrompt(String ear) {
+    return 'Try each swipe direction on $ear. Play the test announcement before and after each swipe and check the phone and earbud volume.';
+  }
+
+  @override
+  String get duelSharedVolumeUnchanged =>
+      'Volume stayed the same or there\'s no swipe gesture';
+
+  @override
+  String get duelSharedVolumeUnsafe => 'Volume changed or I\'m unsure';
+
+  @override
+  String get duelSharedVolumeFailed =>
+      'The swipe check didn’t pass. Use on-screen scoring. If your earbuds let you turn off swipe gestures, try again with swipes disabled.';
+
+  @override
+  String get duelSharedHeadsetOn =>
+      'Headset scoring is on. Use your assigned gestures.';
+
+  @override
+  String get duelSharedDetect =>
+      'Try an earbud gesture, such as a double or triple tap.';
+
+  @override
+  String get duelSharedRepeat => 'Repeat the same gesture.';
+
+  @override
+  String get duelSharedTryAnother => 'Try a different gesture';
+
+  @override
+  String duelSharedDiscovered(int count, int total) {
+    return '$count of $total gestures recognized';
+  }
+
+  @override
+  String duelSharedDetectedGesture(int number, String command) {
+    return 'Gesture $number · $command';
+  }
+
+  @override
+  String duelSharedDuplicate(int number) {
+    return 'This sends the same signal as gesture $number.';
+  }
+
+  @override
+  String duelSharedUnavailable(String command) {
+    return 'Received “$command”. This signal can’t be assigned.';
+  }
+
+  @override
+  String get duelSharedAssign => 'Assign recognized gestures';
+
+  @override
+  String get duelSharedAssignHelp =>
+      'Choose the team and points for each gesture. Repeat a gesture to preview its score.';
+
+  @override
+  String get duelSharedChooseAward => 'Choose team and points';
+
+  @override
+  String duelSharedBindingPreview(String award) {
+    return 'Preview · $award';
+  }
+
+  @override
+  String duelSharedBindingPreviewUnassigned(String gesture) {
+    return 'Received $gesture. Choose its score first.';
+  }
+
+  @override
+  String get duelSharedNextSwipe => 'Check swipe gestures';
+
+  @override
+  String get duelMediaHeadset => 'Headset button';
+
+  @override
+  String get duelMediaPlayPause => 'Play or pause';
+
+  @override
+  String get duelMediaStop => 'Stop';
+
+  @override
+  String get duelMediaNext => 'Next track';
+
+  @override
+  String get duelMediaPrevious => 'Previous track';
+
+  @override
+  String get duelMediaRewind => 'Rewind';
+
+  @override
+  String get duelMediaFastForward => 'Fast-forward';
+
+  @override
+  String duelMediaUnknown(int code) {
+    return 'Media command $code';
+  }
 }
