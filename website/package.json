@@ -19,7 +19,7 @@
     "export:android-update": "node scripts/export-android-update.mjs"
   },
   "dependencies": {
-    "astro": "7.4.11",
+    "astro": "7.5.0",
     "gsap": "3.15.1",
     "three": "0.187.0"
   },
